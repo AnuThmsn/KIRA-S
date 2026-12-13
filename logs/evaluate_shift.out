@@ -1,0 +1,12 @@
+methods: ['KIRA-3', 'KIRA-6', 'NLLS-3', 'NLLS-6']
+  test_shift: 10/100 patches
+  test_shift: 20/100 patches
+  test_shift: 30/100 patches
+  test_shift: 40/100 patches
+  test_shift: 50/100 patches
+  test_shift: 60/100 patches
+  test_shift: 70/100 patches
+  test_shift: 80/100 patches
+  test_shift: 90/100 patches
+  test_shift: 100/100 patches
+test_shift: done

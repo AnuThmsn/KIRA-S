@@ -1,0 +1,19 @@
+2026-12-13T05:00:45 start archive_preliminary: ['archive_results.py', 'preliminary_fast']
+2026-12-13T05:00:45 exit archive_preliminary: code 0
+2026-12-13T05:00:45 start train_kira6_final: ['train.py', 'kira6_final.yaml']
+2026-12-13T06:53:31 exit train_kira6_final: code 0
+2026-12-13T06:53:31 start train_kira3_final: ['train.py', 'kira3_final.yaml']
+2026-12-13T09:56:52 exit train_kira3_final: code 0
+2026-12-13T09:56:52 start evaluate_final: ['evaluate.py', 'test_main']
+2026-12-13T10:16:02 exit evaluate_final: code 0
+2026-12-13T10:16:02 start report_tables_final: ['report_tables.py']
+2026-12-13T10:16:32 exit report_tables_final: code 0
+2026-12-13T10:16:32 start gen_unseen_sets: ['eval_sets.py', 'test_unseen', 'test_shift']
+2026-12-13T10:18:57 exit gen_unseen_sets: code 0
+2026-12-13T10:18:57 start evaluate_unseen: ['evaluate.py', 'test_unseen']
+2026-12-13T10:24:47 exit evaluate_unseen: code 0
+2026-12-13T10:24:47 start evaluate_shift: ['evaluate.py', 'test_shift']
+2026-12-13T10:30:45 exit evaluate_shift: code 0
+2026-12-13T10:30:45 start compare_unseen: ['compare_unseen.py', 'test_unseen', 'test_shift']
+2026-12-13T10:30:56 exit compare_unseen: code 0
+2026-12-13T10:30:56 queue complete

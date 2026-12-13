@@ -1,0 +1,60 @@
+{
+  "supervisor_pid": 23916,
+  "started": "2026-12-13T05:00:45",
+  "archive_preliminary": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-13T05:00:45",
+    "ended": "2026-12-13T05:00:45"
+  },
+  "train_kira6_final": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-13T05:00:45",
+    "ended": "2026-12-13T06:53:31"
+  },
+  "train_kira3_final": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-13T06:53:31",
+    "ended": "2026-12-13T09:56:52"
+  },
+  "evaluate_final": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-13T09:56:52",
+    "ended": "2026-12-13T10:16:02"
+  },
+  "report_tables_final": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-13T10:16:02",
+    "ended": "2026-12-13T10:16:32"
+  },
+  "gen_unseen_sets": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-13T10:16:32",
+    "ended": "2026-12-13T10:18:57"
+  },
+  "evaluate_unseen": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-13T10:18:57",
+    "ended": "2026-12-13T10:24:47"
+  },
+  "evaluate_shift": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-13T10:24:47",
+    "ended": "2026-12-13T10:30:45"
+  },
+  "compare_unseen": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-13T10:30:45",
+    "ended": "2026-12-13T10:30:56"
+  },
+  "queue_state": "complete",
+  "ended": "2026-12-13T10:30:56"
+}

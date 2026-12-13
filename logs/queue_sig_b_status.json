@@ -1,0 +1,18 @@
+{
+  "supervisor_pid": 23240,
+  "started": "2026-12-13T10:51:46",
+  "train_kiras3": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-13T10:51:46",
+    "ended": "2026-12-13T11:11:58"
+  },
+  "train_mlp3": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-13T11:11:58",
+    "ended": "2026-12-13T11:20:50"
+  },
+  "queue_state": "complete",
+  "ended": "2026-12-13T11:20:50"
+}

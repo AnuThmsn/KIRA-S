@@ -1,0 +1,7 @@
+2026-12-13T13:43:59 start wait_sig3_b: ['-c', "import json,time,pathlib\np=pathlib.Path(r'D:/fiinal year project/s8 work/kira_net/logs/queue_sig3_b_status.json')\nwhile not (p.exists() and json.loads(p.read_text()).get('queue_state')): time.sleep(60)"]
+2026-12-13T13:43:59 exit wait_sig3_b: code 0
+2026-12-13T13:43:59 start sig_eval_v3: ['signal/sig_eval.py']
+2026-12-13T14:17:11 exit sig_eval_v3: code 0
+2026-12-13T14:17:11 start sig_report_v3: ['signal/sig_report.py']
+2026-12-13T14:17:55 exit sig_report_v3: code 0
+2026-12-13T14:17:55 queue complete

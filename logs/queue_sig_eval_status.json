@@ -1,0 +1,15 @@
+{
+  "supervisor_pid": 24384,
+  "started": "2026-12-13T11:24:46",
+  "wait_sig_b": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-13T11:24:46",
+    "ended": "2026-12-13T11:24:46"
+  },
+  "sig_eval": {
+    "state": "running",
+    "retries": 0,
+    "started": "2026-12-13T11:24:46"
+  }
+}

@@ -1,0 +1,17 @@
+2026-12-13 10:40:52,667 estimated size <= 0.62 GB (limit 1.5 GB); free C:20.50GB D:76.29GB
+2026-12-13 10:42:42,002 train: pool from 1000 phantoms (109 s)
+2026-12-13 10:42:52,597 val: pool from 100 phantoms (120 s)
+2026-12-13 10:43:19,067 test_signal: pool from 250 phantoms (146 s)
+2026-12-13 10:43:24,233 test_snr_signal: pool from 50 phantoms (151 s)
+2026-12-13 10:43:24,258 SNR reference (mean GM dM/M0 at 1.525 s) = 0.00590443
+2026-12-13 10:43:27,986 train: 2,000,000 signals, 10.5 MB, verified True
+2026-12-13 10:43:28,787 val: 200,000 signals, 5.6 MB, verified True
+2026-12-13 10:43:30,882 test_signal: 500,000 signals, 14.0 MB, verified True
+2026-12-13 10:43:33,430 test_snr_signal: 600,000 signals, 14.1 MB, verified True
+2026-12-13 10:43:49,279 test_snr_slab noise-free: 58.8 MB, verified True
+2026-12-13 10:44:07,757 test_snr_slab 10: 96.3 MB, verified True
+2026-12-13 10:44:26,693 test_snr_slab 20: 96.3 MB, verified True
+2026-12-13 10:44:45,598 test_snr_slab 30: 96.2 MB, verified True
+2026-12-13 10:45:04,626 test_snr_slab 40: 96.2 MB, verified True
+2026-12-13 10:45:23,277 test_snr_slab 50: 96.2 MB, verified True
+2026-12-13 10:45:23,288 done in 271 s; data/signal total 0.58 GB

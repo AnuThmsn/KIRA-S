@@ -1,0 +1,29 @@
+{
+  "supervisor_pid": 22916,
+  "started": "2026-12-13T03:09:17",
+  "train_kira6_fast": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-13T01:55:51"
+  },
+  "train_kira3_fast": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-13T03:09:17",
+    "ended": "2026-12-13T04:40:54"
+  },
+  "evaluate_fast": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-13T04:40:54",
+    "ended": "2026-12-13T04:59:28"
+  },
+  "report_tables_fast": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-13T04:59:28",
+    "ended": "2026-12-13T04:59:55"
+  },
+  "queue_state": "complete",
+  "ended": "2026-12-13T04:59:55"
+}

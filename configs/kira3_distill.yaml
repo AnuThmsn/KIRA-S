@@ -1,0 +1,12 @@
+# Stage 2: fine-tune KIRA-3 with distillation from KIRA-6 (teacher sees the 6-PLD version of each patch)
+train:
+  name: kira3_distill
+  plds: pld3
+  budget: 20000
+  early_stop_after: 20000
+  lr: 5.0e-4
+  warmup_steps: 200
+  curriculum: {a: 0.0, b: 0.7, c: 0.3}
+  init_from: checkpoints/kira3/best.pt
+  teacher: checkpoints/kira6/best.pt
+  teacher_cfg: kira6.yaml

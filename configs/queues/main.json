@@ -1,0 +1,89 @@
+{
+ "name": "main",
+ "steps": [
+  {
+   "name": "train_kira6",
+   "args": [
+    "train.py",
+    "kira6.yaml"
+   ]
+  },
+  {
+   "name": "train_kira3",
+   "args": [
+    "train.py",
+    "kira3.yaml"
+   ]
+  },
+  {
+   "name": "train_kira3_distill",
+   "args": [
+    "train.py",
+    "kira3_distill.yaml"
+   ]
+  },
+  {
+   "name": "train_kim3",
+   "args": [
+    "train.py",
+    "kim3.yaml"
+   ]
+  },
+  {
+   "name": "train_kim6",
+   "args": [
+    "train.py",
+    "kim6.yaml"
+   ]
+  },
+  {
+   "name": "train_abl_full",
+   "args": [
+    "train.py",
+    "ablations/abl_full.yaml"
+   ]
+  },
+  {
+   "name": "train_abl_m4_single",
+   "args": [
+    "train.py",
+    "ablations/abl_m4_single.yaml"
+   ]
+  },
+  {
+   "name": "train_abl_no_m2",
+   "args": [
+    "train.py",
+    "ablations/abl_no_m2.yaml"
+   ]
+  },
+  {
+   "name": "train_abl_no_m3",
+   "args": [
+    "train.py",
+    "ablations/abl_no_m3.yaml"
+   ]
+  },
+  {
+   "name": "calibrate",
+   "args": [
+    "calibrate.py"
+   ]
+  },
+  {
+   "name": "evaluate",
+   "args": [
+    "evaluate.py",
+    "test_main",
+    "test_shift",
+    "ablations"
+   ]
+  },
+  {
+   "name": "report_tables",
+   "args": [
+    "report_tables.py"
+   ]
+  }
+ ]
+}

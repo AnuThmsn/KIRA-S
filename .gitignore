@@ -1,0 +1,11 @@
+# Simulated data sets are large (2.5 GB) and are regenerated exactly from code + fixed seeds;
+# their SHA-256 manifests are kept so a rebuild can be verified.
+data/**/*.npz
+data/tree_bank/
+# scratch, caches
+tmp/
+__pycache__/
+*.pyc
+# checkpoints: keep only best.pt (fp16 weights), meta.json, config.yaml; drop per-epoch weights and optimiser states
+checkpoints/**/*.pt
+!checkpoints/**/best.pt

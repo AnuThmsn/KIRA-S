@@ -1,0 +1,15 @@
+# Fixed acquisition and physics constants (brief v2, section 1). Imported everywhere. Never change.
+plds_base: [1.525, 2.025, 2.525, 3.025]       # base PLD grid, s
+pld6: [0.525, 1.025, 1.525, 2.025, 2.525, 3.025]
+pld3: [1.525, 2.025, 3.025]   # frozen by pld_choice.py; never change
+tau: 1.8            # labelling duration, s
+T1b: 1.65           # T1 of arterial blood, s  (R1a = 1/T1b)
+alpha: 0.85         # labelling efficiency
+lmbda: 0.9          # blood-brain partition coefficient, mL/g
+eps: 1.0e-12        # numerical floor for divisions and logs
+snr_ref_pld: 1.525  # SNR = mean GM dM at this PLD / sigma of one PWI (same for both protocols)
+dense_plds: [0.2, 0.45, 0.7, 0.95, 1.2, 1.45, 1.7, 1.95, 2.2, 2.45, 2.7, 2.95]  # M6 re-synthesis grid
+att_bands: [1.525, 2.525]   # band A < 1.525 <= B <= 2.525 < C
+disp_grid_dt: 0.01          # numerical dispersion grid (reference implementation), s
+disp_grid_tmax: 5.0
+exp_clamp: 60.0

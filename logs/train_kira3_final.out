@@ -1,0 +1,56 @@
+2026-12-13 06:53:41,808 run kira3_final: plds [1.525, 2.025, 3.025], patch [6, 48, 48], batch 8 x accum 1, epoch 4500 patches, budget 40000, early stop allowed after 25000, params 129487
+C:\Users\ANU THOMSON\AppData\Local\Programs\Python\Python310\lib\site-packages\torch\optim\lr_scheduler.py:224: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn(
+2026-12-13 06:57:44,642 step 100 patches 800 phase A loss 2.3153 lr 8.08e-04 RAM 1.97 GB VRAM 1.93 GB
+2026-12-13 07:01:43,491 step 200 patches 1600 phase A loss 1.1597 lr 1.61e-03 RAM 1.97 GB VRAM 1.93 GB
+2026-12-13 07:05:41,375 step 300 patches 2400 phase A loss 0.5740 lr 2.00e-03 RAM 1.97 GB VRAM 1.93 GB
+2026-12-13 07:09:39,032 step 400 patches 3200 phase A loss 0.2301 lr 2.00e-03 RAM 1.75 GB VRAM 1.93 GB
+2026-12-13 07:13:36,966 step 500 patches 4000 phase A loss -0.0638 lr 1.99e-03 RAM 1.75 GB VRAM 1.93 GB
+2026-12-13 07:16:21,310 EPOCH epoch=1 patches=4496 phase=A lr=0.001979 time_s=1359 c_free_gb=22.61 d_free_gb=76.95 ram_gb=1.765 vram_gb=1.932 train_att_nll=0.3777 train_cbf_nll=-0.738 train_router=0.6373 train_grad=0.07607 train_loss=-0.2252 val_loss=45.29 val_mae_cbf=4.21 val_mae_att=0.1988
+2026-12-13 07:17:51,751 step 600 patches 4800 phase A loss -1.7391 lr 1.97e-03 RAM 1.77 GB VRAM 1.83 GB
+2026-12-13 07:21:48,516 step 700 patches 5600 phase A loss -2.0116 lr 1.96e-03 RAM 1.77 GB VRAM 1.83 GB
+2026-12-13 07:25:49,287 step 800 patches 6400 phase B loss 2.8698 lr 1.93e-03 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 07:29:49,978 step 900 patches 7200 phase B loss 6.1766 lr 1.91e-03 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 07:33:51,268 step 1000 patches 8000 phase B loss 7.6602 lr 1.88e-03 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 07:37:50,533 step 1100 patches 8800 phase B loss 8.0410 lr 1.85e-03 RAM 1.80 GB VRAM 1.87 GB
+2026-12-13 07:39:04,855 EPOCH epoch=2 patches=8992 phase=B lr=0.001838 time_s=1363 c_free_gb=22.61 d_free_gb=76.95 ram_gb=1.806 vram_gb=1.874 train_att_nll=-0.1828 train_cbf_nll=-0.8467 train_router=0.373 train_grad=0.123 train_loss=8.197 train_resynth=18.28 train_resid=0.009972 val_loss=52.03 val_mae_cbf=3.645 val_mae_att=0.2042
+2026-12-13 07:42:06,268 step 1200 patches 9600 phase B loss 9.7707 lr 1.81e-03 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 07:46:06,212 step 1300 patches 10400 phase B loss 9.6019 lr 1.77e-03 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 07:50:06,594 step 1400 patches 11200 phase B loss 8.9589 lr 1.72e-03 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 07:54:08,214 step 1500 patches 12000 phase B loss 8.7706 lr 1.68e-03 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 07:58:09,482 step 1600 patches 12800 phase B loss 8.7582 lr 1.63e-03 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 08:01:51,671 EPOCH epoch=3 patches=13488 phase=B lr=0.001582 time_s=1367 c_free_gb=22.61 d_free_gb=76.94 ram_gb=1.806 vram_gb=1.874 train_att_nll=-0.2741 train_cbf_nll=-0.7071 train_router=0.4055 train_grad=0.1519 train_resynth=19.11 train_resid=0.01596 train_loss=8.671 val_loss=42.81 val_mae_cbf=6.625 val_mae_att=0.2317
+2026-12-13 08:02:25,045 step 1700 patches 13600 phase B loss 7.6254 lr 1.57e-03 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 08:06:25,392 step 1800 patches 14400 phase B loss 7.6554 lr 1.52e-03 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 08:10:25,158 step 1900 patches 15200 phase B loss 8.2573 lr 1.46e-03 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 08:14:28,450 step 2000 patches 16000 phase B loss 7.6147 lr 1.40e-03 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 08:18:30,175 step 2100 patches 16800 phase B loss 7.7201 lr 1.34e-03 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 08:22:31,462 step 2200 patches 17600 phase B loss 7.4690 lr 1.28e-03 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 08:24:45,398 EPOCH epoch=4 patches=17984 phase=B lr=0.001247 time_s=1374 c_free_gb=22.74 d_free_gb=76.95 ram_gb=1.806 vram_gb=1.874 train_att_nll=-0.4379 train_cbf_nll=-0.8131 train_router=0.3979 train_grad=0.1421 train_resynth=16.84 train_resid=0.01696 train_loss=7.263 val_loss=26.04 val_mae_cbf=3.695 val_mae_att=0.1291
+2026-12-13 08:26:52,064 step 2300 patches 18400 phase B loss 5.8635 lr 1.21e-03 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 08:30:54,754 step 2400 patches 19200 phase B loss 6.4582 lr 1.15e-03 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 08:34:56,504 step 2500 patches 20000 phase B loss 6.2831 lr 1.08e-03 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 08:38:58,438 step 2600 patches 20800 phase B loss 6.2677 lr 1.02e-03 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 08:42:58,589 step 2700 patches 21600 phase B loss 6.4655 lr 9.50e-04 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 08:47:00,128 step 2800 patches 22400 phase B loss 6.2388 lr 8.85e-04 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 08:47:40,967 EPOCH epoch=5 patches=22480 phase=B lr=0.0008779 time_s=1375 c_free_gb=22.74 d_free_gb=76.95 ram_gb=1.806 vram_gb=1.874 train_att_nll=-0.5453 train_cbf_nll=-0.8887 train_router=0.3907 train_grad=0.1363 train_resynth=15.13 train_resid=0.01734 train_loss=6.223 val_loss=23.35 val_mae_cbf=3.043 val_mae_att=0.1462
+2026-12-13 08:51:19,711 step 2900 patches 23200 phase B loss 5.4412 lr 8.19e-04 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 08:55:22,297 step 3000 patches 24000 phase B loss 5.1395 lr 7.55e-04 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 08:59:28,149 step 3100 patches 24800 phase B loss 5.4415 lr 6.91e-04 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 09:03:33,428 step 3200 patches 25600 phase B loss 5.6066 lr 6.29e-04 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 09:07:35,008 step 3300 patches 26400 phase B loss 5.2459 lr 5.68e-04 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 09:10:46,735 EPOCH epoch=6 patches=26976 phase=B lr=0.0005258 time_s=1386 c_free_gb=22.73 d_free_gb=76.94 ram_gb=1.806 vram_gb=1.874 train_att_nll=-0.6716 train_cbf_nll=-0.9733 train_router=0.3614 train_grad=0.1284 train_resynth=13.34 train_resid=0.01778 train_loss=5.112 val_loss=14.99 val_mae_cbf=2.935 val_mae_att=0.1038
+2026-12-13 09:11:54,607 step 3400 patches 27200 phase B loss 4.5184 lr 5.10e-04 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 09:15:57,291 step 3500 patches 28000 phase B loss 4.0516 lr 4.53e-04 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 09:19:59,392 step 3600 patches 28800 phase C loss 3.8270 lr 3.99e-04 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 09:24:02,906 step 3700 patches 29600 phase C loss 3.6587 lr 3.47e-04 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 09:28:07,458 step 3800 patches 30400 phase C loss 3.3719 lr 2.99e-04 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 09:32:10,460 step 3900 patches 31200 phase C loss 3.2262 lr 2.53e-04 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 09:33:50,644 EPOCH epoch=7 patches=31472 phase=C lr=0.0002384 time_s=1384 c_free_gb=22.74 d_free_gb=76.94 ram_gb=1.806 vram_gb=1.874 train_att_nll=-0.8118 train_cbf_nll=-0.9257 train_router=0.3133 train_grad=0.1354 train_resynth=9.626 train_resid=0.02149 train_loss=3.152 val_loss=18.31 val_mae_cbf=2.873 val_mae_att=0.1013
+2026-12-13 09:36:31,766 step 4000 patches 32000 phase C loss 2.8486 lr 2.11e-04 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 09:40:33,620 step 4100 patches 32800 phase C loss 2.7688 lr 1.72e-04 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 09:44:35,976 step 4200 patches 33600 phase C loss 2.7311 lr 1.37e-04 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 09:48:38,054 step 4300 patches 34400 phase C loss 2.6009 lr 1.05e-04 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 09:52:40,060 step 4400 patches 35200 phase C loss 2.6408 lr 7.77e-05 RAM 1.81 GB VRAM 1.87 GB
+2026-12-13 09:56:50,689 EPOCH epoch=8 patches=35968 phase=C lr=5.505e-05 time_s=1380 c_free_gb=21.84 d_free_gb=76.94 ram_gb=1.806 vram_gb=1.874 train_att_nll=-0.9057 train_cbf_nll=-0.9326 train_router=0.2956 train_grad=0.1356 train_resynth=8.51 train_resid=0.02305 train_loss=2.49 val_loss=12.09 val_mae_cbf=2.776 val_mae_att=0.09622
+2026-12-13 09:56:50,711 finished: 35968 fresh patches, 388,900,713 voxel curves, 8 epochs

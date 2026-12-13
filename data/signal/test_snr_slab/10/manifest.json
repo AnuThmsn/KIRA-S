@@ -1,0 +1,26 @@
+{
+ "set": "test_snr_slab/10",
+ "n": 30,
+ "seed": 9007,
+ "snr": 10.0,
+ "plds6": [
+  0.525,
+  1.025,
+  1.525,
+  2.025,
+  2.525,
+  3.025
+ ],
+ "pld3": [
+  1.525,
+  2.025,
+  3.025
+ ],
+ "n_avg": 4,
+ "files": {
+  "slab_000.npz": "5220833c3a95910f121159652516ae115e165a57285bd1347551cfd6627f30fd",
+  "slab_001.npz": "3b021008d63c0c56b42379e2201fa3e3ccddc57ac911bd968fc1734a77fed080",
+  "slab_002.npz": "1fd59bb9bb310d15b973bc0e6ad42bda0459d1ab613f9e0170d2cb5fd8ebc0a9"
+ },
+ "code_sha256": "33086cf68138219a54ac29e48e63d613da1799efeeac57b36ef4605c00d61242"
+}

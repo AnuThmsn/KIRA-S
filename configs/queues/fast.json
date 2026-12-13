@@ -1,0 +1,5 @@
+{"name": "fast", "steps": [
+ {"name": "train_kira6_fast", "args": ["train.py", "kira6_fast.yaml"]},
+ {"name": "train_kira3_fast", "args": ["train.py", "kira3_fast.yaml"]},
+ {"name": "evaluate_fast", "args": ["evaluate.py", "test_main"]},
+ {"name": "report_tables_fast", "args": ["report_tables.py"]}]}

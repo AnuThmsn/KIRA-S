@@ -1,0 +1,24 @@
+{
+  "supervisor_pid": 7892,
+  "started": "2026-12-13T12:16:58",
+  "sig_tests_v3": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-13T12:16:58",
+    "ended": "2026-12-13T12:17:05"
+  },
+  "train_kiras6_v3": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-13T12:17:05",
+    "ended": "2026-12-13T13:26:33"
+  },
+  "train_mlp6_v3": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-13T13:26:33",
+    "ended": "2026-12-13T13:43:26"
+  },
+  "queue_state": "complete",
+  "ended": "2026-12-13T13:43:26"
+}

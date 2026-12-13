@@ -1,0 +1,26 @@
+# Voxel-wise (signal) experiment, user request 2026-12-13. Identical settings for all four models.
+batch: 1024
+lr: 3.0e-4                  # peak (stabiliser; was 1e-3)
+weight_decay: 1.0e-4
+epochs: 200                 # max; cosine over 200 epochs
+warmup_epochs: 5            # linear warm-up (stabiliser; was 5 % of 200 epochs = 10)
+patience: 20                # epochs without >= 0.1 % val-loss improvement
+min_rel_improve: 0.001
+min_epochs: 60              # no early stop before epoch 60
+freeze_noise: false         # true = one fixed noise draw for the whole run (default: redraw every epoch)
+train_snr: [2.0, 60.0]      # log-uniform (90 % of samples)
+train_noise_free_share: 0.05
+train_high_snr: [60.0, 200.0]   # log-uniform
+train_high_snr_share: 0.05
+train_n_avg: [1, 8]
+seed: 4321
+lam: {router: 0.2, resynth: 0.1}   # resynth was 0.5
+resynth_clip_sigma: 10.0    # per-sample normalised residual clipped at +-10 sigma
+resynth_plds: acquired_plus_dense_from_first   # acquired PLDs + dense PLDs >= first acquired PLD
+resynth_sigma_floor_snr: 200   # noise-free samples: residuals normalised by sigma at SNR 200
+runs:
+  kiras6: {model: kiras, k: 6, name: KIRA-S6}
+  kiras3: {model: kiras, k: 3, name: KIRA-S3}
+  mlp6: {model: mlp, k: 6, name: MLP-6}
+  mlp3: {model: mlp, k: 3, name: MLP-3}
+cuda_graph: true          # capture the training step as a CUDA graph (pure PyTorch; numerically the same step)

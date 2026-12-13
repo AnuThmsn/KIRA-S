@@ -1,0 +1,1 @@
+train: {name: abl_smooth_att, plds: pld3, budget: 15000, early_stop_after: 15000, warmup_steps: 150, phase_b_only: true, att_mode: smooth}

@@ -1,0 +1,131 @@
+{
+ "strata": {
+  "test_signal": [
+   "all",
+   "bandA",
+   "bandB",
+   "bandC",
+   "snr_2-5",
+   "snr_5-10",
+   "snr_10-20",
+   "snr_20-40",
+   "snr_40-60"
+  ],
+  "test_snr_signal/noise-free": [
+   "all",
+   "bandA",
+   "bandB",
+   "bandC"
+  ],
+  "test_snr_signal/10": [
+   "all",
+   "bandA",
+   "bandB",
+   "bandC"
+  ],
+  "test_snr_signal/20": [
+   "all",
+   "bandA",
+   "bandB",
+   "bandC"
+  ],
+  "test_snr_signal/30": [
+   "all",
+   "bandA",
+   "bandB",
+   "bandC"
+  ],
+  "test_snr_signal/40": [
+   "all",
+   "bandA",
+   "bandB",
+   "bandC"
+  ],
+  "test_snr_signal/50": [
+   "all",
+   "bandA",
+   "bandB",
+   "bandC"
+  ],
+  "test_voxels": [
+   "all",
+   "brain",
+   "gm",
+   "wm",
+   "bandA",
+   "bandB",
+   "bandC",
+   "snr_3",
+   "snr_5",
+   "snr_10",
+   "snr_15",
+   "snr_20",
+   "snr_30"
+  ],
+  "test_snr_slab/noise-free": [
+   "all",
+   "brain",
+   "gm",
+   "wm",
+   "bandA",
+   "bandB",
+   "bandC"
+  ],
+  "test_snr_slab/10": [
+   "all",
+   "brain",
+   "gm",
+   "wm",
+   "bandA",
+   "bandB",
+   "bandC"
+  ],
+  "test_snr_slab/20": [
+   "all",
+   "brain",
+   "gm",
+   "wm",
+   "bandA",
+   "bandB",
+   "bandC"
+  ],
+  "test_snr_slab/30": [
+   "all",
+   "brain",
+   "gm",
+   "wm",
+   "bandA",
+   "bandB",
+   "bandC"
+  ],
+  "test_snr_slab/40": [
+   "all",
+   "brain",
+   "gm",
+   "wm",
+   "bandA",
+   "bandB",
+   "bandC"
+  ],
+  "test_snr_slab/50": [
+   "all",
+   "brain",
+   "gm",
+   "wm",
+   "bandA",
+   "bandB",
+   "bandC"
+  ]
+ },
+ "methods": [
+  "KIRA-S3",
+  "KIRA-S6",
+  "MLP-3",
+  "MLP-6",
+  "NLLS-3",
+  "NLLS-6",
+  "KIRA-3",
+  "KIRA-6"
+ ],
+ "block": 1000
+}

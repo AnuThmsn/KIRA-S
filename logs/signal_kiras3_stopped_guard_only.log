@@ -1,0 +1,9 @@
+2026-12-13 11:46:21,121 run KIRA-S3: K=3 plds [1.525, 2.025, 3.025], params 79887, 2,000,000 training truths, batch 1024, 1953 steps/epoch, max 200 epochs, warm-up 19530 steps, freeze_noise False, SNR ref 0.005904
+2026-12-13 11:46:22,680 training step captured as a CUDA graph
+2026-12-13 11:47:23,351 EPOCH epoch=1 signals=1999872 time_s=60.6 train_loss=130 val_loss=51.553 val_mae_cbf=4.62 val_mae_att=0.247 best_epoch=1 bad=0 skipped_steps=0 RAM 1.31 GB
+2026-12-13 11:48:20,961 EPOCH epoch=2 signals=3999744 time_s=57.5 train_loss=50.43 val_loss=58.775 val_mae_cbf=4.141 val_mae_att=0.2655 best_epoch=1 bad=1 skipped_steps=0 RAM 1.31 GB
+2026-12-13 11:49:19,465 EPOCH epoch=3 signals=5999616 time_s=58.4 train_loss=46.31 val_loss=45.944 val_mae_cbf=3.536 val_mae_att=0.2122 best_epoch=3 bad=0 skipped_steps=0 RAM 1.31 GB
+2026-12-13 11:50:17,192 EPOCH epoch=4 signals=7999488 time_s=57.6 train_loss=46.2 val_loss=44.905 val_mae_cbf=3.605 val_mae_att=0.2056 best_epoch=4 bad=0 skipped_steps=0 RAM 1.31 GB
+2026-12-13 11:51:12,398 EPOCH epoch=5 signals=9999360 time_s=55.1 train_loss=43.01 val_loss=43.956 val_mae_cbf=3.71 val_mae_att=0.2019 best_epoch=5 bad=0 skipped_steps=0 RAM 1.31 GB
+2026-12-13 11:52:10,805 EPOCH epoch=6 signals=11999232 time_s=58.3 train_loss=43.78 val_loss=52.27 val_mae_cbf=3.887 val_mae_att=0.2081 best_epoch=5 bad=1 skipped_steps=2 RAM 1.31 GB
+2026-12-13 11:53:08,685 EPOCH epoch=7 signals=13999104 time_s=57.7 train_loss=44.86 val_loss=43.896 val_mae_cbf=3.32 val_mae_att=0.1973 best_epoch=5 bad=2 skipped_steps=2 RAM 1.31 GB

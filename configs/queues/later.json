@@ -1,0 +1,12 @@
+{"name": "later", "steps": [
+ {"name": "train_kira3_distill", "args": ["train.py", "kira3_distill.yaml"]},
+ {"name": "train_kim3", "args": ["train.py", "kim3.yaml"]},
+ {"name": "train_kim6", "args": ["train.py", "kim6.yaml"]},
+ {"name": "train_abl_full", "args": ["train.py", "ablations/abl_full.yaml"]},
+ {"name": "train_abl_m4_single", "args": ["train.py", "ablations/abl_m4_single.yaml"]},
+ {"name": "train_abl_no_m2", "args": ["train.py", "ablations/abl_no_m2.yaml"]},
+ {"name": "train_abl_no_m3", "args": ["train.py", "ablations/abl_no_m3.yaml"]},
+ {"name": "train_luciw3", "args": ["train.py", "luciw3.yaml"]},
+ {"name": "train_luciw6", "args": ["train.py", "luciw6.yaml"]},
+ {"name": "train_qtmnet3", "args": ["train.py", "qtmnet3.yaml"]},
+ {"name": "train_qtmnet6", "args": ["train.py", "qtmnet6.yaml"]}]}

@@ -1,0 +1,47 @@
+{
+ "name": "optional",
+ "steps": [
+  {
+   "name": "train_luciw3",
+   "args": [
+    "train.py",
+    "luciw3.yaml"
+   ]
+  },
+  {
+   "name": "train_luciw6",
+   "args": [
+    "train.py",
+    "luciw6.yaml"
+   ]
+  },
+  {
+   "name": "train_qtmnet3",
+   "args": [
+    "train.py",
+    "qtmnet3.yaml"
+   ]
+  },
+  {
+   "name": "train_qtmnet6",
+   "args": [
+    "train.py",
+    "qtmnet6.yaml"
+   ]
+  },
+  {
+   "name": "evaluate",
+   "args": [
+    "evaluate.py",
+    "test_main",
+    "test_shift"
+   ]
+  },
+  {
+   "name": "report_tables",
+   "args": [
+    "report_tables.py"
+   ]
+  }
+ ]
+}

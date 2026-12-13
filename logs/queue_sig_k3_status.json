@@ -1,0 +1,9 @@
+{
+  "supervisor_pid": 21132,
+  "started": "2026-12-13T11:46:11",
+  "train_kiras3_v2": {
+    "state": "running",
+    "retries": 0,
+    "started": "2026-12-13T11:46:11"
+  }
+}

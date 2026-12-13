@@ -1,0 +1,24 @@
+{
+  "supervisor_pid": 5868,
+  "started": "2026-12-13T13:43:59",
+  "wait_sig3_b": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-13T13:43:59",
+    "ended": "2026-12-13T13:43:59"
+  },
+  "sig_eval_v3": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-13T13:43:59",
+    "ended": "2026-12-13T14:17:11"
+  },
+  "sig_report_v3": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-13T14:17:11",
+    "ended": "2026-12-13T14:17:55"
+  },
+  "queue_state": "complete",
+  "ended": "2026-12-13T14:17:55"
+}

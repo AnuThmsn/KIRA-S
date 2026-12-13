@@ -1,0 +1,29 @@
+2026-12-13 10:51:56,482 run KIRA-S3: K=3 plds [1.525, 2.025, 3.025], params 79887, 2,000,000 training truths, batch 1024, 1953 steps/epoch, max 200 epochs, warm-up 19530 steps, freeze_noise False, SNR ref 0.005904
+2026-12-13 10:51:57,726 training step captured as a CUDA graph
+2026-12-13 10:52:33,714 EPOCH epoch=1 signals=1999872 time_s=36.0 train_loss=130 val_loss=51.553 val_mae_cbf=4.62 val_mae_att=0.247 best_epoch=1 bad=0 RAM 1.29 GB
+2026-12-13 10:53:21,574 EPOCH epoch=2 signals=3999744 time_s=47.7 train_loss=50.43 val_loss=58.775 val_mae_cbf=4.141 val_mae_att=0.2655 best_epoch=1 bad=1 RAM 1.29 GB
+2026-12-13 10:54:22,836 EPOCH epoch=3 signals=5999616 time_s=61.1 train_loss=46.31 val_loss=45.944 val_mae_cbf=3.536 val_mae_att=0.2122 best_epoch=3 bad=0 RAM 1.29 GB
+2026-12-13 10:55:25,153 EPOCH epoch=4 signals=7999488 time_s=62.2 train_loss=46.2 val_loss=44.905 val_mae_cbf=3.605 val_mae_att=0.2056 best_epoch=4 bad=0 RAM 1.29 GB
+2026-12-13 10:56:31,710 EPOCH epoch=5 signals=9999360 time_s=66.4 train_loss=43.01 val_loss=43.956 val_mae_cbf=3.71 val_mae_att=0.2019 best_epoch=5 bad=0 RAM 1.29 GB
+2026-12-13 10:57:36,412 EPOCH epoch=6 signals=11999232 time_s=64.6 train_loss=45.09 val_loss=78.92 val_mae_cbf=3.753 val_mae_att=0.2143 best_epoch=5 bad=1 RAM 0.84 GB
+2026-12-13 10:58:23,499 EPOCH epoch=7 signals=13999104 time_s=46.9 train_loss=nan val_loss=nan val_mae_cbf=nan val_mae_att=nan best_epoch=5 bad=2 RAM 0.48 GB
+2026-12-13 10:59:10,851 EPOCH epoch=8 signals=15998976 time_s=47.0 train_loss=nan val_loss=nan val_mae_cbf=nan val_mae_att=nan best_epoch=5 bad=3 RAM 0.48 GB
+2026-12-13 10:59:57,988 EPOCH epoch=9 signals=17998848 time_s=46.7 train_loss=nan val_loss=nan val_mae_cbf=nan val_mae_att=nan best_epoch=5 bad=4 RAM 0.48 GB
+2026-12-13 11:00:44,928 EPOCH epoch=10 signals=19998720 time_s=46.7 train_loss=nan val_loss=nan val_mae_cbf=nan val_mae_att=nan best_epoch=5 bad=5 RAM 0.48 GB
+2026-12-13 11:01:30,895 EPOCH epoch=11 signals=21998592 time_s=45.8 train_loss=nan val_loss=nan val_mae_cbf=nan val_mae_att=nan best_epoch=5 bad=6 RAM 0.48 GB
+2026-12-13 11:02:17,853 EPOCH epoch=12 signals=23998464 time_s=46.8 train_loss=nan val_loss=nan val_mae_cbf=nan val_mae_att=nan best_epoch=5 bad=7 RAM 0.48 GB
+2026-12-13 11:03:04,392 EPOCH epoch=13 signals=25998336 time_s=46.4 train_loss=nan val_loss=nan val_mae_cbf=nan val_mae_att=nan best_epoch=5 bad=8 RAM 0.48 GB
+2026-12-13 11:03:50,591 EPOCH epoch=14 signals=27998208 time_s=46.1 train_loss=nan val_loss=nan val_mae_cbf=nan val_mae_att=nan best_epoch=5 bad=9 RAM 0.25 GB
+2026-12-13 11:04:34,741 EPOCH epoch=15 signals=29998080 time_s=44.0 train_loss=nan val_loss=nan val_mae_cbf=nan val_mae_att=nan best_epoch=5 bad=10 RAM 0.25 GB
+2026-12-13 11:05:18,989 EPOCH epoch=16 signals=31997952 time_s=44.1 train_loss=nan val_loss=nan val_mae_cbf=nan val_mae_att=nan best_epoch=5 bad=11 RAM 0.25 GB
+2026-12-13 11:06:03,211 EPOCH epoch=17 signals=33997824 time_s=44.1 train_loss=nan val_loss=nan val_mae_cbf=nan val_mae_att=nan best_epoch=5 bad=12 RAM 0.25 GB
+2026-12-13 11:06:47,510 EPOCH epoch=18 signals=35997696 time_s=44.2 train_loss=nan val_loss=nan val_mae_cbf=nan val_mae_att=nan best_epoch=5 bad=13 RAM 0.25 GB
+2026-12-13 11:07:31,736 EPOCH epoch=19 signals=37997568 time_s=44.1 train_loss=nan val_loss=nan val_mae_cbf=nan val_mae_att=nan best_epoch=5 bad=14 RAM 0.25 GB
+2026-12-13 11:08:15,923 EPOCH epoch=20 signals=39997440 time_s=44.0 train_loss=nan val_loss=nan val_mae_cbf=nan val_mae_att=nan best_epoch=5 bad=15 RAM 0.24 GB
+2026-12-13 11:09:00,143 EPOCH epoch=21 signals=41997312 time_s=44.1 train_loss=nan val_loss=nan val_mae_cbf=nan val_mae_att=nan best_epoch=5 bad=16 RAM 0.24 GB
+2026-12-13 11:09:44,448 EPOCH epoch=22 signals=43997184 time_s=44.2 train_loss=nan val_loss=nan val_mae_cbf=nan val_mae_att=nan best_epoch=5 bad=17 RAM 0.24 GB
+2026-12-13 11:10:28,740 EPOCH epoch=23 signals=45997056 time_s=44.2 train_loss=nan val_loss=nan val_mae_cbf=nan val_mae_att=nan best_epoch=5 bad=18 RAM 0.24 GB
+2026-12-13 11:11:12,865 EPOCH epoch=24 signals=47996928 time_s=44.0 train_loss=nan val_loss=nan val_mae_cbf=nan val_mae_att=nan best_epoch=5 bad=19 RAM 0.25 GB
+2026-12-13 11:11:57,001 EPOCH epoch=25 signals=49996800 time_s=44.0 train_loss=nan val_loss=nan val_mae_cbf=nan val_mae_att=nan best_epoch=5 bad=20 RAM 0.25 GB
+2026-12-13 11:11:57,128 early stop at epoch 25: no >=0.5% val improvement for 20 epochs (best epoch 5)
+2026-12-13 11:11:57,137 finished: 25 epochs (early stop), best epoch 5, 49,996,800 training signals, 19.9 min

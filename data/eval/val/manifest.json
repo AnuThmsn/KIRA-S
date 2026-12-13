@@ -1,0 +1,29 @@
+{
+  "set": "val",
+  "n": 64,
+  "seed": 9001,
+  "plds6": [
+    0.525,
+    1.025,
+    1.525,
+    2.025,
+    2.525,
+    3.025
+  ],
+  "pld3": [
+    1.525,
+    2.025,
+    3.025
+  ],
+  "n_avg": 4,
+  "files": {
+    "val_000.npz": "5d9f3f314bb0d0124e2fd25fb7796fc057d736650bc5b46009d23732b351650e",
+    "val_001.npz": "733198f1ce92fb71aed72a8fe295c48295e8f19d0eb0c62c61338b7f3cd83daf",
+    "val_002.npz": "b6be0f826eddc9237a6cd6aad56b16902067fddc939e87ae76987715437c5511",
+    "val_003.npz": "105a4437dc75c29e53142ed5388fe4c206149a6ad537ddea608e11389a47074a",
+    "val_004.npz": "994b8bf2da16a3396bde20b7c78e7b48f3c2348025d03b6055e81cab4e141d35",
+    "val_005.npz": "9b7a6cb32c6b60b111543ef9cbe24c951dec1e90ddb57a62331d1815bb15618a",
+    "val_006.npz": "fb5fe431b52c0df10942519db7974035b3273333a1d83d4e2fb12bd8392b3e85"
+  },
+  "code_sha256": "1515601e5c7043e951c1745fe4ff4c1c3ad212635c09dc6d576beb78fa046993"
+}

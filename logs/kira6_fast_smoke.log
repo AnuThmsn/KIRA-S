@@ -1,0 +1,12 @@
+2026-12-13 01:53:10,301 run kira6_fast_smoke: plds [0.525, 1.025, 1.525, 2.025, 2.525, 3.025], patch [6, 48, 48], batch 8 x accum 1, epoch 64 patches, budget 64, early stop allowed after 64, params 129487
+2026-12-13 01:53:34,074 EPOCH epoch=1 patches=64 phase=C lr=7.2e-05 time_s=23.6 c_free_gb=22.61 d_free_gb=76.95 ram_gb=2.06 vram_gb=2.674 train_att_nll=6.993 train_cbf_nll=3.571 train_router=1.442 train_grad=0.1686 train_loss=164 train_resynth=306.2 train_resid=0.005782 val_loss=599.5 val_mae_cbf=12.07 val_mae_att=0.5278
+2026-12-13 01:53:34,088 finished: 64 fresh patches, 656,124 voxel curves, 1 epochs
+2026-12-13 01:53:45,307 resumed from epoch_0001.pt: epoch 1, patches 64
+2026-12-13 01:53:45,389 run kira6_fast_smoke: plds [0.525, 1.025, 1.525, 2.025, 2.525, 3.025], patch [6, 48, 48], batch 8 x accum 1, epoch 64 patches, budget 64, early stop allowed after 64, params 129487
+2026-12-13 01:53:45,411 finished: 64 fresh patches, 656,124 voxel curves, 1 epochs
+2026-12-13 01:54:20,510 run kira6_fast_smoke: plds [0.525, 1.025, 1.525, 2.025, 2.525, 3.025], patch [6, 48, 48], batch 8 x accum 1, epoch 64 patches, budget 64, early stop allowed after 64, params 129487
+2026-12-13 01:54:41,332 EPOCH epoch=1 patches=64 phase=C lr=7.2e-05 time_s=20.67 c_free_gb=22.61 d_free_gb=76.95 ram_gb=2.037 vram_gb=2.674 train_att_nll=6.993 train_cbf_nll=3.571 train_router=1.442 train_grad=0.1686 train_loss=164 train_resynth=306.2 train_resid=0.005782 val_loss=599.5 val_mae_cbf=12.07 val_mae_att=0.5278
+2026-12-13 01:54:41,345 finished: 64 fresh patches, 656,124 voxel curves, 1 epochs
+2026-12-13 01:56:59,827 run kira6_fast_smoke: plds [0.525, 1.025, 1.525, 2.025, 2.525, 3.025], patch [6, 48, 48], batch 8 x accum 1, epoch 64 patches, budget 64, early stop allowed after 64, params 129487
+2026-12-13 01:59:41,950 EPOCH epoch=1 patches=64 phase=C lr=7.2e-05 time_s=162 c_free_gb=16.71 d_free_gb=76.95 ram_gb=2.431 vram_gb=2.674 train_att_nll=6.993 train_cbf_nll=3.571 train_router=1.442 train_grad=0.1686 train_loss=164 train_resynth=306.2 train_resid=0.005782 val_loss=599.5 val_mae_cbf=12.07 val_mae_att=0.5278
+2026-12-13 01:59:41,979 finished: 64 fresh patches, 656,124 voxel curves, 1 epochs

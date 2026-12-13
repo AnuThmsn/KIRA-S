@@ -1,0 +1,2 @@
+train: {name: abl_m4_single, plds: pld3, budget: 15000, early_stop_after: 15000, warmup_steps: 150, phase_b_only: true}
+arch: {single_head: true}

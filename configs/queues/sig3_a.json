@@ -1,0 +1,4 @@
+{"name": "sig3_a", "steps": [
+ {"name": "sig_tests_v3", "args": ["signal/sig_tests.py"]},
+ {"name": "train_kiras6_v3", "args": ["signal/sig_train.py", "kiras6"]},
+ {"name": "train_mlp6_v3", "args": ["signal/sig_train.py", "mlp6"]}]}

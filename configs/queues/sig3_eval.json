@@ -1,0 +1,4 @@
+{"name": "sig3_eval", "steps": [
+ {"name": "wait_sig3_b", "args": ["-c", "import json,time,pathlib\np=pathlib.Path(r'D:/fiinal year project/s8 work/kira_net/logs/queue_sig3_b_status.json')\nwhile not (p.exists() and json.loads(p.read_text()).get('queue_state')): time.sleep(60)"]},
+ {"name": "sig_eval_v3", "args": ["signal/sig_eval.py"]},
+ {"name": "sig_report_v3", "args": ["signal/sig_report.py"]}]}

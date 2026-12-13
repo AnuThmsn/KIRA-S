@@ -1,0 +1,1 @@
+{"name": "sig_k6", "steps": [{"name": "train_kiras6_v2", "args": ["signal/sig_train.py", "kiras6"]}]}

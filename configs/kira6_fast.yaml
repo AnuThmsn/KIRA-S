@@ -1,0 +1,16 @@
+# Fast plan: first KIRA-3 vs KIRA-6 result. Plain single-T1 Buxton only (no dispersion/macrovascular),
+# residual term and M6 residual basis off (M6 Buxton re-synthesis on). Budget N set from the benchmark.
+train:
+  name: kira6_fast
+  plds: pld6
+  patch: [6, 48, 48]          # 2.5D slab; M3 kernels (3,7,7) with replicate padding in z
+  budget: 18000
+  epoch_patches: 4500
+  early_stop_after: 10800
+  patience: 3
+  batch: 8
+  accum: 1
+  warmup_steps: 250
+  robust_share: 0.0
+  lam: {resid: 0.0}
+arch: {residual_basis: false}

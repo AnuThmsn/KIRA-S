@@ -1,0 +1,32 @@
+{
+  "set": "test_unseen",
+  "n": 100,
+  "seed": 9005,
+  "plds6": [
+    0.525,
+    1.025,
+    1.525,
+    2.025,
+    2.525,
+    3.025
+  ],
+  "pld3": [
+    1.525,
+    2.025,
+    3.025
+  ],
+  "n_avg": 4,
+  "files": {
+    "test_unseen_000.npz": "a765b74bc3bfaa4c0541caa7cf8db1b80aa794522172ebd7edfef08797ebbfe5",
+    "test_unseen_001.npz": "0303930f5725e1b15d58b0f44224fccad8cc41c890fbce62df05dc1689ead296",
+    "test_unseen_002.npz": "9beb38232d036823fdd3d7e3e52cc6cec8f699707448485c70efce48f6d0d2da",
+    "test_unseen_003.npz": "a2fd9d31d5a4d1305ccab224ac5ee4fe025aec8a5f419e38856f83bbaefd1d09",
+    "test_unseen_004.npz": "00e8ed2ac823f445779f88f5de902cf87547ec1ea60cd68ef22cbc8cb5b4bc83",
+    "test_unseen_005.npz": "bf078abc72620160771b01bafe5cdd559cdeb76a9f7965109d274d7268530cf7",
+    "test_unseen_006.npz": "a8aeb992f8ab3995fe2811666c8b81d5f4b9860bd3f204ed57d2d0887158fc2f",
+    "test_unseen_007.npz": "e646daf4a4954ca2737d380b8c5d08acbc6a142b69a1e781a3fb1c28aeabe50f",
+    "test_unseen_008.npz": "6ffb77c7c4145e49346530e8dbc80afbd56ed6fea5b9cdcd18dcd404a7d2a418",
+    "test_unseen_009.npz": "0fff8f0b1318c1bc20ca9d54d5318b8e99d12b65919b922c9d7426f161cdddb1"
+  },
+  "code_sha256": "33086cf68138219a54ac29e48e63d613da1799efeeac57b36ef4605c00d61242"
+}

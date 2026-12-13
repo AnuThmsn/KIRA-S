@@ -1,0 +1,94 @@
+# KIRA-Net v2 — default configuration (brief v2). Physics constants live in physics.yaml.
+seed: 1234
+
+sim:
+  patch: [24, 64, 64]          # z, y, x
+  patch_fallback: [16, 48, 48]
+  voxel_mm: 3.5
+  fine_factor: 4
+  tissue:
+    gm_share: [0.40, 0.55]     # GM share of brain (fine-grid threshold of fractal noise)
+    csf_share: [0.05, 0.15]
+    noise_beta: [2.2, 3.2]     # power-law exponent of the fractal noise
+    edge_prob: 0.6             # share of patches whose convex brain mask cuts through the patch
+    background_m0: 0.03        # M0 outside the brain, relative
+  tree:
+    bank_dir: data/tree_bank
+    bank_size: 2000
+    bank_max_mb: 500
+    build_time_limit_s: 0.2
+    n_inlets: 3
+    n_attractors: [2000, 5000]
+    seg_len: [1.0, 2.0]        # voxels
+    max_iter: 500
+    kill_radius: 1.5           # voxels
+    v0_cm_s: [20.0, 40.0]
+    v_decay: 0.8
+    inlet_delay: [0.3, 0.8]    # s
+    smooth_sigma: 1.0          # voxels
+    space_scale: [0.9, 1.1]    # bank augmentation: random spatial rescaling about the patch centre
+  prior:                       # pre-registered training prior (section 4d)
+    gm_att_lo: [0.5, 1.3]      # healthy GM ATT range: low end ...
+    gm_att_hi: [1.7, 2.5]      # ... and high end (always within 0.5-2.5 s)
+    wm_extra: [0.2, 0.5]
+    att_clip: [0.3, 3.8]
+    cbf_gm: [40.0, 90.0]
+    cbf_wm: [15.0, 35.0]
+    cbf_tex_amp: 0.15          # +-15 % texture: 1 + 0.15 * clip(z / 2, -1, 1), z a unit Gaussian random field
+    cbf_tex_corr_mm: [5.0, 20.0]
+    cbf_clip: [0.0, 150.0]
+  lesions:
+    stenosis: {share: 0.25, att_add: [0.5, 1.5], cbf_mul: [0.4, 0.8]}
+    infarct: {share: 0.15, n: [1, 3], radius: [1.5, 4.0], cbf_mul: [0.0, 0.2]}
+    hyper: {share: 0.10, n: [1, 2], radius: [1.5, 4.0], cbf_mul: [1.5, 2.0]}
+    independent: {share: 0.10, voxel_share: 0.3}
+  robust:                      # 20 % of training patches, and test_shift
+    share: 0.20
+    disp_k: [1.0, 5.0]
+    disp_theta: [0.05, 0.3]
+    abv: [0.0, 0.015]
+    att_a_frac: [0.5, 0.8]
+  noise:
+    bs: [0.85, 0.98]
+    snr: [3.0, 30.0]           # log-uniform; GM SNR of one PWI at PLD 1.525 s
+    gain_a: [0.0, 1.5]
+    n_avg: [1, 8]
+    m0_gm: 0.86
+    m0_wm: 0.72
+    m0_csf: 1.0
+    m0_scale: [500.0, 3000.0]  # arbitrary scanner units
+  hard:                        # curriculum phase C hard cases
+    snr: [3.0, 6.0]
+    gm_att_lo: [1.3, 1.8]
+    gm_att_hi: [2.3, 2.5]
+
+eval_sets:
+  dir: data/eval
+  chunk: 10                    # patches per .npz file
+  n_avg: 4
+  val: {n: 64, seed: 9001}
+  test_main: {n: 300, seed: 9002, snr: [3, 5, 10, 15, 20, 30]}   # fast plan: may be cut to 150 if generation > 10 min
+  test_shift: {n: 100, seed: 9003, snr: [2.0, 30.0], disp_theta: [0.05, 0.5], abv: [0.0, 0.03]}
+  calib: {n: 100, seed: 9004}
+  test_unseen: {n: 100, seed: 9005}   # added 2026-12-13 after training: fresh held-out brains, test_main's SNR levels, never used for training/selection
+
+train:
+  name: run
+  model: kira
+  plds: pld6                   # key in physics.yaml: pld6 or pld3
+  patch: [16, 48, 48]          # training patch (evaluation uses the frozen 24 x 64 x 64 sets)
+  epoch_patches: 5000
+  budget: 100000               # fresh patches
+  early_stop_after: 100000     # early stopping only after this many patches
+  batch: 1                     # set from the VRAM benchmark (<= 3.5 GB)
+  accum: 8                     # effective batch of 8 patches
+  lr: 2.0e-3
+  weight_decay: 1.0e-4
+  warmup_steps: 1000
+  lr_floor: 0.02               # cosine over the budget, floored at 2 % of lr
+  clip: 1.0
+  amp: true
+  patience: 5
+  curriculum: {a: 0.15, b: 0.55, c: 0.30}
+  lam: {router: 0.2, resynth: 0.5, resid: 0.05, grad: 0.1, distill: 0.5, distill_sd: 0.15}
+  smoke_patches: 64

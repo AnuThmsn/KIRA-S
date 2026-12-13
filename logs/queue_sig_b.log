@@ -1,0 +1,5 @@
+2026-12-13T10:51:46 start train_kiras3: ['signal/sig_train.py', 'kiras3']
+2026-12-13T11:11:58 exit train_kiras3: code 0
+2026-12-13T11:11:58 start train_mlp3: ['signal/sig_train.py', 'mlp3']
+2026-12-13T11:20:50 exit train_mlp3: code 0
+2026-12-13T11:20:50 queue complete

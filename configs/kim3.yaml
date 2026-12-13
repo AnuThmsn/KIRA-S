@@ -1,0 +1,1 @@
+train: {name: kim3, model: kim, plds: pld3, budget: 25000, early_stop_after: 25000, warmup_steps: 150, curriculum: {a: 0.0, b: 0.7, c: 0.3}}

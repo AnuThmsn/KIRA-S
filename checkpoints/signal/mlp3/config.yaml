@@ -1,0 +1,47 @@
+signal:
+  batch: 1024
+  lr: 0.0003
+  weight_decay: 0.0001
+  epochs: 200
+  warmup_epochs: 5
+  patience: 20
+  min_rel_improve: 0.001
+  min_epochs: 60
+  freeze_noise: false
+  train_snr:
+  - 2.0
+  - 60.0
+  train_noise_free_share: 0.05
+  train_high_snr:
+  - 60.0
+  - 200.0
+  train_high_snr_share: 0.05
+  train_n_avg:
+  - 1
+  - 8
+  seed: 4321
+  lam:
+    router: 0.2
+    resynth: 0.1
+  resynth_clip_sigma: 10.0
+  resynth_plds: acquired_plus_dense_from_first
+  resynth_sigma_floor_snr: 200
+  runs:
+    kiras6:
+      model: kiras
+      k: 6
+      name: KIRA-S6
+    kiras3:
+      model: kiras
+      k: 3
+      name: KIRA-S3
+    mlp6:
+      model: mlp
+      k: 6
+      name: MLP-6
+    mlp3: &id001
+      model: mlp
+      k: 3
+      name: MLP-3
+  cuda_graph: true
+run: *id001

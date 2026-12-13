@@ -1,0 +1,52 @@
+2026-12-13 10:53:08,819 MLP-3: no checkpoint, skipped
+2026-12-13 10:53:08,820 MLP-6: no checkpoint, skipped
+2026-12-13 10:53:11,026 test_signal KIRA-S3: CBF MAE 3.027, ATT MAE 0.2048 (1 s)
+2026-12-13 10:53:11,318 test_signal KIRA-S6: CBF MAE 3.222, ATT MAE 0.1284 (0 s)
+2026-12-13 10:53:13,629 test_signal NLLS-3: CBF MAE 3.436, ATT MAE 0.3760 (2 s)
+2026-12-13 10:53:15,921 test_signal NLLS-6: CBF MAE 2.430, ATT MAE 0.1326 (2 s)
+2026-12-13 10:53:20,753 test_snr_signal noise-free: done
+2026-12-13 10:53:25,321 test_snr_signal 10: done
+2026-12-13 10:53:29,918 test_snr_signal 20: done
+2026-12-13 10:53:34,495 test_snr_signal 30: done
+2026-12-13 10:53:39,067 test_snr_signal 40: done
+2026-12-13 10:53:43,644 test_snr_signal 50: done
+2026-12-13 10:54:32,953 test_voxels: 3 patches
+2026-12-13 10:55:01,191 test_snr_slab/noise-free: 3 patches
+2026-12-13 10:55:29,390 test_snr_slab/10: 3 patches
+2026-12-13 10:55:58,414 test_snr_slab/20: 3 patches
+2026-12-13 10:56:28,376 test_snr_slab/30: 3 patches
+2026-12-13 10:56:58,680 test_snr_slab/40: 3 patches
+2026-12-13 10:57:28,558 test_snr_slab/50: 3 patches
+2026-12-13 10:57:28,646 evaluation done in 4.3 min
+2026-12-13 11:25:07,461 test_signal KIRA-S3: CBF MAE 3.636, ATT MAE 0.1934 (14 s)
+2026-12-13 11:25:20,652 test_signal KIRA-S6: CBF MAE 2.399, ATT MAE 0.0841 (13 s)
+2026-12-13 11:25:33,039 test_signal MLP-3: CBF MAE 3.151, ATT MAE 0.1886 (12 s)
+2026-12-13 11:25:45,356 test_signal MLP-6: CBF MAE 2.438, ATT MAE 0.0839 (12 s)
+2026-12-13 11:26:02,898 test_signal NLLS-3: CBF MAE 3.817, ATT MAE 0.3277 (18 s)
+2026-12-13 11:26:21,382 test_signal NLLS-6: CBF MAE 2.862, ATT MAE 0.1044 (18 s)
+2026-12-13 11:26:30,952 test_snr_signal noise-free: done
+2026-12-13 11:26:40,051 test_snr_signal 10: done
+2026-12-13 11:26:49,415 test_snr_signal 20: done
+2026-12-13 11:26:59,718 test_snr_signal 30: done
+2026-12-13 11:27:09,201 test_snr_signal 40: done
+2026-12-13 11:27:18,318 test_snr_signal 50: done
+2026-12-13 13:44:24,081 test_signal KIRA-S3: CBF MAE 2.954, ATT MAE 0.1780 (15 s)
+2026-12-13 13:44:38,958 test_signal KIRA-S6: CBF MAE 2.346, ATT MAE 0.0831 (15 s)
+2026-12-13 13:44:52,557 test_signal MLP-3: CBF MAE 3.093, ATT MAE 0.1824 (14 s)
+2026-12-13 13:45:06,447 test_signal MLP-6: CBF MAE 2.376, ATT MAE 0.0838 (14 s)
+2026-12-13 13:45:23,858 test_signal NLLS-3: CBF MAE 3.817, ATT MAE 0.3277 (17 s)
+2026-12-13 13:45:43,931 test_signal NLLS-6: CBF MAE 2.862, ATT MAE 0.1044 (20 s)
+2026-12-13 13:45:54,364 test_snr_signal noise-free: done
+2026-12-13 13:46:04,323 test_snr_signal 10: done
+2026-12-13 13:46:13,929 test_snr_signal 20: done
+2026-12-13 13:46:23,556 test_snr_signal 30: done
+2026-12-13 13:46:33,182 test_snr_signal 40: done
+2026-12-13 13:46:43,032 test_snr_signal 50: done
+2026-12-13 14:06:17,931 test_voxels: 300 patches
+2026-12-13 14:08:14,445 test_snr_slab/noise-free: 30 patches
+2026-12-13 14:10:02,985 test_snr_slab/10: 30 patches
+2026-12-13 14:11:50,514 test_snr_slab/20: 30 patches
+2026-12-13 14:13:41,195 test_snr_slab/30: 30 patches
+2026-12-13 14:15:24,338 test_snr_slab/40: 30 patches
+2026-12-13 14:17:08,612 test_snr_slab/50: 30 patches
+2026-12-13 14:17:09,871 evaluation done in 33.1 min

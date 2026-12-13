@@ -1,0 +1,36 @@
+{
+ "set": "test_snr_signal",
+ "n": 600000,
+ "plds6": [
+  0.525,
+  1.025,
+  1.525,
+  2.025,
+  2.525,
+  3.025
+ ],
+ "pld3": [
+  1.525,
+  2.025,
+  3.025
+ ],
+ "store_scale": 1000.0,
+ "units": "dM/M0 (x store_scale in file)",
+ "seed": 7300000,
+ "n_avg": 4,
+ "levels": [
+  "noise-free",
+  "10",
+  "20",
+  "30",
+  "40",
+  "50"
+ ],
+ "snr_ref": 0.005904430523514748,
+ "note": "same truths at every level; level i noise seed = seed + 10 + i",
+ "files": {
+  "test_snr_signal_000.npz": "2d6d843a6ce674b3189bba43b903769e142218f76a7229d6e794be21e1923a10",
+  "test_snr_signal_001.npz": "ba084a490e4080578517716e148620a8853ee8bd40cf12a2c6bbe3fde722b20d"
+ },
+ "code_sha256": "33086cf68138219a54ac29e48e63d613da1799efeeac57b36ef4605c00d61242"
+}

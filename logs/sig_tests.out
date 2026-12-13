@@ -1,0 +1,24 @@
+{
+ "perm_K6_cbf_rel": 1.0527730864851037e-06,
+ "perm_K6_att_abs": 4.76837158203125e-07,
+ "scale_K6_cbf_rel": 1.300334588449914e-06,
+ "scale_K6_att_abs": 4.76837158203125e-07,
+ "perm_K3_cbf_rel": 1.0256646874040598e-06,
+ "perm_K3_att_abs": 7.152557373046875e-07,
+ "scale_K3_cbf_rel": 1.1203200074305641e-06,
+ "scale_K3_att_abs": 4.76837158203125e-07,
+ "mask_K3_vs_K6pad_cbf_rel": 1.4671111330244457e-06,
+ "mask_K3_vs_K6pad_att_abs": 7.152557373046875e-07,
+ "noise_free_finite": true,
+ "params_KIRA_S": {
+  "M1": 20288,
+  "trunk": 36096,
+  "M4": 13068,
+  "M5": 10435,
+  "M6": 0,
+  "total": 79887
+ },
+ "params_MLP6": 50818,
+ "params_MLP3": 50434,
+ "pass": true
+}

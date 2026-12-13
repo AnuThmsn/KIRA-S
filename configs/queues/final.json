@@ -1,0 +1,86 @@
+{
+ "name": "final",
+ "steps": [
+  {
+   "name": "archive_preliminary",
+   "args": [
+    "archive_results.py",
+    "preliminary_fast"
+   ]
+  },
+  {
+   "name": "train_kira6_final",
+   "args": [
+    "train.py",
+    "kira6_final.yaml"
+   ]
+  },
+  {
+   "name": "train_kira3_final",
+   "args": [
+    "train.py",
+    "kira3_final.yaml"
+   ]
+  },
+  {
+   "name": "evaluate_final",
+   "args": [
+    "evaluate.py",
+    "test_main"
+   ],
+   "env": {
+    "KIRA_RUNSET": "final"
+   }
+  },
+  {
+   "name": "report_tables_final",
+   "args": [
+    "report_tables.py"
+   ],
+   "env": {
+    "KIRA_RUNSET": "final"
+   }
+  },
+  {
+   "name": "gen_unseen_sets",
+   "args": [
+    "eval_sets.py",
+    "test_unseen",
+    "test_shift"
+   ]
+  },
+  {
+   "name": "evaluate_unseen",
+   "args": [
+    "evaluate.py",
+    "test_unseen"
+   ],
+   "env": {
+    "KIRA_RUNSET": "final",
+    "KIRA_EVAL_NO_COST": "1"
+   }
+  },
+  {
+   "name": "evaluate_shift",
+   "args": [
+    "evaluate.py",
+    "test_shift"
+   ],
+   "env": {
+    "KIRA_RUNSET": "final",
+    "KIRA_EVAL_NO_COST": "1"
+   }
+  },
+  {
+   "name": "compare_unseen",
+   "args": [
+    "compare_unseen.py",
+    "test_unseen",
+    "test_shift"
+   ],
+   "env": {
+    "KIRA_RUNSET": "final"
+   }
+  }
+ ]
+}
