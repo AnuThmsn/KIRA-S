@@ -1,0 +1,5 @@
+2026-12-14 04:07:13,559 run kira3_fix_smoke: plds [1.525, 2.025, 3.025], patch [6, 48, 48], batch 8 x accum 1, epoch 64 patches, budget 64, early stop allowed after 64, params 129487
+C:\Users\ANU THOMSON\AppData\Local\Programs\Python\Python310\lib\site-packages\torch\optim\lr_scheduler.py:224: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn(
+2026-12-14 04:07:41,194 EPOCH epoch=1 patches=64 phase=C lr=4e-05 time_s=27.49 train_time_s=23.36 val_time_s=4.123 c_free_gb=24.69 d_free_gb=75.57 ram_gb=2.046 vram_gb=1.933 train_att_nll=7.131 train_cbf_nll=7.777 train_router=1.123 train_grad=0.1761 train_loss=100.7 train_resynth=171.1 train_resid=0.006411 val_loss=289.4 val_mae_cbf=19.1 val_mae_att=0.5202
+2026-12-14 04:07:41,210 finished: 64 fresh patches, 656,124 voxel curves, 1 epochs

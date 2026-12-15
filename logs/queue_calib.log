@@ -1,0 +1,9 @@
+2026-12-14T00:10:53 start gen_calib_set: ['eval_sets.py', 'calib']
+2026-12-14T00:12:16 exit gen_calib_set: code 0
+2026-12-14T00:12:16 start calibrate_final: ['calibrate.py']
+2026-12-14T00:13:31 exit calibrate_final: code 0
+2026-12-14T00:13:31 start evaluate_final_calibrated: ['evaluate.py', 'test_main']
+2026-12-14T00:32:41 exit evaluate_final_calibrated: code 0
+2026-12-14T00:32:41 start report_tables_calibrated: ['report_tables.py']
+2026-12-14T00:33:14 exit report_tables_calibrated: code 0
+2026-12-14T00:33:14 queue complete

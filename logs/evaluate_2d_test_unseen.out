@@ -1,0 +1,12 @@
+methods: ['KIRA-3', 'KIRA-6', 'KIRA-6-2D', 'NLLS-3', 'NLLS-6']
+  test_unseen: 10/100 patches
+  test_unseen: 20/100 patches
+  test_unseen: 30/100 patches
+  test_unseen: 40/100 patches
+  test_unseen: 50/100 patches
+  test_unseen: 60/100 patches
+  test_unseen: 70/100 patches
+  test_unseen: 80/100 patches
+  test_unseen: 90/100 patches
+  test_unseen: 100/100 patches
+test_unseen: done

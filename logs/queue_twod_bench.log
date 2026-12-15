@@ -1,0 +1,9 @@
+2026-12-14T03:26:11 start bench_kira6_final: ['bench_train.py', 'kira6_final.yaml', '200', '--unsync', '50', '--profile', '10']
+2026-12-14T03:33:57 exit bench_kira6_final: code 0
+2026-12-14T03:33:57 start bench_kira6_2d: ['bench_train.py', 'kira6_2d.yaml', '200', '--unsync', '50']
+2026-12-14T03:40:01 exit bench_kira6_2d: code 0
+2026-12-14T03:40:01 start profile_kira3_epoch: ['bench_train.py', 'kira3_final.yaml', '562', '--unsync', '50', '--profile', '10', '--tag', 'kira3_final_epoch']
+2026-12-14T04:06:33 exit profile_kira3_epoch: code 0
+2026-12-14T04:06:33 start bench_report: ['twod_report.py', 'bench']
+2026-12-14T04:06:33 exit bench_report: code 0
+2026-12-14T04:06:33 queue complete

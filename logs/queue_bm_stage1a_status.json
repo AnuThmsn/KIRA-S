@@ -1,0 +1,18 @@
+{
+  "supervisor_pid": 7800,
+  "started": "2026-12-15T19:38:45",
+  "E01_kiras_bm": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-15T19:38:45",
+    "ended": "2026-12-15T19:44:07"
+  },
+  "E02_mlp_bm": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-15T19:44:07",
+    "ended": "2026-12-15T19:48:00"
+  },
+  "queue_state": "complete",
+  "ended": "2026-12-15T19:48:00"
+}

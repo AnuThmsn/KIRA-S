@@ -1,0 +1,3 @@
+### 2026-12-14 — KIRA-6-2D re-evaluation: reproducibility of existing rows (auto)
+- test_main: max |new − archived| of the per-patch sufficient statistics: KIRA-3 0 (rel 0.0e+00), KIRA-6 0 (rel 0.0e+00), NLLS-3 0 (rel 0.0e+00), NLLS-6 0 (rel 0.0e+00); new rows: ['KIRA-6-2D']
+- test_unseen: max |new − archived| of the per-patch sufficient statistics: KIRA-3 0 (rel 0.0e+00), KIRA-6 0 (rel 0.0e+00), NLLS-3 0 (rel 0.0e+00), NLLS-6 0 (rel 0.0e+00); new rows: ['KIRA-6-2D']

@@ -1,0 +1,27 @@
+2026-12-15 20:16:18,402 E11 wide_deep: model kiras, params 268751, train 1,000,000 (fixed), batch 1024, 976 steps/epoch, max 200 epochs, warm-up 4880 steps, sigma_mode const, resynth PLDs [1.525, 1.7, 1.95, 2.025, 2.2, 2.45, 2.525, 2.7, 2.95, 3.025], band weights None, D: free 64 GB
+2026-12-15 20:16:34,123 EPOCH epoch=1 time_s=14.5 train_loss=32.89 val_loss=24.04 val10 cbf_rmse=13.1928 att_rmse=0.7243 | val15 cbf_rmse=13.2855 att_rmse=0.7304 | best_epoch=1 bad=0 rising=0 skipped=0
+2026-12-15 20:16:47,631 EPOCH epoch=2 time_s=13.4 train_loss=20.08 val_loss=4.2188 val10 cbf_rmse=5.4038 att_rmse=0.4397 | val15 cbf_rmse=4.7667 att_rmse=0.4158 | best_epoch=2 bad=0 rising=0 skipped=0
+2026-12-15 20:17:00,956 EPOCH epoch=3 time_s=13.2 train_loss=8.932 val_loss=4.8956 val10 cbf_rmse=5.3343 att_rmse=0.4414 | val15 cbf_rmse=4.5250 att_rmse=0.4149 | best_epoch=2 bad=1 rising=1 skipped=0
+2026-12-15 20:17:14,317 EPOCH epoch=4 time_s=13.3 train_loss=2.974 val_loss=2.9596 val10 cbf_rmse=5.5204 att_rmse=0.4881 | val15 cbf_rmse=4.8180 att_rmse=0.4644 | best_epoch=4 bad=0 rising=0 skipped=0
+2026-12-15 20:17:27,721 EPOCH epoch=5 time_s=13.3 train_loss=4.563 val_loss=1.8951 val10 cbf_rmse=4.6434 att_rmse=0.3950 | val15 cbf_rmse=3.6417 att_rmse=0.3543 | best_epoch=5 bad=0 rising=0 skipped=0
+2026-12-15 20:17:41,034 EPOCH epoch=6 time_s=13.2 train_loss=1.659 val_loss=0.96925 val10 cbf_rmse=4.5756 att_rmse=0.4224 | val15 cbf_rmse=3.7289 att_rmse=0.3788 | best_epoch=6 bad=0 rising=0 skipped=0
+2026-12-15 20:17:54,387 EPOCH epoch=7 time_s=13.2 train_loss=0.7103 val_loss=-0.45943 val10 cbf_rmse=4.5184 att_rmse=0.4074 | val15 cbf_rmse=3.6198 att_rmse=0.3652 | best_epoch=7 bad=0 rising=0 skipped=0
+2026-12-15 20:18:07,828 EPOCH epoch=8 time_s=13.3 train_loss=-0.1062 val_loss=-0.54391 val10 cbf_rmse=4.3428 att_rmse=0.3857 | val15 cbf_rmse=3.4970 att_rmse=0.3476 | best_epoch=8 bad=0 rising=0 skipped=0
+2026-12-15 20:18:21,452 EPOCH epoch=9 time_s=13.5 train_loss=-0.4726 val_loss=-1.0966 val10 cbf_rmse=4.3486 att_rmse=0.3891 | val15 cbf_rmse=3.5129 att_rmse=0.3504 | best_epoch=9 bad=0 rising=0 skipped=0
+2026-12-15 20:18:35,826 EPOCH epoch=10 time_s=14.3 train_loss=-0.7802 val_loss=-1.0352 val10 cbf_rmse=4.3772 att_rmse=0.3932 | val15 cbf_rmse=3.5717 att_rmse=0.3558 | best_epoch=9 bad=1 rising=1 skipped=0
+2026-12-15 20:18:49,377 EPOCH epoch=11 time_s=13.5 train_loss=-0.8054 val_loss=-1.0633 val10 cbf_rmse=4.4042 att_rmse=0.3809 | val15 cbf_rmse=3.5999 att_rmse=0.3466 | best_epoch=9 bad=2 rising=0 skipped=0
+2026-12-15 20:19:29,619 EPOCH epoch=12 time_s=40.1 train_loss=-0.8597 val_loss=-0.81671 val10 cbf_rmse=4.4447 att_rmse=0.3725 | val15 cbf_rmse=3.6159 att_rmse=0.3366 | best_epoch=9 bad=3 rising=1 skipped=0
+2026-12-15 20:20:10,896 EPOCH epoch=13 time_s=41.2 train_loss=-1.065 val_loss=-1.4186 val10 cbf_rmse=4.3199 att_rmse=0.3761 | val15 cbf_rmse=3.5481 att_rmse=0.3412 | best_epoch=13 bad=0 rising=0 skipped=0
+2026-12-15 20:20:47,158 EPOCH epoch=14 time_s=36.1 train_loss=-1.096 val_loss=-1.3853 val10 cbf_rmse=4.3408 att_rmse=0.3795 | val15 cbf_rmse=3.6031 att_rmse=0.3463 | best_epoch=13 bad=1 rising=1 skipped=0
+2026-12-15 20:21:23,115 EPOCH epoch=15 time_s=35.8 train_loss=-1.179 val_loss=-1.2916 val10 cbf_rmse=4.2811 att_rmse=0.3722 | val15 cbf_rmse=3.4877 att_rmse=0.3364 | best_epoch=13 bad=2 rising=2 skipped=0
+2026-12-15 20:22:03,426 EPOCH epoch=16 time_s=40.2 train_loss=-1.065 val_loss=-1.422 val10 cbf_rmse=4.2526 att_rmse=0.3665 | val15 cbf_rmse=3.4757 att_rmse=0.3312 | best_epoch=16 bad=0 rising=0 skipped=0
+2026-12-15 20:22:39,187 EPOCH epoch=17 time_s=35.6 train_loss=-1.227 val_loss=-1.2491 val10 cbf_rmse=4.2584 att_rmse=0.3688 | val15 cbf_rmse=3.4953 att_rmse=0.3350 | best_epoch=16 bad=1 rising=1 skipped=0
+2026-12-15 20:23:14,888 EPOCH epoch=18 time_s=35.6 train_loss=-1.272 val_loss=-1.5532 val10 cbf_rmse=4.3382 att_rmse=0.3714 | val15 cbf_rmse=3.5878 att_rmse=0.3384 | best_epoch=18 bad=0 rising=0 skipped=0
+2026-12-15 20:23:50,702 EPOCH epoch=19 time_s=35.7 train_loss=-1.331 val_loss=-1.5053 val10 cbf_rmse=4.2585 att_rmse=0.3679 | val15 cbf_rmse=3.4945 att_rmse=0.3327 | best_epoch=18 bad=1 rising=1 skipped=0
+2026-12-15 20:24:26,321 EPOCH epoch=20 time_s=35.5 train_loss=-1.385 val_loss=-1.5526 val10 cbf_rmse=4.2424 att_rmse=0.3662 | val15 cbf_rmse=3.4918 att_rmse=0.3328 | best_epoch=18 bad=2 rising=0 skipped=0
+2026-12-15 20:25:03,529 EPOCH epoch=21 time_s=37.1 train_loss=-1.411 val_loss=-0.54396 val10 cbf_rmse=4.2252 att_rmse=0.3661 | val15 cbf_rmse=3.5081 att_rmse=0.3320 | best_epoch=18 bad=3 rising=1 skipped=0
+2026-12-15 20:25:36,814 EPOCH epoch=22 time_s=33.2 train_loss=-1.252 val_loss=-1.4391 val10 cbf_rmse=4.2161 att_rmse=0.3678 | val15 cbf_rmse=3.4771 att_rmse=0.3342 | best_epoch=18 bad=4 rising=0 skipped=0
+2026-12-15 20:25:50,156 EPOCH epoch=23 time_s=13.2 train_loss=-1.45 val_loss=-1.3173 val10 cbf_rmse=4.1685 att_rmse=0.3628 | val15 cbf_rmse=3.4278 att_rmse=0.3285 | best_epoch=18 bad=5 rising=1 skipped=0
+2026-12-15 20:26:03,806 EPOCH epoch=24 time_s=13.5 train_loss=-1.321 val_loss=-1.1981 val10 cbf_rmse=4.2772 att_rmse=0.3683 | val15 cbf_rmse=3.5908 att_rmse=0.3362 | best_epoch=18 bad=6 rising=2 skipped=0
+2026-12-15 20:26:17,428 EPOCH epoch=25 time_s=13.5 train_loss=-1.349 val_loss=-1.1558 val10 cbf_rmse=4.2827 att_rmse=0.3659 | val15 cbf_rmse=3.5367 att_rmse=0.3322 | best_epoch=18 bad=7 rising=3 skipped=0
+2026-12-15 20:26:17,530 FAILED (divergence rule): validation loss rose 3 epochs in a row and is > 0.1 x max(|best|, 1) above the best at epoch 25; best epoch 18 kept

@@ -1,0 +1,15 @@
+2026-12-14T04:07:05 start smoke_kira3_fix: ['train.py', 'kira3_fix.yaml', '--smoke']
+2026-12-14T04:07:42 exit smoke_kira3_fix: code 0
+2026-12-14T04:07:42 start train_kira3_fix: ['train.py', 'kira3_fix.yaml']
+2026-12-14T07:10:45 exit train_kira3_fix: code 0
+2026-12-14T07:10:45 start evaluate_fix_test_main: ['evaluate.py', 'test_main']
+2026-12-14T07:30:18 exit evaluate_fix_test_main: code 0
+2026-12-14T07:30:18 start evaluate_fix_test_unseen: ['evaluate.py', 'test_unseen']
+2026-12-14T07:36:20 exit evaluate_fix_test_unseen: code 0
+2026-12-14T07:36:20 start report_tables_fix: ['report_tables.py']
+2026-12-14T07:36:47 exit report_tables_fix: code 0
+2026-12-14T07:36:47 start compare_unseen_fix: ['compare_unseen.py', 'test_unseen']
+2026-12-14T07:36:57 exit compare_unseen_fix: code 0
+2026-12-14T07:36:57 start compare_fix_vs_final: ['compare_fix.py', 'test_main', 'test_unseen']
+2026-12-14T07:37:02 exit compare_fix_vs_final: code 0
+2026-12-14T07:37:02 queue complete

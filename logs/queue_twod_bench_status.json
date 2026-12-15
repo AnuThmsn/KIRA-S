@@ -1,0 +1,30 @@
+{
+  "supervisor_pid": 23916,
+  "started": "2026-12-14T03:26:11",
+  "bench_kira6_final": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-14T03:26:11",
+    "ended": "2026-12-14T03:33:57"
+  },
+  "bench_kira6_2d": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-14T03:33:57",
+    "ended": "2026-12-14T03:40:01"
+  },
+  "profile_kira3_epoch": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-14T03:40:01",
+    "ended": "2026-12-14T04:06:33"
+  },
+  "bench_report": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-14T04:06:33",
+    "ended": "2026-12-14T04:06:33"
+  },
+  "queue_state": "complete",
+  "ended": "2026-12-14T04:06:33"
+}

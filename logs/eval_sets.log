@@ -64,3 +64,15 @@
 2026-12-13 10:18:49,377 test_shift: wrote test_shift_008.npz (32.8 MB)
 2026-12-13 10:18:56,004 test_shift: wrote test_shift_009.npz (32.2 MB)
 2026-12-13 10:18:56,583 test_shift: manifest verified = True
+2026-12-14 00:11:07,282 calib: 100 patches, estimated <= 0.48 GB raw (compressed npz is smaller); free C:24.97GB D:75.82GB
+2026-12-14 00:11:15,756 calib: wrote calib_000.npz (32.3 MB)
+2026-12-14 00:11:22,646 calib: wrote calib_001.npz (32.3 MB)
+2026-12-14 00:11:29,260 calib: wrote calib_002.npz (32.1 MB)
+2026-12-14 00:11:36,056 calib: wrote calib_003.npz (31.9 MB)
+2026-12-14 00:11:42,818 calib: wrote calib_004.npz (32.5 MB)
+2026-12-14 00:11:49,209 calib: wrote calib_005.npz (32.1 MB)
+2026-12-14 00:11:55,656 calib: wrote calib_006.npz (32.4 MB)
+2026-12-14 00:12:01,717 calib: wrote calib_007.npz (32.2 MB)
+2026-12-14 00:12:08,313 calib: wrote calib_008.npz (32.2 MB)
+2026-12-14 00:12:14,962 calib: wrote calib_009.npz (32.2 MB)
+2026-12-14 00:12:15,583 calib: manifest verified = True

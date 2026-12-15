@@ -1,0 +1,19 @@
+2026-12-14T07:37:06 start archive_pre_2d: ['archive_results.py', 'pre_kira6_2d']
+2026-12-14T07:37:07 exit archive_pre_2d: code 0
+2026-12-14T07:37:07 start train_kira6_2d: ['train.py', 'kira6_2d.yaml']
+2026-12-14T09:41:03 exit train_kira6_2d: code 1
+2026-12-14T10:02:18 start train_kira6_2d: ['train.py', 'kira6_2d.yaml']
+2026-12-14T10:15:17 exit train_kira6_2d: code 0
+2026-12-14T10:15:17 start train_report_2d: ['twod_report.py', 'train']
+2026-12-14T10:15:17 exit train_report_2d: code 0
+2026-12-14T10:15:17 start evaluate_2d_test_main: ['evaluate.py', 'test_main']
+2026-12-14T10:35:52 exit evaluate_2d_test_main: code 0
+2026-12-14T10:35:52 start evaluate_2d_test_unseen: ['evaluate.py', 'test_unseen']
+2026-12-14T10:42:23 exit evaluate_2d_test_unseen: code 0
+2026-12-14T10:42:23 start report_tables_2d: ['report_tables.py']
+2026-12-14T10:42:56 exit report_tables_2d: code 0
+2026-12-14T10:42:56 start compare_unseen_2d: ['compare_unseen.py', 'test_unseen', 'test_shift']
+2026-12-14T10:43:08 exit compare_unseen_2d: code 0
+2026-12-14T10:43:08 start repro_check_2d: ['twod_report.py', 'repro']
+2026-12-14T10:43:09 exit repro_check_2d: code 0
+2026-12-14T10:43:09 queue complete

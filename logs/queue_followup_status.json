@@ -1,0 +1,23 @@
+{
+  "supervisor_pid": 7744,
+  "started": "2026-12-14T00:35:38",
+  "sig_eval_medfloor": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-14T00:35:38",
+    "ended": "2026-12-14T01:08:22"
+  },
+  "sig_report_medfloor": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-14T01:08:22",
+    "ended": "2026-12-14T01:09:06"
+  },
+  "train_kira3_fix": {
+    "state": "failed",
+    "retries": 6,
+    "started": "2026-12-14T03:03:43",
+    "ended": "2026-12-14T03:26:01"
+  },
+  "queue_state": "failed at train_kira3_fix"
+}

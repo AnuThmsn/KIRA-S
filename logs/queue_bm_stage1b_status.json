@@ -1,0 +1,12 @@
+{
+  "supervisor_pid": 6840,
+  "started": "2026-12-15T19:48:53",
+  "E01r_kiras_bm_cont": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-15T19:48:53",
+    "ended": "2026-12-15T20:16:03"
+  },
+  "queue_state": "complete",
+  "ended": "2026-12-15T20:16:03"
+}

@@ -1,0 +1,54 @@
+{
+  "supervisor_pid": 12656,
+  "started": "2026-12-14T07:37:06",
+  "archive_pre_2d": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-14T07:37:06",
+    "ended": "2026-12-14T07:37:07"
+  },
+  "train_kira6_2d": {
+    "state": "done",
+    "retries": 1,
+    "started": "2026-12-14T10:02:18",
+    "ended": "2026-12-14T10:15:17"
+  },
+  "train_report_2d": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-14T10:15:17",
+    "ended": "2026-12-14T10:15:17"
+  },
+  "evaluate_2d_test_main": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-14T10:15:17",
+    "ended": "2026-12-14T10:35:52"
+  },
+  "evaluate_2d_test_unseen": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-14T10:35:52",
+    "ended": "2026-12-14T10:42:23"
+  },
+  "report_tables_2d": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-14T10:42:23",
+    "ended": "2026-12-14T10:42:56"
+  },
+  "compare_unseen_2d": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-14T10:42:56",
+    "ended": "2026-12-14T10:43:08"
+  },
+  "repro_check_2d": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-14T10:43:08",
+    "ended": "2026-12-14T10:43:09"
+  },
+  "queue_state": "complete",
+  "ended": "2026-12-14T10:43:09"
+}

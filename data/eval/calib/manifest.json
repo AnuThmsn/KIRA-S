@@ -1,0 +1,32 @@
+{
+  "set": "calib",
+  "n": 100,
+  "seed": 9004,
+  "plds6": [
+    0.525,
+    1.025,
+    1.525,
+    2.025,
+    2.525,
+    3.025
+  ],
+  "pld3": [
+    1.525,
+    2.025,
+    3.025
+  ],
+  "n_avg": 4,
+  "files": {
+    "calib_000.npz": "87675c34f6cbe50b0b5b98c294d970d887bbc154fe832f5343737a1fa265daa1",
+    "calib_001.npz": "cd7aa62a0fd604f2ea4e376f1185818be1264f4497ffc2431b69146e9b3eb49e",
+    "calib_002.npz": "8c290a7297bbad13fff665b5111a46024504a2fabcdb4abf4bb3e1b8afcdbc66",
+    "calib_003.npz": "15b98dc6ff4c6c2c18bfd8fa48758aa3da8a5f1207924258b94a0004e7cfd320",
+    "calib_004.npz": "2e1c1816c95aefe7955ab4869847fb6f7493ff6149f151f39e8b0eb426948d00",
+    "calib_005.npz": "d3c61f94596b8cdab27e4873425b758cf202245fc1d3cd98ac87e79c1ba67744",
+    "calib_006.npz": "d878ad1477fbbc5993a7206506e946fda4a7e5640b12154b1533b08b6e01f1c0",
+    "calib_007.npz": "b815c458c897736a2a1e77eaf1c2a50844c22a0cf8d13b4db245c51c2b37c12a",
+    "calib_008.npz": "4644edc216d65d09b0b5dd6f97cd6935ac93f2a0afb665df73d74a53ff62914c",
+    "calib_009.npz": "f202b1d8e31bb740a36c3e246c4ebe2d7f6c8a886e0089f3263182b192c79f5a"
+  },
+  "code_sha256": "69a7742472c81f54b8fefb347d0c14538548989e461ccb4cf020bcb597bcf951"
+}

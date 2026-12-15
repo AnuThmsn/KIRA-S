@@ -1,0 +1,11 @@
+2026-12-15T20:16:09 start E11_wide_deep: ['D:/fiinal year project/s8 work/kira_net/experiments/bmcode/bm_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E11_wide_deep']
+2026-12-15T20:26:18 exit E11_wide_deep: code 0
+2026-12-15T20:26:18 start E12a_data2x: ['D:/fiinal year project/s8 work/kira_net/experiments/bmcode/bm_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E12a_data2x']
+2026-12-15T20:57:06 exit E12a_data2x: code 0
+2026-12-15T20:57:06 start E13a_snr_kira: ['D:/fiinal year project/s8 work/kira_net/experiments/bmcode/bm_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E13a_snr_kira']
+2026-12-15T21:12:39 exit E13a_snr_kira: code 0
+2026-12-15T21:12:39 start E13b_snr_logu_bench: ['D:/fiinal year project/s8 work/kira_net/experiments/bmcode/bm_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E13b_snr_logu_bench']
+2026-12-15T21:17:15 exit E13b_snr_logu_bench: code 0
+2026-12-15T21:17:15 start E14_log_tokens: ['D:/fiinal year project/s8 work/kira_net/experiments/bmcode/bm_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E14_log_tokens']
+2026-12-15T21:22:41 exit E14_log_tokens: code 0
+2026-12-15T21:22:41 start E15a_lin_cbf005: ['D:/fiinal year project/s8 work/kira_net/experiments/bmcode/bm_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E15a_lin_cbf005']

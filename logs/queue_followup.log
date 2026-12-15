@@ -1,0 +1,17 @@
+2026-12-14T00:35:38 start sig_eval_medfloor: ['signal/sig_eval.py']
+2026-12-14T01:08:22 exit sig_eval_medfloor: code 0
+2026-12-14T01:08:22 start sig_report_medfloor: ['signal/sig_report.py']
+2026-12-14T01:09:06 exit sig_report_medfloor: code 0
+2026-12-14T01:09:06 start train_kira3_fix: ['train.py', 'kira3_fix.yaml']
+2026-12-14T01:31:35 exit train_kira3_fix: code 1
+2026-12-14T01:32:05 start train_kira3_fix: ['train.py', 'kira3_fix.yaml']
+2026-12-14T01:54:32 exit train_kira3_fix: code 1
+2026-12-14T01:55:02 start train_kira3_fix: ['train.py', 'kira3_fix.yaml']
+2026-12-14T02:17:30 exit train_kira3_fix: code 1
+2026-12-14T02:18:00 start train_kira3_fix: ['train.py', 'kira3_fix.yaml']
+2026-12-14T02:40:21 exit train_kira3_fix: code 1
+2026-12-14T02:40:51 start train_kira3_fix: ['train.py', 'kira3_fix.yaml']
+2026-12-14T03:03:13 exit train_kira3_fix: code 1
+2026-12-14T03:03:43 start train_kira3_fix: ['train.py', 'kira3_fix.yaml']
+2026-12-14T03:26:01 exit train_kira3_fix: code 1
+2026-12-14T03:26:01 train_kira3_fix failed 5 times: queue halted

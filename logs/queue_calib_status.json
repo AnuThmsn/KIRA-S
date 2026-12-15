@@ -1,0 +1,30 @@
+{
+  "supervisor_pid": 6808,
+  "started": "2026-12-14T00:10:53",
+  "gen_calib_set": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-14T00:10:53",
+    "ended": "2026-12-14T00:12:16"
+  },
+  "calibrate_final": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-14T00:12:16",
+    "ended": "2026-12-14T00:13:31"
+  },
+  "evaluate_final_calibrated": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-14T00:13:31",
+    "ended": "2026-12-14T00:32:41"
+  },
+  "report_tables_calibrated": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-14T00:32:41",
+    "ended": "2026-12-14T00:33:14"
+  },
+  "queue_state": "complete",
+  "ended": "2026-12-14T00:33:14"
+}

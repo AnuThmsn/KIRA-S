@@ -1,0 +1,39 @@
+{
+  "supervisor_pid": 16460,
+  "started": "2026-12-15T20:16:09",
+  "E11_wide_deep": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-15T20:16:09",
+    "ended": "2026-12-15T20:26:18"
+  },
+  "E12a_data2x": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-15T20:26:18",
+    "ended": "2026-12-15T20:57:06"
+  },
+  "E13a_snr_kira": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-15T20:57:06",
+    "ended": "2026-12-15T21:12:39"
+  },
+  "E13b_snr_logu_bench": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-15T21:12:39",
+    "ended": "2026-12-15T21:17:15"
+  },
+  "E14_log_tokens": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-15T21:17:15",
+    "ended": "2026-12-15T21:22:41"
+  },
+  "E15a_lin_cbf005": {
+    "state": "running",
+    "retries": 0,
+    "started": "2026-12-15T21:22:41"
+  }
+}
