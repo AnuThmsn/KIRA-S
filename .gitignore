@@ -9,3 +9,10 @@ __pycache__/
 # checkpoints: keep only best.pt (fp16 weights), meta.json, config.yaml; drop per-epoch weights and optimiser states
 checkpoints/**/*.pt
 !checkpoints/**/best.pt
+# signal experiments: keep best.pt (fp16) + meta/config; drop per-epoch weights, optimiser states, smoke runs
+experiments/**/ckpt/*.pt
+!experiments/**/ckpt/best.pt
+experiments/**/ckpt_smoke/
+checkpoints/*_smoke/
+# prediction caches (regenerated exactly by bm_eval / bm_valcmp / bayes scripts)
+experiments/**/*.npz
