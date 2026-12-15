@@ -1,0 +1,72 @@
+{
+ "name": "fix2",
+ "steps": [
+  {
+   "name": "smoke_kira3_fix",
+   "args": [
+    "train.py",
+    "kira3_fix.yaml",
+    "--smoke"
+   ]
+  },
+  {
+   "name": "train_kira3_fix",
+   "args": [
+    "train.py",
+    "kira3_fix.yaml"
+   ]
+  },
+  {
+   "name": "evaluate_fix_test_main",
+   "args": [
+    "evaluate.py",
+    "test_main"
+   ],
+   "env": {
+    "KIRA_RUNSET": "fix",
+    "KIRA_EVAL_OUT": "D:/fiinal year project/s8 work/kira_net/results/kira3_fix/eval"
+   }
+  },
+  {
+   "name": "evaluate_fix_test_unseen",
+   "args": [
+    "evaluate.py",
+    "test_unseen"
+   ],
+   "env": {
+    "KIRA_RUNSET": "fix",
+    "KIRA_EVAL_OUT": "D:/fiinal year project/s8 work/kira_net/results/kira3_fix/eval",
+    "KIRA_EVAL_NO_COST": "1"
+   }
+  },
+  {
+   "name": "report_tables_fix",
+   "args": [
+    "report_tables.py"
+   ],
+   "env": {
+    "KIRA_RUNSET": "fix",
+    "KIRA_RES_OUT": "D:/fiinal year project/s8 work/kira_net/results/kira3_fix"
+   }
+  },
+  {
+   "name": "compare_unseen_fix",
+   "args": [
+    "compare_unseen.py",
+    "test_unseen"
+   ],
+   "env": {
+    "KIRA_RUNSET": "fix",
+    "KIRA_RES_OUT": "D:/fiinal year project/s8 work/kira_net/results/kira3_fix"
+   }
+  },
+  {
+   "name": "compare_fix_vs_final",
+   "args": [
+    "compare_fix.py",
+    "test_main",
+    "test_unseen"
+   ]
+  }
+ ]
+}

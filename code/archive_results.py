@@ -17,7 +17,7 @@ def main() -> None:
         return
     diskguard.check("archive")
     dst.mkdir(parents=True)
-    for f in ("main_table.md", "main_table.csv"):
+    for f in ("main_table.md", "main_table.csv", "report.md", "unseen_comparison.md", "unseen_comparison.json"):
         if (RES / f).exists():
             shutil.copy2(RES / f, dst / f)
     if (RES / "eval").exists():

@@ -190,6 +190,33 @@ def fig_sweep(S, prefix, fname, title):
     plt.close(fig)
 
 
+def write_3v6(S) -> None:
+    """3-PLD vs 6-PLD at each SNR level (overall), with 95 % CIs: KIRA-S3 vs S6 on both sweeps, KIRA-3 vs 6 on the slab sweep."""
+    L = ["# 3-PLD vs 6-PLD at each SNR level (overall; 95 % bootstrap CIs)", "",
+         "† spatial KIRA-3/6 outside their training range (SNR 3-30).", f"Signal-model σ̂ median floor: {sc.MED_FLOOR or 'off'}.", ""]
+    for prefix, pairs, title in (("test_snr_signal", [("KIRA-S3", "KIRA-S6")], "test_snr_signal — 100,000 single voxels"),
+                                 ("test_snr_slab", [("KIRA-S3", "KIRA-S6"), ("KIRA-3", "KIRA-6")],
+                                  "test_snr_slab — 30 phantom patches, identical voxels")):
+        keys = [f"{prefix}/{l}" for l in sc.LEVEL_NAMES]
+        if not all(k in S.strata for k in keys):
+            continue
+        L += [f"## {title}", ""]
+        for a, b in pairs:
+            if f"{keys[0]}|{a}" not in S.s or f"{keys[0]}|{b}" not in S.s:
+                continue
+            for tgt in ("cbf", "att"):
+                d = 2 if tgt == "cbf" else 3
+                L += [f"### {a} vs {b} — {tgt.upper()} ({UNIT[tgt]})", "",
+                      f"| SNR | {a} MAE | {b} MAE | {a} RMSE | {b} RMSE | {a} CCC | {b} CCC |", "|---|---|---|---|---|---|---|"]
+                for l, k in zip(sc.LEVEL_NAMES, keys):
+                    ra, rb = S.ci(k, a, "all", tgt), S.ci(k, b, "all", tgt)
+                    mk = "†" if a in SPATIAL and l in ("40", "50", "noise-free") else ""
+                    L.append(f"| {l}{mk} | {fmt(ra['mae'], d)} | {fmt(rb['mae'], d)} | {fmt(ra['rmse'], d)} | {fmt(rb['rmse'], d)} | "
+                             f"{fmt(ra['ccc'], 3)} | {fmt(rb['ccc'], 3)} |")
+                L.append("")
+    (sc.RES / "snr_3v6_comparison.md").write_text("\n".join(L), encoding="utf-8")
+
+
 def main() -> None:
     S = Stats()
     rows, hist = training_summary()
@@ -198,6 +225,7 @@ def main() -> None:
          "Plain single-T1 Buxton, fixed constants, M0 = 1. KIRA-S = KIRA without spatial layers (M3 -> residual MLP trunk);",
          "MLP = 4x128 ReLU baseline; NLLS = Levenberg-Marquardt, 5 starts. Spatial KIRA-3/6 = final slab checkpoints.",
          "95 % bootstrap CIs (2,000 resamples) over blocks of 1,000 i.i.d. signals (test_signal) or over patches (test_voxels).",
+         f"Signal-model σ̂ floors: 1e-4 ||y||; median floor {sc.MED_FLOOR or 'off'} (x the signal's median σ̂ over PLDs).",
          "", "## Training", "", *rows, "",
          "Learning curves: `signal_learning_curves.png`. Invariance tests (permutation, joint scale, K = 3/6 masking): "
          "`invariance_tests.json`.", ""]
@@ -226,6 +254,7 @@ def main() -> None:
     (sc.RES / "snr_sweep_table.md").write_text("\n".join(W), encoding="utf-8")
     with open(sc.RES / "snr_sweep_ci.csv", "w", newline="") as f:
         csv.writer(f).writerows(csv_rows)
+    write_3v6(S)
     fig_sweep(S, "test_snr_signal", "snr_sweep_signal.png", "SNR sweep — test_snr_signal (100,000 voxels)")
     fig_sweep(S, "test_snr_slab", "snr_sweep_slab.png", "SNR sweep — test_snr_slab (30 patches, identical voxels)")
     print("signal tables and figures written")

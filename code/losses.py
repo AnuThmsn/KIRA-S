@@ -58,11 +58,12 @@ def residual_penalty(o: dict, mask: Tensor) -> Tensor:
     return _bmean((o["c"].float() ** 2).sum(1), mask)
 
 
-def cbf_grad_l1(o: dict, cbf: Tensor, mask: Tensor) -> Tensor:
-    """L1 between spatial finite differences of predicted and true log(CBF + 1), over brain pairs."""
+def cbf_grad_l1(o: dict, cbf: Tensor, mask: Tensor, axes=(1, 2, 3)) -> Tensor:
+    """L1 between spatial finite differences of predicted and true log(CBF + 1), over brain pairs.
+    axes: dims of [B, Z, Y, X] to difference along; (1, 2, 3) = 3-D (default), (2, 3) = in-plane only."""
     p, t = F.softplus(o["log_cbf"].float()), torch.log1p(cbf.float().clamp(min=0))
     tot, n = 0.0, 0.0
-    for ax in (1, 2, 3):
+    for ax in axes:
         dp, dt = torch.diff(p, dim=ax), torch.diff(t, dim=ax)
         m = mask.narrow(ax, 0, mask.shape[ax] - 1) & mask.narrow(ax, 1, mask.shape[ax] - 1)
         tot = tot + ((dp - dt).abs() * m).sum()
@@ -92,11 +93,12 @@ def distill_kl(o: dict, teacher: dict, mask: Tensor, sd_max: float = 0.15, n_sam
 
 
 def total(o: dict, batch: dict, lam: dict, yhat: Tensor | None = None, y_clean_n: Tensor | None = None,
-          sigma1_n: Tensor | None = None, teacher: dict | None = None, phase_a: bool = False) -> tuple[Tensor, dict]:
+          sigma1_n: Tensor | None = None, teacher: dict | None = None, phase_a: bool = False,
+          edge_axes=(1, 2, 3)) -> tuple[Tensor, dict]:
     """Weighted sum of all active terms; returns (loss, per-term dict of floats)."""
     mask = batch["brain"]
     terms = dict(att_nll=att_nll(o, batch["att"], mask), cbf_nll=cbf_nll(o, batch["cbf"], mask),
-                 router=router_ce(o, batch["regime"], mask), grad=cbf_grad_l1(o, batch["cbf"], mask))
+                 router=router_ce(o, batch["regime"], mask), grad=cbf_grad_l1(o, batch["cbf"], mask, tuple(edge_axes)))
     loss = terms["att_nll"] + terms["cbf_nll"] + lam["router"] * terms["router"] + lam["grad"] * terms["grad"]
     if not phase_a and yhat is not None:
         terms["resynth"] = resynth(yhat, y_clean_n, sigma1_n, mask)

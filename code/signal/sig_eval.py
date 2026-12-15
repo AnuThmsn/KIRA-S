@@ -128,7 +128,7 @@ def floored(d: dict, k: int) -> dict:
     idx = list(range(6)) if k == 6 else sc.IDX3
     y = d["ybar"][:, idx].movedim(1, -1)
     s = d["sig"].clone()
-    s[:, idx] = sc.floor_sig(y, d["sig"][:, idx].movedim(1, -1)).movedim(-1, 1)
+    s[:, idx] = sc.floor_sig(y, d["sig"][:, idx].movedim(1, -1), 0.0).movedim(-1, 1)   # spatial models: 1e-4 floor only
     return {**d, "sig": s}
 
 

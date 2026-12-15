@@ -104,9 +104,14 @@ def _learned(name: str, cfg_name: str, ckpt: str, mc: int = 0) -> Method:
 # Fast plan (user, 2026-12-13): 16x32x32 training, plain single-T1 simulator. Switch back to the full runs later.
 import os
 _RUNSET = os.environ.get("KIRA_RUNSET", "fast")     # fast (preliminary) | final
-KIRA_RUNS = [("KIRA-3", f"kira3_{_RUNSET}.yaml", f"kira3_{_RUNSET}/best.pt"),
-             ("KIRA-6", f"kira6_{_RUNSET}.yaml", f"kira6_{_RUNSET}/best.pt"),
-             ("KIRA-3-D", "kira3_distill.yaml", "kira3_distill/best.pt")]
+if _RUNSET == "fix":       # kira3_fix (restricted re-synthesis) as KIRA-3, against the final KIRA-6; outputs go elsewhere
+    KIRA_RUNS = [("KIRA-3", "kira3_fix.yaml", "kira3_fix/best.pt"), ("KIRA-6", "kira6_final.yaml", "kira6_final/best.pt")]
+else:
+    KIRA_RUNS = [("KIRA-3", f"kira3_{_RUNSET}.yaml", f"kira3_{_RUNSET}/best.pt"),
+                 ("KIRA-6", f"kira6_{_RUNSET}.yaml", f"kira6_{_RUNSET}/best.pt"),
+                 ("KIRA-3-D", "kira3_distill.yaml", "kira3_distill/best.pt"),
+                 # pure 2-D variant (user, 2026-12-14): M3 (1,7,7), CBF stream (1,3,3), in-plane edge loss; used once trained
+                 ("KIRA-6-2D", "kira6_2d.yaml", "kira6_2d/best.pt")]
 
 
 def available() -> list[Method]:

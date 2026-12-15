@@ -18,8 +18,7 @@ import eval_sets as es
 import methods as MT
 
 LEVEL = 0.9
-RUNS = (("KIRA-3", "kira3.yaml", "kira3/best.pt"), ("KIRA-3-D", "kira3_distill.yaml", "kira3_distill/best.pt"),
-        ("KIRA-6", "kira6.yaml", "kira6/best.pt"))
+RUNS = tuple(MT.KIRA_RUNS)      # the active run set (env KIRA_RUNSET: fast | final | fix), same as evaluate.py
 
 
 def conformal_q(scores: np.ndarray, level: float = LEVEL) -> float:

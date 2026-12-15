@@ -1,0 +1,19 @@
+# kira3_fix: copy of kira3_final. Final retrain (user, 2026-12-13): fresh retrain, identical schedule for KIRA-6 and KIRA-3.
+# Plain single-T1 simulator; residual term and M6 residual basis off (M6 Buxton re-synthesis on).
+train:
+  name: kira3_fix
+  plds: pld3
+  patch: [6, 48, 48]
+  budget: 40000                # up to 40,000 fresh slabs: 8 whole epochs of 4,496 = 35,968
+  epoch_patches: 4500
+  early_stop_after: 25000
+  patience: 3
+  batch: 8
+  accum: 1
+  warmup_frac: 0.05            # 5 % of the 5,000 cosine steps = 250
+  robust_share: 0.0
+  lam: {resid: 0.0}
+  resynth_plds: acquired_plus_dense_from_first
+arch: {residual_basis: false}
+# kira3_fix (user, 2026-12-14): identical kira3_final schedule; only change = re-synthesis restricted to the acquired PLDs
+# plus dense PLDs >= the first acquired PLD (1.525 s for PLD3).

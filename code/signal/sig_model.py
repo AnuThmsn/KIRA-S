@@ -33,10 +33,13 @@ class ResBlock(nn.Module):
 
 
 class KiraS(nn.Module):
-    def __init__(self, width: int = 64, blocks: int = 4, rho_clamp: tuple = (-6.0, 3.0), expert_lv_min: float = -7.0):
+    def __init__(self, width: int = 64, blocks: int = 4, rho_clamp: tuple = (-6.0, 3.0), expert_lv_min: float = -7.0,
+                 r_bound: float | None = None, log_tokens: bool = False):
         super().__init__()
+        self.log_tokens = log_tokens                                       # True: log(max(u, 1e-3)) as an extra token feature
+        self.r_bound = r_bound                                             # None = unbounded r (original); b: r = b tanh(r / b)
         self.rho_clamp = rho_clamp                                         # stabiliser (user, 2026-12-13)
-        self.m1 = M.TokenEncoder()                                        # 32-d embedding
+        self.m1 = M.TokenEncoder(n_extra=1 if log_tokens else 0)          # 32-d embedding
         self.trunk_in = nn.Linear(32 + 1, width)
         self.trunk = nn.Sequential(*[ResBlock(width) for _ in range(blocks)], nn.LayerNorm(width))
         self.m4 = M.RegimeExperts(c=width, lv_min=expert_lv_min)        # 1x1x1 convs on [M, C, 1, 1, 1]; log-var in [-7, 2]
@@ -64,7 +67,8 @@ class KiraS(nn.Module):
         w5 = inv / ((inv * km5).sum(1, keepdim=True) / km5.sum(1, keepdim=True))
         s, u, rho, norm = M.scale_shape(y5, s5, w5, kmask)                # M2 (fp32)
         rho = rho.clamp(*self.rho_clamp) * km5                            # rho in [-6, 3]; padded tokens stay 0
-        e = self.m1(u, rho, plds, tau, kmask)                             # [1, 32, M, 1, 1]
+        ex = torch.log(u.clamp(min=1e-3))[:, :, None] * km5[:, :, None] if self.log_tokens else None
+        e = self.m1(u, rho, plds, tau, kmask, ex)                         # [1, 32, M, 1, 1]
         e = e.reshape(32, Mn).t()
         rho_mean = ((rho * km5).sum(1) / km5.sum(1)).reshape(Mn, 1)
         h = self.trunk(self.trunk_in(torch.cat([e, rho_mean.to(e.dtype)], 1)))       # [M, width]
@@ -80,6 +84,8 @@ class KiraS(nn.Module):
         with torch.no_grad():
             dg = (self._g(hf, o["att"] + 0.01, o["pi"], desc) - g0) / 0.01
         r = self.r(us.float())[:, 0]
+        if self.r_bound:
+            r = self.r_bound * torch.tanh(r / self.r_bound)
         s_ = s.reshape(Mn)
         log_cbf = s_ - g0 + r + math.log(ph.CBF_CONST)                    # M5, log-additive (m0rel = 1)
         lv_c = -9.0 + 11.0 * torch.sigmoid(self.cbf_var(hf)[:, 0])

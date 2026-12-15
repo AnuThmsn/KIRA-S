@@ -1,0 +1,5 @@
+{"name": "twod_bench", "steps": [
+ {"name": "bench_kira6_final", "args": ["bench_train.py", "kira6_final.yaml", "200", "--unsync", "50", "--profile", "10"]},
+ {"name": "bench_kira6_2d", "args": ["bench_train.py", "kira6_2d.yaml", "200", "--unsync", "50"]},
+ {"name": "profile_kira3_epoch", "args": ["bench_train.py", "kira3_final.yaml", "562", "--unsync", "50", "--profile", "10", "--tag", "kira3_final_epoch"]},
+ {"name": "bench_report", "args": ["twod_report.py", "bench"]}]}

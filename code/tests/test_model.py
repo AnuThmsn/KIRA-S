@@ -99,6 +99,47 @@ def test_zero_patch():
     assert not bad
 
 
+CFG_2D = {"arch": {"m3_kernel": [1, 7, 7], "cbf_kernel": [1, 3, 3]}}
+
+
+def _zperm_outputs(net, x, perm):
+    """Run net on x and on x with its slices permuted; return (outputs of permuted x, outputs of x permuted)."""
+    xp = dict(x)
+    for k in ("ybar", "sig", "w", "pv"):
+        xp[k] = x[k][:, :, perm]
+    xp["m0rel"] = x["m0rel"][:, perm]
+    o, op = net(x), net(xp)
+    return op, {k: o[k].index_select(o[k].dim() - 3, perm) for k in KEYS + ("cbf",)}
+
+
+@torch.no_grad()
+def test_2d_slice_permutation():
+    """A (1, k, k) model treats every slice independently: permuting the slices of a slab permutes the outputs."""
+    torch.manual_seed(0)
+    net = M.KiraNet(CFG_2D).to(DEV).eval()
+    with torch.no_grad():
+        for p in net.parameters():
+            p.add_(0.05 * torch.randn_like(p))
+    x = _inputs()
+    perm = torch.tensor([4, 2, 0, 5, 1, 3], device=DEV)
+    op, ref = _zperm_outputs(net, x, perm)
+    d = max((op[k] - ref[k]).abs().max().item() for k in KEYS)
+    rel = ((op["cbf"] - ref["cbf"]).abs() / ref["cbf"].abs().clamp(min=1e-12)).max().item()
+    # control: the default 3-D model must NOT be slice-permutation equivariant
+    op3, ref3 = _zperm_outputs(_net(), x, perm)
+    d3 = max((op3[k] - ref3[k]).abs().max().item() for k in KEYS)
+    print(f"  2-D slice permutation: max abs diff {d:.2e}, CBF rel {rel:.2e} (3-D control: {d3:.2e})")
+    assert d == 0.0 and rel == 0.0 and d3 > 1e-4
+
+
+def test_kernel_defaults():
+    net = M.KiraNet()
+    assert net.m3.blocks[0].dw.kernel_size == (3, 7, 7) and net.cbf_stream[0].kernel_size == (3, 3, 3)
+    n2 = M.KiraNet(CFG_2D)
+    assert n2.m3.blocks[0].dw.kernel_size == (1, 7, 7) and n2.cbf_stream[0].kernel_size == (1, 3, 3)
+    assert n2.m3.blocks[0].dw._pad[4:] == (0, 0) and n2.cbf_stream[0]._pad[4:] == (0, 0)
+
+
 def test_size():
     rep = M.param_report(M.KiraNet())
     print("  parameters:", rep)
@@ -110,5 +151,7 @@ if __name__ == "__main__":
     test_scale_equivariance()
     test_variable_k_and_mixed()
     test_zero_patch()
+    test_2d_slice_permutation()
+    test_kernel_defaults()
     test_size()
     print("ALL MODEL TESTS PASSED")

@@ -71,8 +71,10 @@ def scale_shape(ybar: Tensor, sig: Tensor, w: Tensor, kmask: Tensor) -> tuple[Te
 class TokenEncoder(nn.Module):
     """PLD tokens -> 2 pre-norm transformer layers over K -> mean/max pool -> e [B, 32, Z, Y, X]."""
 
-    def __init__(self, d: int = 32, heads: int = 2, ff: int = 64, layers: int = 2, nf: int = 8):
+    def __init__(self, d: int = 32, heads: int = 2, ff: int = 64, layers: int = 2, nf: int = 8, n_extra: int = 0):
         super().__init__()
+        # n_extra > 0 (signal experiments, default 0 = unchanged): extra per-token input features, e.g. log u
+        self.inp_extra = nn.Linear(n_extra, d, bias=False) if n_extra > 0 else None
         self.d, self.heads, self.nf = d, heads, nf
         self.inp = nn.Linear(2 + 4 * nf, d)
         self.layers = nn.ModuleList()
@@ -82,7 +84,7 @@ class TokenEncoder(nn.Module):
                 ln2=nn.LayerNorm(d), ff1=nn.Linear(d, ff), ff2=nn.Linear(ff, d))))
         self.pool = nn.Linear(2 * d, d)
 
-    def forward(self, u: Tensor, rho: Tensor, plds: Tensor, tau: Tensor, kmask: Tensor) -> Tensor:
+    def forward(self, u: Tensor, rho: Tensor, plds: Tensor, tau: Tensor, kmask: Tensor, extra: Tensor | None = None) -> Tensor:
         B, K, Z, Y, X = u.shape
         V = Z * Y * X
         d, H = self.d, self.heads
@@ -91,6 +93,8 @@ class TokenEncoder(nn.Module):
         W = self.inp.weight
         bias = tfeat @ W[:, 2:].t() + self.inp.bias                                            # [B, K, d]
         x = (u.reshape(B, K, V, 1) * W[:, 0] + rho.reshape(B, K, V, 1) * W[:, 1]) + bias[:, :, None]
+        if self.inp_extra is not None and extra is not None:                                    # extra [B, K, n, Z, Y, X]
+            x = x + self.inp_extra(extra.reshape(B, K, -1, V).transpose(2, 3).to(x.dtype))
         x = x.permute(0, 2, 1, 3).reshape(B * V, K, d)                                         # tokens
         km = kmask[:, None, :].expand(B, V, K).reshape(B * V, K)
         attn_mask = km[:, None, None, :]                       # bool: True = attend (dtype-agnostic under AMP)
@@ -205,9 +209,12 @@ class KiraNet(nn.Module):
         c = 48
         self.m1 = TokenEncoder()
         self.film = FiLM()
-        self.m3 = ATTStream(spatial=self.spatial)
+        # depthwise M3 kernel and CBF-stream kernel (z, y, x); defaults = original 3-D model. (1, k, k) = pure 2-D (per slice)
+        self.m3_kernel = tuple(int(v) for v in a.get("m3_kernel", (3, 7, 7)))
+        self.cbf_kernel = tuple(int(v) for v in a.get("cbf_kernel", (3, 3, 3)))
+        self.m3 = ATTStream(k=self.m3_kernel, spatial=self.spatial)
         self.m4 = RegimeExperts(single=a.get("single_head", False))
-        self.cbf_stream = nn.Sequential(PConv3d(KMAX + 3 + 1, 16, 3), nn.GELU())
+        self.cbf_stream = nn.Sequential(PConv3d(KMAX + 3 + 1, 16, self.cbf_kernel), nn.GELU())
         dd = 2 * KMAX + 2
         self.g = nn.Sequential(conv1(c + 1 + 3 + dd, 96), nn.GELU(), conv1(96, 1))
         self.r = nn.Sequential(conv1(16, 32), nn.GELU(), conv1(32, 1))
@@ -240,7 +247,9 @@ class KiraNet(nn.Module):
     def _g(self, h, att, pi, desc_map):
         return self.g(torch.cat([h, att[:, None], pi, desc_map], 1).to(h.dtype)).float()[:, 0]
 
-    def forward(self, x: dict) -> dict:
+    def forward(self, x: dict, oracle: dict | None = None) -> dict:
+        """oracle (diagnostics only): dict(att [B, Z, Y, X], pi [B, 3, Z, Y, X]) replaces the predicted ATT and regime
+        probabilities fed to the M5 CBF head g (and its ATT derivative). None = normal model."""
         ybar, sig, w, kmask = x["ybar"].float(), x["sig"].float(), x["w"].float(), x["kmask"]
         if not self.use_sigma:
             w = torch.ones_like(w)
@@ -267,9 +276,12 @@ class KiraNet(nn.Module):
         desc_map = desc[:, :, None, None, None].expand(-1, -1, Z, Y, X)
         with torch.autocast("cuda", enabled=False):
             hf, pif = h.float(), o["pi"]
-            g0 = self._g(hf, o["att"], pif, desc_map)
+            att_in = o["att"]
+            if oracle is not None:
+                att_in, pif = oracle["att"].float(), oracle["pi"].float()
+            g0 = self._g(hf, att_in, pif, desc_map)
             with torch.no_grad():
-                dg = (self._g(hf, o["att"] + 0.01, pif, desc_map) - g0) / 0.01
+                dg = (self._g(hf, att_in + 0.01, pif, desc_map) - g0) / 0.01
             r = self.r(f.float()).float()[:, 0]
             log_cbf = s - torch.log(m0rel.clamp(min=EPS)) - g0 + r + math.log(ph.CBF_CONST)
             lv_c = -9.0 + 11.0 * torch.sigmoid(self.cbf_var(torch.cat([hf, f.float()], 1))[:, 0])

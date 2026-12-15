@@ -1,0 +1,5 @@
+{"name": "calib", "steps": [
+ {"name": "gen_calib_set", "args": ["eval_sets.py", "calib"]},
+ {"name": "calibrate_final", "args": ["calibrate.py"], "env": {"KIRA_RUNSET": "final"}},
+ {"name": "evaluate_final_calibrated", "args": ["evaluate.py", "test_main"], "env": {"KIRA_RUNSET": "final"}},
+ {"name": "report_tables_calibrated", "args": ["report_tables.py"], "env": {"KIRA_RUNSET": "final"}}]}

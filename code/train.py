@@ -85,12 +85,24 @@ def forward_loss(net, batch, x, cfg, phase, teacher=None, return_out=False):
         import baselines
         res = baselines.loss(o, batch, x, kind)
         return (*res, o) if return_out else res
-    wd = torch.tensor(ph.PHYS["dense_plds"], device="cuda")[None].expand(x["ybar"].shape[0], -1)
+    Bn = x["ybar"].shape[0]
+    dense = torch.tensor(ph.PHYS["dense_plds"], device="cuda")
     yhat, (yc, s1) = None, (None, None)
     if phase != "A":
-        yhat = net.resynth(o, x["m0rel"], wd)
         yc, s1 = normalised_targets(batch, x)
-    res = L.total(o, batch, lam, yhat, yc, s1, teacher=teacher, phase_a=phase == "A")
+        if t.get("resynth_plds", "dense") == "acquired_plus_dense_from_first":
+            # acquired PLDs + dense PLDs >= the first acquired PLD (same rule as resynth_plds in signal/sig_train.py):
+            # no penalty where the protocol carries no information
+            acq = x["plds"][0].float()          # acquired PLDs (same for every patch of a batch)
+            keep = dense >= acq.min() - 1e-6
+            wd = torch.cat([dense[keep], acq])[None].expand(Bn, -1)
+            y_acq = batch["y_clean"] / x["m0med"].reshape(-1, 1, 1, 1, 1)
+            yc = torch.cat([yc[:, keep], y_acq], 1)
+        else:
+            wd = dense[None].expand(Bn, -1)
+        yhat = net.resynth(o, x["m0rel"], wd)
+    res = L.total(o, batch, lam, yhat, yc, s1, teacher=teacher, phase_a=phase == "A",
+                  edge_axes=t.get("edge_axes", (1, 2, 3)))
     return (*res, o) if return_out else res
 
 
@@ -111,6 +123,8 @@ def validate(net, cfg, plds, max_chunks: int | None = None) -> dict:
             batch = dict(brain=db["brain"], att=att, cbf=db["cbf"], regime=regime,
                          y_clean_dense=es.dense_clean(db),
                          sigma_pwi1=(db["sig"][:, 0] * math.sqrt(4.0)).clamp(min=1e-6))
+            if cfg["train"].get("resynth_plds", "dense") != "dense":
+                batch["y_clean"] = es.dense_clean(db, plds)      # noiseless signal at the acquired PLDs
             loss, _, o = forward_loss(net, batch, x, cfg, "B", return_out=True)
             m = db["brain"] & ((db["pv"][:, 0] >= 0.5) | (db["pv"][:, 1] >= 0.5))
             tot += float(loss)
@@ -248,6 +262,8 @@ def run(cfg_path: str, smoke: bool = False, overfit: bool = False, max_epochs: i
                     log(f"DISK GUARD STOP: {e}")
                     return 3
         state["epoch"] += 1
+        t_train = time.time() - t_ep
+        t_v = time.time()
         val = validate(net, cfg, plds, max_chunks=1 if smoke else None) if not overfit else {}
         vl = val.get("val_loss", sums.get("loss", 0) / max(nsum, 1))
         improved = vl < state["best"] - 0.005 * abs(state["best"]) if math.isfinite(state["best"]) else True
@@ -258,7 +274,7 @@ def run(cfg_path: str, smoke: bool = False, overfit: bool = False, max_epochs: i
         state["peak_vram_gb"] = max(state["peak_vram_gb"], torch.cuda.max_memory_allocated() / 1e9)
         fs = diskguard.free_space()
         rec = dict(epoch=state["epoch"], patches=state["patches"], phase=phase, lr=sched.get_last_lr()[0],
-                   time_s=time.time() - t_ep, c_free_gb=fs.c_gb, d_free_gb=fs.d_gb, ram_gb=common.ram_gb(),
+                   time_s=time.time() - t_ep, train_time_s=t_train, val_time_s=time.time() - t_v, c_free_gb=fs.c_gb, d_free_gb=fs.d_gb, ram_gb=common.ram_gb(),
                    vram_gb=torch.cuda.max_memory_allocated() / 1e9,
                    **{f"train_{k}": v / max(nsum, 1) for k, v in sums.items()}, **val)
         state["history"].append(rec)

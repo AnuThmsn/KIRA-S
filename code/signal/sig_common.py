@@ -31,6 +31,9 @@ CKPT = ROOT / "checkpoints" / "signal"
 LOGS = ROOT / "logs"
 STORE_SCALE = 1e3
 SIG_FLOOR = 1e-4                     # sigma_hat >= 1e-4 * ||y||_2
+import os  # noqa: E402
+# optional second floor: sigma_hat >= MED_FLOOR x the signal's median sigma_hat over its PLDs (0 = off; env KIRA_SIG_MED_FLOOR)
+MED_FLOOR = float(os.environ.get("KIRA_SIG_MED_FLOOR", "0"))
 PLD6 = list(ph.PHYS["pld6"])
 PLD3 = list(ph.PHYS["pld3"])
 IDX3 = [PLD6.index(p) for p in PLD3]
@@ -83,10 +86,15 @@ def noisy(clean: torch.Tensor, sigma_pwi: torch.Tensor, n_avg: torch.Tensor, bs:
     return ybar, sig
 
 
-def floor_sig(ybar: torch.Tensor, sig: torch.Tensor) -> torch.Tensor:
-    """sigma_hat floored at 1e-4 * ||y|| (per signal, over its PLDs): noise-free inputs give finite log sigma."""
+def floor_sig(ybar: torch.Tensor, sig: torch.Tensor, med_frac: float = 0.0) -> torch.Tensor:
+    """sigma_hat floored at 1e-4 * ||y|| (per signal, over its PLDs): noise-free inputs give finite log sigma.
+    med_frac > 0 adds a second floor: med_frac x the signal's median sigma_hat over its PLDs (after the first floor),
+    so one chance near-zero sigma_hat cannot take almost all of the 1/sigma^2 weight."""
     nrm = torch.linalg.vector_norm(ybar.float(), dim=-1, keepdim=True)
-    return torch.maximum(sig.float(), SIG_FLOOR * nrm).clamp(min=1e-12)
+    s = torch.maximum(sig.float(), SIG_FLOOR * nrm).clamp(min=1e-12)
+    if med_frac > 0:
+        s = torch.maximum(s, med_frac * s.median(dim=-1, keepdim=True).values)
+    return s
 
 
 def snr_ref() -> float:
@@ -128,11 +136,11 @@ def load_signal_set(name: str, device: str = "cuda") -> dict:
     return t
 
 
-def inputs(ybar6: torch.Tensor, sig6: torch.Tensor, k: int) -> tuple[torch.Tensor, torch.Tensor]:
-    """Slice PLD6 signals to K PLDs and apply the sigma floor."""
+def inputs(ybar6: torch.Tensor, sig6: torch.Tensor, k: int, med_frac: float | None = None) -> tuple[torch.Tensor, torch.Tensor]:
+    """Slice PLD6 signals to K PLDs and apply the sigma floor(s) (med_frac None = the MED_FLOOR setting)."""
     y = ybar6 if k == 6 else ybar6[:, IDX3]
     s = sig6 if k == 6 else sig6[:, IDX3]
-    return y.float(), floor_sig(y, s)
+    return y.float(), floor_sig(y, s, MED_FLOOR if med_frac is None else med_frac)
 
 
 def cfg_signal() -> dict:

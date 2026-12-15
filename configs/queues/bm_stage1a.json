@@ -1,0 +1,3 @@
+{"name": "bm_stage1a", "steps": [
+ {"name": "E01_kiras_bm", "args": ["D:/fiinal year project/s8 work/kira_net/experiments/bmcode/bm_train.py", "D:/fiinal year project/s8 work/kira_net/experiments/E01_kiras_bm"]},
+ {"name": "E02_mlp_bm", "args": ["D:/fiinal year project/s8 work/kira_net/experiments/bmcode/bm_train.py", "D:/fiinal year project/s8 work/kira_net/experiments/E02_mlp_bm"]}]}

@@ -22,9 +22,9 @@ import os
 from pathlib import Path
 RES = Path(os.environ.get("KIRA_RES_OUT", envguard.KIRA_ROOT / "results"))
 EV = RES / "eval"
-ORDER = ["KIRA-3", "KIRA-3-D", "KIRA-6", "NLLS-3", "NLLS-6", "Kim-3", "Kim-6", "Luciw-3", "Luciw-6", "QTMnet-3", "QTMnet-6"]
+ORDER = ["KIRA-3", "KIRA-3-D", "KIRA-6", "KIRA-6-2D", "NLLS-3", "NLLS-6", "Kim-3", "Kim-6", "Luciw-3", "Luciw-6", "QTMnet-3", "QTMnet-6"]
 MARGINS = {"cbf": 2.0, "att": 0.05}        # pre-registered; never change
-PAIRS = [("KIRA-3", "KIRA-6"), ("KIRA-3-D", "KIRA-6"), ("KIRA-3", "NLLS-3"), ("KIRA-6", "NLLS-6"), ("KIRA-3", "NLLS-6")]
+PAIRS = [("KIRA-3", "KIRA-6"), ("KIRA-3-D", "KIRA-6"), ("KIRA-3", "NLLS-3"), ("KIRA-6", "NLLS-6"), ("KIRA-3", "NLLS-6"), ("KIRA-6-2D", "KIRA-6")]
 TGT = {"cbf": 0, "att": 1}
 UNIT = {"cbf": "mL/100 g/min", "att": "s"}
 
@@ -37,7 +37,7 @@ def load(set_name: str) -> dict:
 
 
 def n_plds(name: str) -> int:
-    return 3 if name.endswith("-3") or name == "KIRA-3-D" else 6
+    return 3 if name.endswith("-3") or name.startswith("KIRA-3") else 6
 
 
 def fmt(t, d=3) -> str:

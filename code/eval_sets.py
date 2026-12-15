@@ -108,8 +108,9 @@ def iter_chunks(cfg: dict, name: str, device: str = "cuda"):
         yield d
 
 
-def dense_clean(d: dict) -> torch.Tensor:
-    """Recompute noiseless dense-grid signals [B, 12, Z, Y, X] (scanner units) from stored truth."""
+def dense_clean(d: dict, plds: list[float] | None = None) -> torch.Tensor:
+    """Recompute noiseless signals [B, P, Z, Y, X] (scanner units) from stored truth at `plds`
+    (default: the 12-point dense grid)."""
     B = d["cbf"].shape[0]
     shp = d["cbf"].shape[1:]
     V = int(np.prod(shp))
@@ -118,7 +119,7 @@ def dense_clean(d: dict) -> torch.Tensor:
     par = dict(pgm=d["pv"][:, 0].reshape(B, V, 1), pwm=d["pv"][:, 1].reshape(B, V, 1), cbf_gm=r("cbf_gm"),
                cbf_wm=r("cbf_wm"), att_gm=r("att_gm"), att_wm=r("att_wm"), k=s("disp_k"), theta=s("disp_theta"),
                abv=r("abv"), att_a=s("att_a_frac") * r("att"))
-    wd = torch.tensor(ph.PHYS["dense_plds"], device=d["cbf"].device).reshape(1, 1, -1)
+    wd = torch.tensor(ph.PHYS["dense_plds"] if plds is None else list(plds), device=d["cbf"].device).reshape(1, 1, -1)
     y = ph.full_signal(par, wd, d["robust"].bool().reshape(B, 1, 1)) * d["m0"].reshape(B, V, 1)
     return y.permute(0, 2, 1).reshape(B, -1, *shp)
 
