@@ -1,0 +1,201 @@
+"""KiraSX: KIRA-S with the Stage-2 (CBF-head input) and Stage-3 (block ablation) switches, for KIRA's own signal
+benchmark. Subclass of sig_model.KiraS; with no switch set it computes exactly KiraS.forward (checked by
+ks_tests.py) and shares its state-dict keys, so existing KIRA-S checkpoints load unchanged.
+
+Switches (abl dict; default in brackets):
+  cbf_in  ['full']  CBF head g input: full = (h, ATT, pi, protocol) | h_desc = (h, protocol)  [E21]
+                    | h_detach = h.detach() only [E22] | own_trunk = own trunk on the M1 embedding [E23]
+                    | own_branch = own token encoder + trunk on (u, rho) [E24]
+                    | raw_branch = own encoder + trunk on the raw signal, log CBF regressed directly, no s / r term [E25]
+  m2      [True]    False: no scale-shape split; tokens get y / snr_ref and log(sigma / snr_ref); s = 0   [E31]
+  m1      ['attn']  'flat': MLP over the concatenated per-PLD features instead of set attention            [E32]
+  fourier [True]    False: raw PLD and tau + PLD scalars instead of Fourier time features                  [E33]
+  sigma   [True]    False: no noise input (rho = 0, equal PLD weights in the norm)                          [E34]
+  trunk   [True]    False: heads directly on the 32-d M1 embedding                                          [E35]
+  single_head [False]  one Gaussian ATT head                                                                [E36]
+  r_term  [True]    False: CBF = s - g + const                                                              [E38]
+  att_var_prop [True]  False: ATT variance not propagated into the CBF variance                             [E39]
+  desc    [True]    False: protocol descriptor input to g set to zero                                       [E42]
+forward(..., n_avg) accepts a per-signal tensor [M] (true N in the descriptor); oracle=dict(att, pi) feeds the true
+ATT / regime probabilities to g (evaluation only).
+"""
+from __future__ import annotations
+
+import math
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "code" / "signal"))
+import sig_common as sc  # noqa: E402,I001
+
+import torch  # noqa: E402
+import torch.nn as nn  # noqa: E402
+import torch.nn.functional as F  # noqa: E402
+
+import model as M  # noqa: E402
+import physics as ph  # noqa: E402
+import sig_model as SM  # noqa: E402
+
+KMAX = M.KMAX
+DD = 2 * KMAX + 2
+C0 = sc.snr_ref()                 # raw-signal scale for the no-split variants
+
+
+class RawTimeEncoder(M.TokenEncoder):
+    """TokenEncoder with raw (tau + PLD, PLD) scalars instead of Fourier features [E33]."""
+
+    def __init__(self, d: int = 32, **kw):
+        super().__init__(d=d, **kw)
+        self.inp = nn.Linear(2 + 2, d)
+
+    def forward(self, u, rho, plds, tau, kmask, extra=None):
+        nf = self.nf
+        saved = M.fourier
+        try:
+            M.fourier = lambda t, n=nf: t[..., None]      # [.., 1] instead of [.., 2 nf]
+            return super().forward(u, rho, plds, tau, kmask, extra)
+        finally:
+            M.fourier = saved
+
+
+class FlatEncoder(nn.Module):
+    """[E32] MLP over the concatenated per-PLD (u, rho, Fourier time) features -> 32-d embedding (fixed K)."""
+
+    def __init__(self, k: int, d: int = 32, ff: int = 64, nf: int = 8):
+        super().__init__()
+        self.nf = nf
+        self.net = nn.Sequential(nn.Linear(k * (2 + 4 * nf), ff), nn.GELU(), nn.Linear(ff, d))
+
+    def forward(self, u, rho, plds, tau, kmask, extra=None):
+        B, K, Z, Y, X = u.shape
+        V = Z * Y * X
+        tfeat = torch.cat([M.fourier(tau[:, None] + plds, self.nf), M.fourier(plds, self.nf)], -1)   # [B, K, 32]
+        x = torch.cat([u.reshape(B, K, V, 1), rho.reshape(B, K, V, 1), tfeat[:, :, None].expand(B, K, V, -1)], -1)
+        x = x.permute(0, 2, 1, 3).reshape(B * V, -1)
+        return self.net(x).reshape(B, V, -1).permute(0, 2, 1).reshape(B, -1, Z, Y, X)
+
+
+def _trunk(din: int, width: int, blocks: int):
+    return nn.Sequential(nn.Linear(din, width), *[SM.ResBlock(width) for _ in range(blocks)], nn.LayerNorm(width))
+
+
+class KiraSX(SM.KiraS):
+    def __init__(self, abl: dict | None = None, k: int = 3, width: int = 64, blocks: int = 4, **kw):
+        a = dict(cbf_in="full", m2=True, m1="attn", fourier=True, sigma=True, trunk=True, single_head=False,
+                 r_term=True, att_var_prop=True, desc=True)
+        a.update(abl or {})
+        self.abl = a
+        super().__init__(width=width, blocks=blocks, **kw)
+        hw = width
+        if not a["trunk"]:                                   # [E35] heads on the 32-d embedding
+            del self.trunk_in, self.trunk
+            hw = 32
+            self.m4 = M.RegimeExperts(c=32, lv_min=self.m4.lv_min)
+            self.cbf_var = nn.Sequential(nn.Linear(32, 32), nn.GELU(), nn.Linear(32, 1))
+        if a["single_head"]:                                 # [E36]
+            self.m4 = M.RegimeExperts(c=hw, single=True, lv_min=self.m4.lv_min)
+        if a["m1"] == "flat":                                # [E32]
+            self.m1 = FlatEncoder(k)
+        elif not a["fourier"]:                               # [E33]
+            self.m1 = RawTimeEncoder()
+        ci = a["cbf_in"]
+        gin = dict(full=hw + 1 + 3 + DD, h_desc=hw + DD, h_detach=hw, own_trunk=width, own_branch=width, raw_branch=width)[ci]
+        if ci != "full" or hw != width:
+            self.g = nn.Sequential(nn.Linear(gin, 96), nn.GELU(), nn.Linear(96, 1))
+        if ci == "own_trunk":                                # [E23]
+            self.trunk_c = _trunk(32 + 1, width, blocks)
+        if ci in ("own_branch", "raw_branch"):               # [E24] / [E25]
+            self.m1_c = M.TokenEncoder()
+            self.trunk_c = _trunk(32 + 1, width, blocks)
+        if ci in ("own_trunk", "own_branch", "raw_branch"):
+            self.cbf_var = nn.Sequential(nn.Linear(width, 32), nn.GELU(), nn.Linear(32, 1))
+        self.hw = hw
+
+    def forward(self, ybar, sig, plds, kmask=None, n_avg=4.0, oracle: dict | None = None) -> dict:
+        a = self.abl
+        Mn, K = ybar.shape
+        dev = ybar.device
+        if kmask is None:
+            kmask = torch.ones(1, K, dtype=torch.bool, device=dev)
+        plds = plds.reshape(1, K).float()
+        tau = torch.full((1,), ph.TAU, device=dev)
+        y5 = ybar.float().t().reshape(1, K, Mn, 1, 1)
+        s5 = sig.float().t().reshape(1, K, Mn, 1, 1)
+        km5 = kmask[:, :, None, None, None].float()
+        if a["sigma"]:
+            inv = 1.0 / s5 ** 2
+            w5 = inv / ((inv * km5).sum(1, keepdim=True) / km5.sum(1, keepdim=True))
+        else:                                                # [E34] equal weights
+            w5 = torch.ones_like(s5)
+        s, u, rho, norm = M.scale_shape(y5, s5, w5, kmask)   # M2 (fp32)
+        if not a["m2"]:                                      # [E31] raw signal into the tokens, no scale term
+            u = y5 / C0 * km5
+            rho = torch.log(s5 / C0 + M.EPS) * km5
+            s = torch.zeros_like(s)
+        rho = rho.clamp(*self.rho_clamp) * km5
+        if not a["sigma"]:
+            rho = torch.zeros_like(rho)
+        ex = torch.log(u.clamp(min=1e-3))[:, :, None] * km5[:, :, None] if self.log_tokens else None
+        e = self.m1(u, rho, plds, tau, kmask, ex).reshape(32, Mn).t()
+        rho_mean = ((rho * km5).sum(1) / km5.sum(1)).reshape(Mn, 1)
+        if a["trunk"]:
+            h = self.trunk(self.trunk_in(torch.cat([e, rho_mean.to(e.dtype)], 1)))
+        else:
+            h = e
+        o = self.m4(h.float()[:, :, None, None, None], rho_mean[:, :, None, None, None])
+        o = {k: v.reshape(v.shape[0], -1).squeeze(1) if torch.is_tensor(v) else v for k, v in o.items()}
+        if torch.is_tensor(n_avg) and n_avg.dim() > 0:       # true per-signal N in the descriptor
+            desc = M.protocol_descriptor(plds, kmask, tau, torch.ones(1, device=dev)).expand(Mn, -1).clone()
+            desc[:, -1] = torch.log(n_avg.float())
+        else:
+            desc = M.protocol_descriptor(plds, kmask, tau, torch.full((1,), float(n_avg), device=dev)).expand(Mn, -1)
+        if not a["desc"]:                                    # [E42]
+            desc = torch.zeros_like(desc)
+        order = plds.masked_fill(~kmask, float("inf")).argsort(1)[0]
+        us = u.reshape(K, Mn).t()[:, order]
+        if K < KMAX:
+            us = F.pad(us, (0, KMAX - K))
+        hf = h.float()
+        att_in, pi_in = (o["att"], o["pi"]) if oracle is None else (oracle["att"], oracle["pi"])
+        ci = a["cbf_in"]
+        dg = torch.zeros(Mn, device=dev)
+        hv = hf                                              # features of the CBF-variance head
+        if ci == "full":
+            g0 = self._g(hf, att_in, pi_in, desc)
+            if a["att_var_prop"]:
+                with torch.no_grad():
+                    dg = (self._g(hf, att_in + 0.01, pi_in, desc) - g0) / 0.01
+        elif ci == "h_desc":
+            g0 = self.g(torch.cat([hf, desc], 1)).float()[:, 0]
+        elif ci == "h_detach":
+            hv = hf.detach()
+            g0 = self.g(hv).float()[:, 0]
+        else:
+            if ci == "own_trunk":
+                hc = self.trunk_c(torch.cat([e, rho_mean.to(e.dtype)], 1))
+            else:
+                if ci == "raw_branch":                       # raw signal tokens (no split)
+                    uc = y5 / C0 * km5
+                    rc = (torch.log(s5 / C0 + M.EPS) * km5).clamp(*self.rho_clamp) * km5 if a["sigma"] else torch.zeros_like(y5)
+                else:
+                    uc, rc = u, rho
+                ec = self.m1_c(uc, rc, plds, tau, kmask).reshape(32, Mn).t()
+                rcm = ((rc * km5).sum(1) / km5.sum(1)).reshape(Mn, 1)
+                hc = self.trunk_c(torch.cat([ec, rcm.to(ec.dtype)], 1))
+            hv = hc.float()
+            g0 = self.g(hv).float()[:, 0]
+        r = self.r(us.float())[:, 0]
+        if self.r_bound:
+            r = self.r_bound * torch.tanh(r / self.r_bound)
+        if not a["r_term"] or ci == "raw_branch":
+            r = torch.zeros_like(r)
+        s_ = s.reshape(Mn)
+        if ci == "raw_branch":                               # [E25] log CBF regressed directly
+            log_cbf = -g0 + math.log(40.0)
+        else:
+            log_cbf = s_ - g0 + r + math.log(ph.CBF_CONST)
+        lv_c = -9.0 + 11.0 * torch.sigmoid(self.cbf_var(hv)[:, 0])
+        var = lv_c.exp() + dg ** 2 * o["att_var"]
+        o.update(log_cbf=log_cbf, cbf=log_cbf.exp(), logvar_cbf=lv_c, var_log_cbf=var, norm=norm.reshape(Mn), s=s_)
+        return o
