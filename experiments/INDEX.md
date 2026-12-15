@@ -15,3 +15,7 @@
 | E15a | lin_cbf005 | 1 | aborted | Stopped at epoch 26 when the queue switched to rule v3 (had not failed); superseded by E15av3 | [E15a_lin_cbf005](E15a_lin_cbf005/) |
 | E15av3 | lin_cbf005 | 1 | screened: keep | λ_lin = 0.05: val CBF MAE −0.018 / −0.015, RMSE −0.026 / −0.016 (SNR 10 / 15), ATT MAE −0.0006 / −0.0009, all CIs exclude 0 | [E15av3_lin_cbf005](E15av3_lin_cbf005/) |
 | E15b | lin_cbf010 | 1 | screened: not kept | λ_lin = 0.10: val CBF MAE +0.035 / +0.039, ATT MAE +0.002 worse (CIs exclude 0) | [E15b_lin_cbf010](E15b_lin_cbf010/) |
+| E18 | band_weights | 1 | screened: keep | ATT-band loss weights: val CBF RMSE −0.056 / −0.036, CBF MAE −0.040 / −0.032 (SNR 10 / 15); ATT RMSE +0.004 worse (1.3 %, within 2 % tolerance) | [E18_band_weights](E18_band_weights/) |
+| E14v3 | log_tokens | 1 | screened: keep | log-signal token feature: val CBF MAE −0.018 / −0.017, CBF RMSE −0.023 / −0.011 (n.s. at 15); ATT MAE +0.0012 worse (0.5 %, within tolerance) | [E14v3_log_tokens](E14v3_log_tokens/) |
+| E13bv3 | snr_logu_bench | 1 | screened: keep (marginal) | training SNR log-U 5-500: only CBF MAE 15 −0.017 [−0.031, −0.002] significant; ATT RMSE +0.002 / +0.003 worse (≤ 0.8 %) | [E13bv3_snr_logu_bench](E13bv3_snr_logu_bench/) |
+| E70_diag | diag | B (CBF gap) | done | 82 % of KIRA-S3's CBF MSE gap to Bayes at SNR 2–5, excess variance; oracle σ closes 1/3 of the CBF RMSE gap without retraining (via SNR information, not the M2 weights) | [E70_diag](E70_diag/) |

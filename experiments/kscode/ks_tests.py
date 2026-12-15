@@ -10,7 +10,8 @@ import sig_model as SM
 
 SW = dict(E21=dict(cbf_in="h_desc"), E22=dict(cbf_in="h_detach"), E23=dict(cbf_in="own_trunk"), E24=dict(cbf_in="own_branch"),
           E25=dict(cbf_in="raw_branch"), E31=dict(m2=False), E32=dict(m1="flat"), E33=dict(fourier=False), E34=dict(sigma=False),
-          E35=dict(trunk=False), E36=dict(single_head=True), E38=dict(r_term=False), E39=dict(att_var_prop=False), E42=dict(desc=False))
+          E35=dict(trunk=False), E36=dict(single_head=True), E38=dict(r_term=False), E39=dict(att_var_prop=False), E42=dict(desc=False),
+          E71b=dict(m2_w="equal"), E71c=dict(pool_feat=True), E73=dict(cbf_mix=True))
 
 
 def main():
@@ -36,7 +37,7 @@ def main():
     for name, sw in SW.items():
         net = KM.KiraSX(abl=sw, k=3, r_bound=2.0).cuda()
         o = net(y, s, w, n_avg=torch.randint(1, 9, (y.shape[0],), device="cuda"))
-        loss = o["log_cbf"].mean() + o["att"].mean() + o["var_log_cbf"].mean()
+        loss = o["log_cbf"].mean() + o["att"].mean() + o["var_log_cbf"].mean() + 1e-3 * o["cbf"].mean()
         loss.backward()
         fin = all(torch.isfinite(o[x]).all() for x in ("cbf", "att", "var_log_cbf"))
         ng = sum(p.grad is not None for p in net.parameters())

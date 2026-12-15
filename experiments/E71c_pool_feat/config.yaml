@@ -1,0 +1,13 @@
+# E71c: log(sigma_pool / ||y||_W) as an extra input to the CBF head g and the router
+# CBF-gap job (Stage B), KIRA's own signal benchmark, PLD3. Reference E70_ref = kiras3 exactly (data, seed, schedule,
+# loss, sigma_hat floor 1e-4 only, descriptor N = 4, unbounded r) with divergence rule v3 and selection / early
+# stopping on the val RMSE in z-units over the whole val set (SNR 2-60). One change vs E70_ref (below the line).
+id: E71c
+name: pool_feat
+k: 3
+sig_med_floor: 0.0        # training / validation inputs as kiras3 (1e-4 floor only)
+eval_med_floor: 0.1       # test and val-screen inputs as the reported signal table and E06 (effect on val ~1e-5)
+true_n: false             # as kiras3: descriptor N = 4
+sel_strata: all
+# ---- change vs E70_ref
+abl: {pool_feat: true}

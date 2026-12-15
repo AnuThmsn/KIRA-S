@@ -16,6 +16,13 @@ Switches (abl dict; default in brackets):
   r_term  [True]    False: CBF = s - g + const                                                              [E38]
   att_var_prop [True]  False: ATT variance not propagated into the CBF variance                             [E39]
   desc    [True]    False: protocol descriptor input to g set to zero                                       [E42]
+Stage B (CBF-gap job, E7x; all off by default):
+  m2_w    ['sigma'] 'equal': equal PLD weights in the M2 norm (= weights from a pooled sigma_hat); rho stays per PLD [E71b]
+  pool_feat [False] True: log(sigma_pool / ||y||_W) (sigma_pool^2 = mean_k sigma_hat_k^2) as an extra input to g and to
+                    the router                                                                            [E71c]
+  cbf_mix [False]   True: CBF head = 2-component Gaussian mixture on log(CBF + 1) (component 1 = the original head,
+                    component 2 = offset / variance / weight from a small head on (h, protocol)); o['cbf'] = mixture
+                    mean in linear space; o['cbf_c1'] = exp(log CBF) of component 1                     [E73]
 forward(..., n_avg) accepts a per-signal tensor [M] (true N in the descriptor); oracle=dict(att, pi) feeds the true
 ATT / regime probabilities to g (evaluation only).
 """
@@ -83,7 +90,7 @@ def _trunk(din: int, width: int, blocks: int):
 class KiraSX(SM.KiraS):
     def __init__(self, abl: dict | None = None, k: int = 3, width: int = 64, blocks: int = 4, **kw):
         a = dict(cbf_in="full", m2=True, m1="attn", fourier=True, sigma=True, trunk=True, single_head=False,
-                 r_term=True, att_var_prop=True, desc=True)
+                 r_term=True, att_var_prop=True, desc=True, m2_w="sigma", pool_feat=False, cbf_mix=False)
         a.update(abl or {})
         self.abl = a
         super().__init__(width=width, blocks=blocks, **kw)
@@ -101,7 +108,11 @@ class KiraSX(SM.KiraS):
             self.m1 = RawTimeEncoder()
         ci = a["cbf_in"]
         gin = dict(full=hw + 1 + 3 + DD, h_desc=hw + DD, h_detach=hw, own_trunk=width, own_branch=width, raw_branch=width)[ci]
-        if ci != "full" or hw != width:
+        if a["pool_feat"]:                                   # [E71c] pooled-noise scalar into g and the router
+            assert ci == "full", "pool_feat needs cbf_in = full"
+            gin += 1
+            self.m4.router = M.conv1(hw + 2, 3)
+        if ci != "full" or hw != width or a["pool_feat"]:
             self.g = nn.Sequential(nn.Linear(gin, 96), nn.GELU(), nn.Linear(96, 1))
         if ci == "own_trunk":                                # [E23]
             self.trunk_c = _trunk(32 + 1, width, blocks)
@@ -110,6 +121,10 @@ class KiraSX(SM.KiraS):
             self.trunk_c = _trunk(32 + 1, width, blocks)
         if ci in ("own_trunk", "own_branch", "raw_branch"):
             self.cbf_var = nn.Sequential(nn.Linear(width, 32), nn.GELU(), nn.Linear(32, 1))
+        if a["cbf_mix"]:                                     # [E73] second mixture component on log(CBF + 1)
+            self.mix = nn.Sequential(nn.Linear(hw + DD, 32), nn.GELU(), nn.Linear(32, 3))
+            nn.init.zeros_(self.mix[-1].weight)
+            nn.init.zeros_(self.mix[-1].bias)
         self.hw = hw
 
     def forward(self, ybar, sig, plds, kmask=None, n_avg=4.0, oracle: dict | None = None) -> dict:
@@ -123,7 +138,9 @@ class KiraSX(SM.KiraS):
         y5 = ybar.float().t().reshape(1, K, Mn, 1, 1)
         s5 = sig.float().t().reshape(1, K, Mn, 1, 1)
         km5 = kmask[:, :, None, None, None].float()
-        if a["sigma"]:
+        if a["sigma"] and a["m2_w"] == "equal":              # [E71b] equal weights, rho still per PLD
+            w5 = torch.ones_like(s5)
+        elif a["sigma"]:
             inv = 1.0 / s5 ** 2
             w5 = inv / ((inv * km5).sum(1, keepdim=True) / km5.sum(1, keepdim=True))
         else:                                                # [E34] equal weights
@@ -143,7 +160,12 @@ class KiraSX(SM.KiraS):
             h = self.trunk(self.trunk_in(torch.cat([e, rho_mean.to(e.dtype)], 1)))
         else:
             h = e
-        o = self.m4(h.float()[:, :, None, None, None], rho_mean[:, :, None, None, None])
+        rin = rho_mean
+        if a["pool_feat"]:
+            spool = torch.sqrt((s5 ** 2 * km5).sum(1) / km5.sum(1))            # [1, M, 1, 1]
+            rp = torch.log(spool / norm + M.EPS).clamp(*self.rho_clamp).reshape(Mn, 1)
+            rin = torch.cat([rho_mean, rp], 1)
+        o = self.m4(h.float()[:, :, None, None, None], rin[:, :, None, None, None])
         o = {k: v.reshape(v.shape[0], -1).squeeze(1) if torch.is_tensor(v) else v for k, v in o.items()}
         if torch.is_tensor(n_avg) and n_avg.dim() > 0:       # true per-signal N in the descriptor
             desc = M.protocol_descriptor(plds, kmask, tau, torch.ones(1, device=dev)).expand(Mn, -1).clone()
@@ -157,15 +179,16 @@ class KiraSX(SM.KiraS):
         if K < KMAX:
             us = F.pad(us, (0, KMAX - K))
         hf = h.float()
+        hg = torch.cat([hf, rp.float()], 1) if a["pool_feat"] else hf      # g input features
         att_in, pi_in = (o["att"], o["pi"]) if oracle is None else (oracle["att"], oracle["pi"])
         ci = a["cbf_in"]
         dg = torch.zeros(Mn, device=dev)
         hv = hf                                              # features of the CBF-variance head
         if ci == "full":
-            g0 = self._g(hf, att_in, pi_in, desc)
+            g0 = self._g(hg, att_in, pi_in, desc)
             if a["att_var_prop"]:
                 with torch.no_grad():
-                    dg = (self._g(hf, att_in + 0.01, pi_in, desc) - g0) / 0.01
+                    dg = (self._g(hg, att_in + 0.01, pi_in, desc) - g0) / 0.01
         elif ci == "h_desc":
             g0 = self.g(torch.cat([hf, desc], 1)).float()[:, 0]
         elif ci == "h_detach":
@@ -198,4 +221,16 @@ class KiraSX(SM.KiraS):
         lv_c = -9.0 + 11.0 * torch.sigmoid(self.cbf_var(hv)[:, 0])
         var = lv_c.exp() + dg ** 2 * o["att_var"]
         o.update(log_cbf=log_cbf, cbf=log_cbf.exp(), logvar_cbf=lv_c, var_log_cbf=var, norm=norm.reshape(Mn), s=s_)
+        if a["cbf_mix"]:
+            sg = torch.sigmoid(log_cbf)
+            m1 = F.softplus(log_cbf)                                       # component 1 = L.log1p_cbf_moments
+            v1 = (var * sg ** 2).clamp(min=1e-6)
+            z = self.mix(torch.cat([hv, desc], 1)).float()
+            m2 = m1 + z[:, 0]
+            v2 = ((-9.0 + 11.0 * torch.sigmoid(z[:, 1])).exp() + (dg * sg) ** 2 * o["att_var"]).clamp(min=1e-6)
+            lg = torch.stack([torch.zeros_like(z[:, 2]), z[:, 2] - 2.0], 1)  # component 2 starts at weight 0.12
+            mm, vv = torch.stack([m1, m2], 1), torch.stack([v1, v2], 1)
+            pw = torch.softmax(lg, 1)
+            mean = (pw * (torch.exp((mm + 0.5 * vv).clamp(max=8.0)) - 1.0)).sum(1)
+            o.update(mix_m=mm, mix_v=vv, mix_logit=lg, cbf_c1=o["cbf"], cbf=mean.clamp(min=0.0))
         return o

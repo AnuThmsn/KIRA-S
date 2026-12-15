@@ -49,8 +49,10 @@ def predict(net, cfg, d, oracle=False):
     w = torch.tensor(sc.plds_of(k), device="cuda")
     cb, at = [], []
     for i in range(0, d["cbf"].numel(), 50_000):
-        y, s = sc.inputs(d["ybar6"][i:i + 50_000], d["sig6"][i:i + 50_000], k, med_frac=cfg.get("sig_med_floor", 0.1))
-        n = torch.full((y.shape[0],), 4.0, device="cuda") if cfg.get("true_n", True) else 4.0
+        y, s = sc.inputs(d["ybar6"][i:i + 50_000], d["sig6"][i:i + 50_000], k, med_frac=cfg.get("eval_med_floor", cfg.get("sig_med_floor", 0.1)))
+        if cfg.get("sigma_pool"):                          # [E71a]
+            s = KT.pool_sig(s)
+        n =torch.full((y.shape[0],), 4.0, device="cuda") if cfg.get("true_n", True) else 4.0
         orc = None
         if oracle:
             att = d["att"][i:i + 50_000]

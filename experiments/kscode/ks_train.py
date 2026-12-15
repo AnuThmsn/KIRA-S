@@ -9,6 +9,12 @@ in the descriptor, re-synthesis at the acquired + dense PLDs >= the first acquir
 Selection (user, 2026-12-15): best checkpoint and early stopping on val RMSE in z-units = mean of CBF / ATT RMSE in the
 val SNR bands ~10 ([8.5, 11.5)) and ~20 ([17, 23.5)), each / the training-truth SD. Divergence rule v3 as bm_train.
 budget_epochs: N -> fixed budget (exactly N epochs, no early stop; best checkpoint still selected on val) [Stage 3].
+Stage B (CBF-gap job, E7x) flags, all off by default:
+  sel_strata: all     -> selection / early stopping on the RMSE-z of the whole val set (SNR 2-60) instead of the bands
+  sigma_pool: true    -> sigma_hat_k <- sqrt(mean_k sigma_hat_k^2) (after the floors), training, validation and test [E71a]
+  abl.cbf_mix         -> mixture NLL on log(CBF + 1) for the CBF head [E73]
+  extra_train: [name] -> extra truth pools (data/signal/<name>) appended to the 2M training truths [E75]
+  epoch_size: n       -> an 'epoch' is n signals (default: one pass over the truths), so the schedule in steps is kept
 Outputs: train.log, history.csv, ckpt/ (fp16 weights + separate optimiser files, best.pt)."""
 import ks_model as KM  # noqa: I001  (envguard first)
 
@@ -38,6 +44,22 @@ G: dict = {}
 BANDS = {"10": (8.5, 11.5), "20": (17.0, 23.5)}
 
 
+def pool_sig(s):
+    """[E71a] one pooled sigma_hat per signal: sqrt(mean over its PLDs of sigma_hat^2), broadcast to every PLD."""
+    return torch.sqrt((s.float() ** 2).mean(1, keepdim=True)).expand_as(s).contiguous()
+
+
+def in_sig(s):
+    return pool_sig(s) if CFG.get("sigma_pool") else s
+
+
+def mix_nll(o, cbf):
+    """[E73] NLL of log(CBF + 1) under the 2-component Gaussian mixture."""
+    t = torch.log1p(cbf.float().clamp(min=0))[:, None]
+    lp = -0.5 * (L.LOG2PI + torch.log(o["mix_v"]) + (t - o["mix_m"]) ** 2 / o["mix_v"]) + torch.log_softmax(o["mix_logit"], 1)
+    return -torch.logsumexp(lp, 1).mean()
+
+
 def draw(cbf, att, plds, scfg, ref, g, med):
     """sig_train.draw_noise with the per-signal N returned and the sigma_hat median floor applied."""
     M = cbf.numel()
@@ -55,7 +77,7 @@ def draw(cbf, att, plds, scfg, ref, g, med):
     sp = ref / snr
     yb, sg = sc.noisy(clean, sp, n, bs, g, nmax=n_hi, sync_free=True)
     sp_norm = sp.clamp(min=ref / scfg["resynth_sigma_floor_snr"])
-    return yb, sc.floor_sig(yb, sg, med), sp_norm, n.float()
+    return yb, in_sig(sc.floor_sig(yb, sg, med)), sp_norm, n.float()
 
 
 def ks_loss(net, y, s, plds, cbf, att, sp, n, lam):
@@ -67,7 +89,8 @@ def ks_loss(net, y, s, plds, cbf, att, sp, n, lam):
                      cbf_mse=(((F.softplus(o["log_cbf"]) - torch.log1p(cbf.clamp(min=0))) / G["sd_lc"]) ** 2).mean())
         loss = terms["att_mse"] + terms["cbf_mse"]
     else:
-        terms = dict(att_nll=L.att_nll(o, att, mask), cbf_nll=L.cbf_nll(o, cbf, mask))
+        terms = dict(att_nll=L.att_nll(o, att, mask),
+                     cbf_nll=mix_nll(o, cbf) if CFG.get("abl", {}).get("cbf_mix") else L.cbf_nll(o, cbf, mask))
         loss = terms["att_nll"] + terms["cbf_nll"]
     if CFG.get("lin_cbf_lambda", 0) > 0:        # Stage-1 E15a carry-over: linear-scale CBF term (as bm_train)
         terms["lin_cbf"] = (((o["cbf"].float() - cbf) / 50.0) ** 2).mean()
@@ -143,6 +166,7 @@ def validate(net, val, plds, k, lam, ref):
     for a in range(0, val["cbf"].numel(), 50_000):
         sl = slice(a, a + 50_000)
         y, s = sc.inputs(val["ybar6"][sl], val["sig6"][sl], k, med_frac=CFG["sig_med_floor"])
+        s = in_sig(s)
         cbf, att, snr = val["cbf"][sl], val["att"][sl], val["snr"][sl]
         nn_ = torch.full_like(cbf, 4.0)
         loss, _, o = ks_loss(net, y, s, plds, cbf, att, ref / snr, nn_, lam)
@@ -161,7 +185,8 @@ def validate(net, val, plds, k, lam, ref):
     out = dict(val_loss=tot / n)
     for b, (c2, c1, a2, a1, kk) in acc.items():
         out.update({f"{b}_cbf_rmse": math.sqrt(c2 / kk), f"{b}_cbf_mae": c1 / kk, f"{b}_att_rmse": math.sqrt(a2 / kk), f"{b}_att_mae": a1 / kk})
-    out["sel"] = sum(out[f"{b}_cbf_rmse"] / G["sd_cbf"] + out[f"{b}_att_rmse"] / G["sd_att"] for b in BANDS) / (2 * len(BANDS))
+    sb = ["all"] if CFG.get("sel_strata") == "all" else list(BANDS)
+    out["sel"] = sum(out[f"{b}_cbf_rmse"] / G["sd_cbf"] + out[f"{b}_att_rmse"] / G["sd_att"] for b in sb) / (2 * len(sb))
     return out
 
 
@@ -215,6 +240,13 @@ def main() -> None:
     dev = "cuda"
     k = CFG["k"]
     tr = ST.load_train(dev)
+    for nm in CFG.get("extra_train", []):                 # [E75] extra truth pools
+        d2 = sc.DATA / nm
+        man2 = json.loads((d2 / "manifest.json").read_text())
+        import numpy as np
+        for kk in ("cbf", "att"):
+            xs = [np.load(d2 / f)[kk] for f in sorted(man2["files"])]
+            tr[kk] = torch.cat([tr[kk], torch.from_numpy(np.concatenate(xs)).to(dev).float()])
     val = sc.load_signal_set("val", dev)
     ref = sc.snr_ref()
     plds = torch.tensor(sc.plds_of(k), device=dev)
@@ -222,7 +254,7 @@ def main() -> None:
              sd_cbf=float(tr["cbf"].std()), sd_att=float(tr["att"].std()), sd_lc=float(torch.log1p(tr["cbf"].clamp(min=0)).std()))
     net = make_net(CFG).to(dev)
     Bt, M = CFG["batch"], tr["cbf"].numel()
-    spe = M // Bt
+    spe = (CFG["epoch_size"] if CFG.get("epoch_size") else M) // Bt
     E = CFG["epochs"]
     budget = CFG.get("budget_epochs")
     total = E * spe
@@ -251,7 +283,8 @@ def main() -> None:
     nparams = sum(p.numel() for p in net.parameters())
     log(f"{CFG['id']} {CFG['name']}: K={k}, abl {CFG.get('abl', {})}, params {nparams}, {M:,} truths, {spe} steps/epoch, "
         f"{'budget ' + str(budget) + ' epochs' if budget else 'early stop (patience ' + str(CFG['patience']) + ')'}, lam {lam}, "
-        f"mse_loss {CFG.get('mse_loss', False)}, D: free {free:.0f} GB")
+        f"mse_loss {CFG.get('mse_loss', False)}, sel {CFG.get('sel_strata', 'bands')}, sigma_pool {CFG.get('sigma_pool', False)}, "
+        f"lin_cbf {CFG.get('lin_cbf_lambda', 0)}, D: free {free:.0f} GB")
     graph, gst, gloss = build_graph(net, opt, Bt, k, plds, lam, dev, lr_base, skips)
     hist_p = d / "history.csv"
     max_ep = min(E, budget or E, a.max_epochs or E)
@@ -259,7 +292,17 @@ def main() -> None:
         t0 = time.time()
         ep = state["epoch"]
         g = torch.Generator(device=dev).manual_seed(CFG["seed"] * 1000 + ep)
-        perm = torch.randperm(M, generator=g, device=dev)
+        if CFG.get("epoch_size"):                         # [E75] fixed steps per epoch; a pass over the truths spans epochs
+            off = ep * spe * Bt
+            q, r0 = divmod(off, M)
+            pg = torch.Generator(device=dev).manual_seed(CFG["seed"] * 7919 + q)
+            perm = torch.randperm(M, generator=pg, device=dev)
+            if r0 + spe * Bt > M:
+                pg2 = torch.Generator(device=dev).manual_seed(CFG["seed"] * 7919 + q + 1)
+                perm = torch.cat([perm, torch.randperm(M, generator=pg2, device=dev)])
+            perm = perm[r0:]
+        else:
+            perm = torch.randperm(M, generator=g, device=dev)
         run_loss, nl = 0.0, 0
         for st in range(spe):
             idx = perm[st * Bt:(st + 1) * Bt]
