@@ -1,0 +1,29 @@
+# E15a: linear-scale CBF loss term, lambda 0.05. Base = E01r config (one change).
+model: kiras
+width: 64
+blocks: 4
+r_bound: 2.0                 # fix flag: r = b tanh(r / b), b = 2
+data: fixed                  # the DNN's exact 1M training signals (one fixed noise draw, as the DNN)
+sigma_mode: const            # no SNR information at input (as the DNN): sigma_hat = SD of the 2-image mean at SNR 10
+const_snr: 10.0
+sig_med_floor: 0.1           # fix flag: sigma_hat floor 0.1 x median (inert with constant sigma; kept for parity)
+n_avg: 2.0                   # fix flag: true N in the protocol descriptor
+resynth: restricted          # fix flag: acquired PLDs + dense PLDs >= first acquired PLD, benchmark physics
+resynth_clip_sigma: 10.0
+resynth_sigma_floor_snr: 200
+point_cbf: median            # exp(log CBF), as reported for KIRA-S so far
+lam: {router: 0.2, resynth: 0.1}
+batch: 1024
+lr: 3.0e-4
+weight_decay: 1.0e-4
+epochs: 200
+warmup_epochs: 5
+patience: 20
+min_rel_improve: 0.001
+min_epochs: 60
+seed: 4321
+cuda_graph: true
+divergence_margin: 0.1       # rule reading v2 (2026-12-15, after E01): 3 rises AND val loss > 0.1 x max(|best|,1) above best
+id: E15a
+name: lin_cbf005
+lin_cbf_lambda: 0.05

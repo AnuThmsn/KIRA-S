@@ -1,0 +1,30 @@
+{
+  "starts": [
+    {
+      "time": "2026-12-15T19:44:17",
+      "c_free_gb": 18.918408192,
+      "d_free_gb": 61.754564608,
+      "code_sha256": "0d15884a41e993b9aad64de58eb378ea1559e88f90ed83be690623f8149e6141"
+    }
+  ],
+  "versions": {
+    "python": "3.10.11",
+    "torch": "2.5.1+cu121",
+    "numpy": "2.2.5",
+    "scipy": "1.15.3",
+    "yaml": "6.0.3",
+    "cuda": "12.1"
+  },
+  "gpu": "NVIDIA GeForce GTX 1650",
+  "end": {
+    "time": "2026-12-15T19:47:59",
+    "c_free_gb": 18.898448384,
+    "d_free_gb": 61.751476224
+  },
+  "epochs_run": 93,
+  "stop": "early stop",
+  "best_epoch": 73,
+  "training_signals": 92946432,
+  "train_time_s": 218.2634997367859,
+  "params": 50562
+}

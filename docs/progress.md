@@ -180,3 +180,132 @@
   noisy level (same noise draws scaled across levels). Dominates CBF RMSE/CCC (e.g. SNR 20: RMSE 291 / CCC 0.006; without it
   1.89 / 0.993). Reported as is; not corrected post hoc. Candidate fix (needs user decision, set on validation): floor sigma_hat
   relative to the voxel's median sigma_hat over PLDs (the slab pipeline floors at 0.1 x median).
+- 14:41 Committed and pushed everything (code, configs, results, logs, best checkpoints, manifests; data excluded) to github.com/AnuThmsn/KIRA-S, branch main, commit f81d5c8.
+
+## 2026-12-14 — follow-ups (user request: calib + conformal, sigma median floor, kira3_fix)
+### 1. Conformal calibration
+- calib set generated 00:11-00:12 (eval_sets calib, n 100, seed 9004; manifest verified; 10 x 32 MB).
+- calibrate.py now uses the active run set (methods.KIRA_RUNS; KIRA_RUNSET=final -> kira3_final, kira6_final).
+- Queue configs/queues/calib.json: gen_calib_set -> calibrate_final -> evaluate test_main (coverage is computed in
+  evaluate.py from conformal.json; predictions are deterministic, so the point metrics are unchanged) -> report_tables.
+- 00:13 calibrate.py (KIRA-3, KIRA-6 final) -> checkpoints/kira{3,6}_final/conformal.json. Raw Gaussian 90 % coverage before
+  conformal: ATT 0.945 / 0.926, CBF 0.895 / 0.889 (KIRA-3 / KIRA-6). 00:33 evaluate test_main + report_tables done;
+  main_table.md and equivalence.md byte-identical to before. Conformal 90 % coverage on test_main (results/eval/secondary_test_main.md):
+  KIRA-3 ATT 0.898 (band A 0.880, B 0.906, C 0.918), CBF 0.901; mean widths ATT 0.356 s, CBF 11.4.
+  KIRA-6 ATT 0.901 (A 0.903, B 0.900, C 0.901), CBF 0.903; widths ATT 0.131 s, CBF 8.2.
+### 2. Signal models: median sigma_hat floor
+
+### 2026-12-14 — Task 2: median σ̂ floor (val check → applied)
+- `sig_common.floor_sig(..., med_frac)`: σ̂ ← max(σ̂, 1e-4·‖ȳ‖, med_frac·median_PLD(σ̂)); enabled by env `KIRA_SIG_MED_FLOOR` (default 0 = old behaviour). Spatial KIRA inputs in sig_eval keep the 1e-4 floor only.
+- Val check (`sig_floor_check.py`, results/signal/floor_check.md), no retraining:
+  - KIRA-S3: CBF MAE 3.0180 → 3.0180 (Δ −3.6e-6), ATT MAE 0.18816 → 0.18816 (Δ −3.5e-7); RMSE 5.3970 → 5.3971.
+  - KIRA-S6: CBF MAE 2.4071 → 2.4068 (Δ −3.0e-4), ATT MAE 0.08845 → 0.08844; RMSE 4.4508 → 4.4497.
+  - Rule "val MAE not worse" met for both → floor 0.1 applied. Effect on val is negligible (it targets rare near-zero σ̂ outliers).
+- Old outputs kept: results/signal/*_nofloor.{md,csv,png,npz,json}.
+- Queue `configs/queues/followup.json`: sig_eval + sig_report with KIRA_SIG_MED_FLOOR=0.1, then Task 3 (train kira3_fix, evaluate test_main/test_unseen into results/kira3_fix/, report_tables, compare_unseen, compare_fix.py).
+
+### 2026-12-14 — Pure-2D spatial KIRA (kira6_2d): code, tests, queues
+- `model.py`: `arch.m3_kernel` (default [3,7,7]) and `arch.cbf_kernel` (default [3,3,3]) set the M3 depthwise and CBF-stream kernels; replicate padding unchanged (a kernel of 1 along z gives zero z-padding).
+- `losses.cbf_grad_l1(..., axes)` + `train.edge_axes` (default [1,2,3]); passed through `losses.total(edge_axes=...)` from train.forward_loss.
+- Backward compatibility: kira6_final and kira3_final checkpoints loaded into the committed (HEAD) model and the new model give bit-identical outputs (max diff 0.0); the gradient loss with default axes is identical (diff 0.0).
+- New tests (tests/test_model.py): `test_2d_slice_permutation`: a (1,7,7)/(1,3,3) model gives identical outputs (max diff 0.0) when the 6 slices of a slab are permuted; the default 3-D model is the control (diff 0.197). `test_kernel_defaults`. All model tests pass.
+- `configs/kira6_2d.yaml`: kira6_final.yaml + m3_kernel [1,7,7], cbf_kernel [1,3,3], edge_axes [2,3] (verified the only differences besides the name). Same seeds, slabs, budget and schedule.
+- `train.py`: epoch records now also log `train_time_s` and `val_time_s` (no effect on training).
+- `bench_train.py`: N phase-B steps built exactly as in train.py; per-component times (simulation, input prep, forward+loss, backward, optimiser; synced), unsynced throughput, one full validation pass, peak VRAM for training and validation; optional torch.profiler op table.
+- `twod_report.py bench|train|repro`: benchmark report, per-epoch wall time + time-to-target (first epoch with val MAE ≤ 1.05 × kira6_final's final val MAE: CBF 2.058 → 2.161, ATT 0.03887 → 0.04081 s), reproducibility check of existing rows after re-evaluation.
+- Evaluation wiring: `KIRA-6-2D` added to methods (final run set, used once its checkpoint exists), report_tables ORDER, PAIRS (KIRA-6-2D − KIRA-6 paired differences) and compare_unseen (KIRA-6-2D − KIRA-6 block). Lesion contrast is computed for every KIRA method automatically.
+- Queues (GPU kept exclusive for clean timings): `twod_bench` runs after `followup` (signal floor eval + kira3_fix): 200 steps kira6_final, 200 steps kira6_2d, one full KIRA-3 epoch (562 steps + val) with profiler, report. `twod_train` runs after it: archive current results to results/pre_kira6_2d/, train kira6_2d, training report, evaluate test_main + test_unseen (final run set, now incl. KIRA-6-2D), report_tables, compare_unseen, reproducibility check.
+
+### 2026-12-14 01:09 — Task 2 done: signal eval + report rerun with median σ̂ floor 0.1
+- sig_eval (00:35–01:08) and sig_report (01:09) ran with KIRA_SIG_MED_FLOOR=0.1; old outputs in results/signal/*_nofloor.*.
+- test_signal: every KIRA-S row unchanged at reported precision (e.g. CBF MAE S6 2.35, S3 2.95; ATT MAE S6 0.083, S3 0.178).
+- test_voxels: 6 of 88 KIRA-S rows changed at reported precision; MAE unchanged except KIRA-S3 ATT at SNR 10 (0.189 → 0.188). KIRA-S6 CBF RMSE overall 4.90 → 4.83, CCC 0.963 → 0.964; SNR 5 RMSE 6.06 → 5.70.
+- test_snr_slab, KIRA-S6 CBF (the outlier voxel is gone): RMSE at SNR 10/20/30/40/50 = 32.31/291.24/241.37/189.57/131.84 → 3.41/1.89/1.32/1.02/0.85; CCC 0.320/0.006/0.008/0.013/0.027 → 0.977/0.993/0.996/0.998/0.999; MAE 2.33/1.43/1.02/0.80/0.65 → 2.30/1.22/0.85/0.66/0.55.
+- test_snr_slab, KIRA-S3 CBF at SNR 30: RMSE 2.76 → 1.65, CCC 0.985 → 0.994 (another rare low-σ̂ voxel); other levels unchanged.
+- No retraining.
+
+### 2026-12-14 03:30 — kira3_fix crash (my bug), fixed; queues re-ordered
+- train_kira3_fix crashed 6× (01:09–03:26, each at the first validation after ~22 min of epoch 1, before any checkpoint): `KeyError: 'plds'` in forward_loss. The restricted re-synthesis branch read `batch["plds"]`/`batch["y_clean"]`, which training batches have but validation batches do not. My earlier smoke test only exercised a training step. ~2 h 15 min GPU time lost; no results affected.
+- Fix: acquired PLDs taken from the model inputs (`x["plds"]`); `eval_sets.dense_clean(d, plds)` now accepts a PLD list, and validate() adds the noiseless signal at the acquired PLDs when `resynth_plds` is not "dense" (same formula and units as the simulator's y_clean). Default ("dense") runs unchanged.
+- New queue `fix2` (after twod_bench): `train.py kira3_fix.yaml --smoke` as a gate (runs train + validation), then the kira3_fix training/evaluation steps from `followup`. `twod_train` now waits for `fix2`. Order: benchmark (running since 03:26) → kira3_fix → kira6_2d.
+
+### 2026-12-14 — KIRA-6-2D benchmark (auto, twod_report.py bench)
+- Full report: results/kira6_2d/benchmark.md.
+- 200 phase-B steps, fwd+bwd s/step: kira6_final 1.093, kira6_2d 0.943; sim 0.265 / 0.264; val pass 24 / 22 s; peak VRAM 2.61 / 2.59 GB.
+- KIRA-3 epoch profile (s total): simulation 148, input prep 15, forward + loss 117, backward 1054, optimiser 4, validation 17.
+
+### 2026-12-14 04:07 — KIRA-6-2D benchmark + KIRA-3 epoch profile (results/kira6_2d/benchmark.md)
+- 200 phase-B steps, batch 8 × 6×48×48, GPU idle. kira6_final vs kira6_2d (s/step): simulation 0.265 / 0.264; forward+loss 0.320 / 0.300; backward 0.773 / 0.642; forward+backward 1.093 / 0.943 (×0.863); full step 1.398 / 1.258 (×0.900); val pass 23.8 / 22.5 s; peak VRAM 2.61 / 2.59 GB. Params 129,487 / 107,791. Est. epoch 13.5 / 12.2 min.
+- KIRA-3 epoch (562 steps + val) = 1,355 s (logged 1,370 s): simulation 148 s, prep 15 s, forward+loss 117 s, **backward 1,054 s** (1.875 s/step vs 0.773 for KIRA-6, ×2.43), val 17 s. Forward is *faster* than KIRA-6 (fewer tokens).
+- Cause (torch.profiler): `aten::bmm` 1.39 s/step for KIRA-3 vs 0.12 s for KIRA-6, same 14 calls/step. These are the M1 token-attention einsums over K tokens; with K = 3 the per-voxel 3×3 attention (batched over B·V·heads ≈ 221k) hits a very slow fp16 batched-GEMM path in backward, while K = 6 does not. Everything else in KIRA-3 is cheaper than in KIRA-6.
+- Not changed (not asked): a likely remedy is padding the K = 3 tokens to KMAX = 6 with kmask (outputs identical by the existing mixed-K test) or computing the 3×3 attention with elementwise ops instead of bmm; would need its own check before use.
+
+- 04:07 smoke gate passed (`train.py kira3_fix.yaml --smoke`: training step + validation with the restricted re-synthesis run, finite losses, val_time 4 s); full kira3_fix training started 04:07:42. Smoke run files: checkpoints/kira3_fix_smoke/.
+
+### 2026-12-14 07:37 — Task 3 done: kira3_fix trained and evaluated (results/kira3_fix/)
+- Training 04:07–07:10, 8 epochs (no early stop), ~1,380 s/epoch (as kira3_final). Final val MAE CBF 2.580 / ATT 0.0884 s (kira3_final 2.776 / 0.0962).
+- test_main (300 patches), kira3_fix vs kira3_final, paired (fix − final), 95 % CI: CBF MAE 2.46 vs 2.64 (−0.185 [−0.214, −0.159]), RMSE 4.41 vs 4.85, CCC 0.969 vs 0.962; ATT MAE 0.075 vs 0.085 (−0.0100 [−0.0115, −0.0084]), RMSE 0.141 vs 0.147.
+  - Band B ATT MAE 0.042 vs 0.056; band C ATT 0.098 vs 0.142, CBF 5.05 vs 6.06.
+  - Band A ATT is worse: MAE 0.127 vs 0.123 (+0.0043 [+0.0022, +0.0065]), RMSE 0.201 vs 0.184, CCC 0.488 vs 0.575 (ATT not identifiable there; the dense PLDs < 1.525 s are no longer supervised).
+- test_unseen (100 patches): same pattern. CBF MAE 2.68 vs 2.85 (−0.172 [−0.215, −0.128]); ATT MAE 0.082 vs 0.091 (−0.0082 [−0.0108, −0.0057]); band A ATT worse (+0.0061 [+0.0024, +0.0099]).
+- TOST (same frozen margins, kira3_fix vs kira6_final; secondary/post hoc — the pre-registered result remains kira3_final's): CBF GM band C and ATT GM band C now equivalent (mean diff 0.83 [0.66, 1.01], 0.015 [0.011, 0.020] s; final: 1.81 [1.55, 2.07], 0.048 [0.040, 0.055] → not shown). ATT band A / all GM still not equivalent, as expected.
+- kira3_final results untouched (results/eval, results/main_table.md). Full tables: results/kira3_fix/fix_vs_final.md, results/kira3_fix/main_table.md, results/kira3_fix/eval/, results/kira3_fix/unseen_comparison.md.
+
+### 2026-12-14 — KIRA-6-2D training summary (auto, twod_report.py train)
+- Epochs: 8; mean wall/epoch 757 s (kira6_final 844 s).
+- Time-to-target (val MAE within 5 % of kira6_final final): CBF epoch 6 (75 min) vs kira6_final epoch 5 (71 min); ATT not reached vs epoch 8 (113 min).
+- Final val MAE: CBF 2.0670 (kira6_final 2.0580), ATT 0.04213 (0.03887).
+- Details: results/kira6_2d/training.md.
+
+### 2026-12-14 — KIRA-6-2D re-evaluation: reproducibility of existing rows (auto)
+- test_main: max |new − archived| of the per-patch sufficient statistics: KIRA-3 0 (rel 0.0e+00), KIRA-6 0 (rel 0.0e+00), NLLS-3 0 (rel 0.0e+00), NLLS-6 0 (rel 0.0e+00); new rows: ['KIRA-6-2D']
+- test_unseen: max |new − archived| of the per-patch sufficient statistics: KIRA-3 0 (rel 0.0e+00), KIRA-6 0 (rel 0.0e+00), NLLS-3 0 (rel 0.0e+00), NLLS-6 0 (rel 0.0e+00); new rows: ['KIRA-6-2D']
+
+### 2026-12-14 10:43 — KIRA-6-2D done: trained, evaluated, tables updated
+- Training 07:37–10:15. One crash at 09:41 in epoch 8 (`RuntimeError: CUDA error: unknown error` inside the simulator; GPU/driver fault, epoch 8 had stalled since ~09:05); the supervisor resumed from epoch_0007.pt (same data stream, optimizer state restored) and epoch 8 completed (767 s). Wall times in training.md exclude the stalled attempt.
+- Per-epoch wall 726–794 s (mean 757 s vs kira6_final 844 s). Time-to-target: CBF epoch 6 (74.9 min; kira6_final epoch 5, 70.7 min); ATT not reached (final 0.04213 vs target 0.04081; kira6_final reached it at epoch 8). Final val MAE CBF 2.067 / ATT 0.04213 (kira6_final 2.058 / 0.03887).
+- test_main overall (KIRA-6-2D vs KIRA-6): CBF MAE 1.96 vs 1.94 (paired +0.024 [0.018, 0.032]), RMSE 3.67 vs 3.66 (+0.017 [−0.004, 0.041]), CCC 0.979 vs 0.979; ATT MAE 0.035 vs 0.031 (+0.004 [0.003, 0.004]), RMSE 0.080 vs 0.075, CCC 0.987 vs 0.989. Band C CBF: −0.016 [−0.062, 0.031] (no difference shown); band C ATT +0.007 [0.005, 0.009].
+- test_unseen overall: CBF MAE 2.11 vs 2.09 (+0.019 [0.004, 0.035]), RMSE 4.11 vs 4.12; ATT MAE 0.037 vs 0.033 (+0.004 [0.003, 0.005]).
+- Lesion contrast (test_main, median): infarct 0.89 vs 0.88, hyper 0.96 vs 0.95, stenosis CBF 1.00 vs 1.00, stenosis ATT delay 0.98 vs 0.98 — no visible difference.
+- Cost per 24×64×64 patch: GPU 0.278 vs 0.301 s, MACs/voxel 177,731 vs 199,427, params 107,791 vs 129,487, peak VRAM 0.73 GB both.
+- Reproducibility: existing rows (KIRA-3, KIRA-6, NLLS-3, NLLS-6) identical to the archived results (max diff 0) on test_main and test_unseen. Archive: results/pre_kira6_2d/.
+- KIRA-6-2D added to results/main_table.md, results/eval/{stratified_tables,paired_differences,secondary_test_main}.md, results/unseen_comparison.md. test_shift was not re-evaluated (no KIRA-6-2D row there).
+
+### 2026-12-15 — Diagnostics on kira3_final / kira6_final, test_main (no retraining)
+- Code: `model.KiraNet.forward(x, oracle=None)` (oracle = dict(att, pi) replaces the predicted ATT/regime probabilities fed to the M5 head g and its ATT derivative; default path unchanged, model tests pass). `diag_eval.py val|test_main`, `diag_report.py`. Report: results/diagnostics/diagnostics.md (+ .json, *_diag_stats.npz).
+- Consistency: the normal CBF/ATT statistics equal results/eval/test_main_stats.npz exactly (rel. diff 0.0); val equals the last training-log validation (KIRA-3 2.776/0.0962, KIRA-6 2.058/0.0389).
+- (1) Maps: data/maps/test_main/maps_000–029.npz (2.1 GB, git-ignored; fields in README.txt): truth, masks, PV, lesion; per model reported/oracle/log-normal CBF, ATT, ATT variance, log-CBF variance, log(CBF+1) mean/variance, flag, regime probabilities; SNR.
+- (2) Oracle ATT + true regime into M5 (test, overall, oracle − normal): KIRA-3 MAE 2.64 → 2.63 (−0.011 [−0.015, −0.006]), RMSE 4.85 → 4.88; KIRA-6 MAE 1.94 → 1.95 (+0.015 [0.007, 0.024]), RMSE 3.66 → 3.84. Band B small gain (KIRA-3 −0.028, KIRA-6 −0.013 MAE); band C worse (KIRA-3 +0.065, KIRA-6 +0.361 MAE; bias −2.68 → −3.20, −1.73 → −2.72). Reading: CBF error is not driven by ATT error through g; g was trained on predicted ATT/regime, so true inputs are off-distribution where prediction and truth differ most (band C). Val shows the same pattern.
+- (3) Log-normal mean CBF = exp(μ+σ²/2) − 1. Val overall: KIRA-3 MAE −0.018 [−0.036, −0.001] (not worse), RMSE −0.22, bias −0.64 → −0.26; KIRA-6 MAE +0.020 [0.011, 0.031] (worse), bias −0.24 → −0.01. Test overall: KIRA-3 MAE −0.006 [−0.013, 0.001], RMSE 4.85 → 4.72, bias −0.54 → −0.24; KIRA-6 MAE +0.015 [0.009, 0.022], RMSE unchanged, bias −0.15 → +0.01. Bands A/B slightly worse for both; band C better (KIRA-3 MAE 6.06 → 5.80, RMSE 12.00 → 11.06). Not applied to the reported tables.
+- (4) Relative MAE (test, pooled %): CBF KIRA-3 6.53 / KIRA-6 4.78 overall; band A 4.87/3.32, B 6.42/4.85, C 18.98/14.09. ATT KIRA-3 4.91 / KIRA-6 1.79 overall; band A 9.75/2.00, B 2.97/1.43, C 4.83/3.15. Pearson r(relative CBF error, ATT error) over voxels with CBF >= 5: KIRA-3 0.227 [0.191, 0.258] overall (A 0.186, B 0.200, C 0.375); KIRA-6 0.375 [0.337, 0.405] (A 0.512, B 0.304, C 0.384). Spearman 0.07–0.46. Positive: ATT overestimated ↔ CBF overestimated.
+
+### 2026-12-15 — Signal-experiments job, Stage 0 (reproduce the H-DELM benchmark): STOPPED, source not found
+- The brief's benchmark source was a `<FILL IN>` placeholder. Searched all of D:\fiinal year project\ (code, notebooks, CSV/JSON/MD, text of 63 PDFs) for "H-DELM"/"DELM" and the table's exact numbers: not present anywhere.
+- Closest candidate: s7 work\notebooks\dnn-elm-noise (7).ipynb / dnn-ishida-paper-2-trial.ipynb (4 PLDs 1.525–3.025 s, Rician Mc+Ml noise, 1M training signals, 2,392-point grid; DNN-G / ELM / DNN+ELM). Their SNR 10 CBF RMSE 4.20–4.27 and ATT RMSE ~0.30 do not match the table (H-DELM 4.0357 / 0.3579, DNN 4.1092 / 0.3583).
+- Per the brief, Stages 1–5 not started; no code, model or result changed. Documented in experiments/E00_benchmark/README.md and experiments/INDEX.md. Waiting for the user to supply the benchmark's notebook/data (and ideally saved test signals and DNN/H-DELM weights or predictions).
+
+### 2026-12-15 — Signal-experiments Stage 0 redone: benchmark reproduced (E00 done)
+- User: the source is in `s7 work`; "just compare the DNN only, get better results than the DNN". Benchmark = s7 `dnn-elm-noise (7).ipynb` (Experiment H); read-only copies + SHA-256 in data/benchmark/.
+- Ported verbatim (experiments/E00_benchmark/bench.py). Checks: forward signals and SIG_REF_SC equal the notebook; regenerated 1M train set gives X_mean/X_std and target mean/std identical to the saved exp g-h files (diff 0.0); saved DNN-G on the seed-123 grid gives the notebook's printed SNR table exactly (SNR 10: CBF RMSE 4.2676, ATT 0.3026; SNR 15: 3.5560, 0.2625).
+- The table's DNN row (SNR 10 CBF 4.1092 / ATT 0.3583) is not reproducible from any saved weights. Target: beat DNN-G paired on the same test signals and the table row unpaired.
+- Code (new, no existing path changed): `sig_model.KiraS(r_bound=None)` flag (default off = unchanged; sig_tests pass; experiments/check_kiras_val.py: kiras3/kiras6 best checkpoints reproduce their logged val numbers — PASS). New experiments/bmcode/{bmlib,bm_train,bm_eval}.py.
+- E01 (KIRA-S, fix flags, constant σ̂) and E02 (MLP 4×128) queued (configs/queues/bm_stage1a.json), trained on the DNN's exact 1M/100k sets.
+
+### 2026-12-15 20:30 — Signal experiments Stage 1: E01/E01r, E02, E05 (Bayes floor), candidates queued
+- E01 (KIRA-S, fix flags, DNN's exact data, constant σ̂) stopped at epoch 25 by the literal divergence rule (val NLL +2 %, +2 %, +1.4 % while RMSE improved, 0 skipped steps); kept as failed. E01r = continuation from its epoch-25 checkpoint with rule v2 (3 rises AND > 0.1 × max(|best|,1) above best; flag `divergence_margin`, default unset = literal rule). 137 epochs, best 117, 31.9 min.
+- Test (seed-123 grid, table protocol), SNR 10 / 15: E01r CBF RMSE 4.316 / 3.606, MAE 3.338 / 2.738, ATT RMSE 0.304 / 0.261, MAE 0.2075 / 0.1749. DNN-G 4.268 / 3.556, 3.298 / 2.704, 0.303 / 0.263, 0.2105 / 0.1802. Paired (20 realisations): CBF RMSE +0.055 [+0.026, +0.084] / +0.039 [+0.009, +0.068] (worse); ATT MAE −0.0024 / −0.0045 (better, CIs exclude 0); ATT RMSE +0.003 / +0.001 (worse).
+- E02 MLP 4×128: CBF RMSE 4.538 / 3.864 (worse than DNN-G by +0.27), ATT RMSE 0.302 / 0.262 (tie).
+- E05 Bayes MMSE reference (exact posterior mean, SNR marginalised = DNN's information): CBF RMSE 4.238 / 3.560, ATT 0.302 / 0.262. DNN-G is within 0.029 / 0.019 CBF RMSE and 0.001 ATT RMSE of this floor. The table's DNN CBF row (4.109 / 3.282) is below the floor and below all 20 realisations of the optimum (min 4.189 / 3.459) while its ATT is far above (0.358 vs 0.302): it cannot come from this benchmark protocol. So "better than the table's CBF" is unattainable on these test signals by any estimator; "better than DNN-G" is possible only by ≤ 0.03 CBF RMSE.
+- Candidates: E16 (log-normal mean, eval-only on E01r) passes the val rule (CBF MAE 15 −0.027 [−0.043, −0.012]). E11 (width 128, 6 blocks) failed under rule v2 (val NLL spike, +0.40 above best at epoch 25). Queue bm_stage1c running: E12a, E13a, E13b, E14, E15a, E15b, E18, E12b.
+- Code: model.TokenEncoder(n_extra=0) + KiraS(log_tokens=False) flags (defaults unchanged; model tests 7/7, sig_tests pass, check_kiras_val PASS); bmcode/bm_valcmp.py (selection rule), bm_eval ensemble/ckpt_from support.
+
+### 2026-12-15 21:45 — User decisions; divergence rule v3; E05 corrected (protocol-aware bound)
+- User: switch to the narrower divergence rule for the reference and all remaining / re-run candidates; select checkpoints (and early-stop) on val RMSE (CBF and ATT at SNR 10/15, z-units); re-run E11, E13b, E14 in new folders, keep failed records; report every result as gap to the Bayes optimum and difference from DNN-G; no more candidates after E17/E19; add E06 (Bayes optimum on KIRA's signal benchmark); run Stages 2–3 on KIRA's own signal benchmark at PLD3; E07 (SNR input) only after asking; no 2D.
+- Rule v3 as implemented (`divergence_rule: v3`): NaN val loss, > 1 % skipped steps, val loss above its epoch-1 value, or (5-epoch mean val loss rose 3 epochs in a row after warm-up AND val RMSE-z > 1.05 × its best). The accuracy condition was added after simulating the plain moving-average rule on all logged histories: it fired on healthy runs (E01r epoch 66, E12a 46, E13a 22); the combined rule fires on none (largest RMSE-z dip 1.055). `select: rmse_z`. Defaults unchanged.
+- Stopped queue bm_stage1c (E15a aborted at epoch 26 — record kept). New queue bm_stage1d: E01v3_ref, E15av3, E15b, E18, E14v3, E13bv3, E11v3, E12b. E16v3 = log-normal mean on E01v3 (eval-only).
+- E05 extended with the posterior median; it has lower RMSE than the posterior mean on the grid, so E05 is the optimum for the training distribution, not a strict test floor. E05b (strict, SNR known, prior CBF 10–100): CBF RMSE 4.058 / 3.293, ATT 0.292 / 0.243 at SNR 10 / 15. Correction: the table's DNN CBF row (4.109 / 3.282) is reachable with SNR information (it lies at the E05b bound); it is not reachable without it (E05: 4.238 / 3.560). bm_eval now reports the gap to E05 (results of E01r / E02 re-rendered, originals kept as results_v1.*).
+
+### 2026-12-15 23:15 — E06 done; Stage 2/3 tooling ready; Stage-1 v3 queue running
+- E06 (Bayes optimum on KIRA's signal benchmark, information = ybar + σ̂, N = 4, SNR marginalised over log-U 2–60; prior = training-truth histogram): KIRA-S3 vs optimum on test_signal: CBF RMSE 5.223 vs 4.818 (+8 %), ATT RMSE 0.2716 vs 0.2591 (+5 %); KIRA-S6 4.297 vs 4.072 (+6 %), 0.1643 vs 0.1576 (+4 %). Per level (PLD3): +4 to +8 % CBF RMSE, +2 to +3 % ATT RMSE. The Gaussian noise form was verified against sig_common.noisy. 82 min (shared GPU). experiments/E06_bayes_kira/README.md.
+- Stage 2/3 tooling (new, no existing path changed): experiments/kscode/ks_model.py (KiraSX = KiraS + 14 switches for E21–E25, E31–E42; no switch = KiraS bit-exact on kiras3/kiras6 weights, all switches forward/backward finite: ks_tests.py PASS), ks_train.py (kiras3 data/schedule + fix flags, rule v3, RMSE-z selection on val SNR bands ~10 and ~20, optional fixed epoch budget), ks_eval.py (E06 signals, gap to E06, paired vs REF, --oracle). ks_eval on the existing kiras3 checkpoint reproduces E06's KIRA-S3 numbers exactly. check_kiras_val PASS.
+- Stage 1 (v3): E15av3 (linear CBF loss λ 0.05) kept on val (CBF MAE −0.018 / −0.015, CBF RMSE −0.026 / −0.016 at SNR 10 / 15, ATT MAE −0.0006 / −0.0009; all CIs exclude 0). Training times of E01v3, E15av3 and E15b are inflated (GPU shared with E05/E06: 33–41 s/epoch instead of 12 s).

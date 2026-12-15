@@ -1,0 +1,1 @@
+{"reason": "validation loss rose 3 epochs in a row and is > 0.1 x max(|best|, 1) above the best", "epoch": 20, "best_epoch": 17}

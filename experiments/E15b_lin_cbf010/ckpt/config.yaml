@@ -1,0 +1,32 @@
+config:
+  model: kiras
+  width: 64
+  blocks: 4
+  r_bound: 2.0
+  data: fixed
+  sigma_mode: const
+  const_snr: 10.0
+  sig_med_floor: 0.1
+  n_avg: 2.0
+  resynth: restricted
+  resynth_clip_sigma: 10.0
+  resynth_sigma_floor_snr: 200
+  point_cbf: median
+  lam:
+    router: 0.2
+    resynth: 0.1
+  batch: 1024
+  lr: 0.0003
+  weight_decay: 0.0001
+  epochs: 200
+  warmup_epochs: 5
+  patience: 20
+  min_rel_improve: 0.001
+  min_epochs: 60
+  seed: 4321
+  cuda_graph: true
+  id: E15b
+  name: lin_cbf010
+  lin_cbf_lambda: 0.1
+  divergence_rule: v3
+  select: rmse_z

@@ -1,0 +1,25 @@
+# E02: MLP 4x128 (KIRA signal baseline) on the s7 benchmark (exact DNN data: train 1M seed 42, val 100k seed 99; test = seed-123 SNR grid).
+id: E02
+name: mlp_bm
+model: mlp
+hidden: 128
+layers: 4
+data: fixed                  # the DNN's exact 1M training signals (one fixed noise draw, as the DNN)
+sigma_mode: const            # no SNR information at input (as the DNN): sigma_hat = SD of the 2-image mean at SNR 10
+const_snr: 10.0
+sig_med_floor: 0.1           # fix flag: sigma_hat floor 0.1 x median (inert with constant sigma; kept for parity)
+n_avg: 2.0                   # fix flag: true N in the protocol descriptor
+resynth: restricted          # fix flag: acquired PLDs + dense PLDs >= first acquired PLD, benchmark physics
+resynth_clip_sigma: 10.0
+resynth_sigma_floor_snr: 200
+point_cbf: median            # exp(log CBF), as reported for KIRA-S so far
+batch: 1024
+lr: 3.0e-4
+weight_decay: 1.0e-4
+epochs: 200
+warmup_epochs: 5
+patience: 20
+min_rel_improve: 0.001
+min_epochs: 60
+seed: 4321
+cuda_graph: true
