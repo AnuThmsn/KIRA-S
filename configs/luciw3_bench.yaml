@@ -1,0 +1,19 @@
+# luciw3_bench (user, 2026-12-16; DNN benchmark, results/dnn_bench/README.md): luciw3.yaml (model luciw, PLD3; the paper's loss,
+# architecture and output bounds as in code/baselines.py; lr = default 2e-3 as in luciw3.yaml) with the training data, budget,
+# schedule, early stopping and selection of kira3_fix.yaml / lite2d_3.yaml: same simulator, 6 x 48 x 48 slabs, curriculum
+# (default a 0.15 / b 0.55 / c 0.30), robust_share 0, seed 1234 -> the identical stream of training slabs.
+# luciw3.yaml's own budget 25,000, curriculum a 0 and warmup_steps 150 are replaced (same data / budget / schedule as LK2D).
+# Train with: python code/train_dnn_bench.py configs/luciw3_bench.yaml   (U-Nets padded to a multiple of 4 per axis)
+train:
+  name: luciw3_bench
+  model: luciw
+  plds: pld3
+  patch: [6, 48, 48]
+  budget: 40000                # up to 40,000 fresh slabs: 8 whole epochs of 4,496 = 35,968
+  epoch_patches: 4500
+  early_stop_after: 25000
+  patience: 3
+  batch: 8
+  accum: 1
+  warmup_frac: 0.05            # 5 % of the 5,000 cosine steps = 250
+  robust_share: 0.0
