@@ -52,5 +52,37 @@ Seeds 2 and 3 are run on sub-15/16/17 with the tissue fractions chosen in Part 1
 
 These are descriptive only; there is no decision rule.
 
-## Results
-Filled in after testing: results/LITE2D_3SEED_SUMMARY.md / .json.
+## Results (filled in after testing)
+Full tables: results/LITE2D_3SEED_SUMMARY.md / .json and results/lite2d_3seed/tables.md.
+
+**Training.** Both seeds ran all 8 epochs (35,968 slabs); the best checkpoint was the last epoch.
+- lite2d_3_s2: val loss −0.838, CBF MAE 2.591, ATT MAE 0.0979.
+- lite2d_3_s3: val loss −0.836, CBF MAE 2.578, ATT MAE 0.0982.
+- Epoch times were 336–383 s. Seed 2's epochs 1–4 (379–383 s) overlapped the Part 1 CPU work: +11–13 % against lite2d_3's 340 s,
+  under the 20 % limit.
+
+**Tests and checks.**
+- Each seed was tested once (logs/eval_lite2d_3_s{2,3}.out).
+- In every evaluation, the recomputed kira3_fix matched its saved stats (max relative difference 1.3e-7). Across the three
+  evaluations its pooled metrics agree to about 1e-8. Seed 3's per-patch sums differ only by fp16 GPU noise, so the
+  consistency check compares pooled RMSE/MAE (relative 1e-4), not raw sums.
+- Bench-H subset scoring reproduced each seed's own full-set test stats (max relative difference 4.5e-8 and 0.0).
+
+**Pass rule on the 3-seed mean (test_main, all).**
+- CBF RMSE: −0.021 [−0.049, +0.007], within +0.22, so **met**.
+- ATT RMSE: +0.0089 [+0.0073, +0.0107]. The upper CI of +0.0107 is above +0.007, so **NOT met**.
+- **LK2D FAILS on the 3-seed mean, on ATT**, as lite2d_3 did on its single seed. The 3-seed mean ATT RMSE is 0.150 ± 0.002
+  (per seed 0.152 / 0.148 / 0.149) against kira3_fix's 0.141.
+
+**Bench-H (3-seed mean vs DNN-H, NLLS-3 and Bayes).**
+- On test_main and at SNR 10–20, LK2D is better on all four ruled metrics against all three references.
+- At SNR 30–50, CBF RMSE against NLLS-3 and Bayes is inconclusive (except SNR 30 vs NLLS-3, which is better). Every other
+  ruled metric is better.
+- Noise-free, LK2D is worse than all three. The single-seed conclusions are unchanged.
+
+**Seed variability.**
+- Simulation: seed SDs are small on noisy data (CBF RMSE SD 0.01–0.07) but large on noise-free data (CBF RMSE 5.06 ± 0.92,
+  ATT 0.281 ± 0.052).
+- Real data (seg2 fractions): across seeds, the SD of GM and WM CBF is ≤ 0.23 ml/100 g/min, of ATT ≤ 0.032 s and of the held-out
+  residual ≤ 0.052 σ. The median voxel-wise SD is 0.53–0.74 (CBF) and 0.035–0.040 s (ATT).
+

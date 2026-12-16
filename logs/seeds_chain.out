@@ -1,0 +1,11 @@
+EVAL_DONE lite2d_3_s2
+EVAL_DONE lite2d_3_s3
+BH_DONE lite2d_3_s2 lite2d_3_s2 repro max rel diff 4.485490978645146e-08
+BH_DONE lite2d_3_s3 lite2d_3_s3 repro max rel diff 0.0
+RD_DONE
+CHAIN STOP: analyze failed
+  File "D:\fiinal year project\s8 work\kira_net\code\lite2d_3seed\analyze.py", line 183, in main
+    tm, sl, bh = test_main(), snr_slab(), bench_h()
+  File "D:\fiinal year project\s8 work\kira_net\code\lite2d_3seed\analyze.py", line 85, in test_main
+    assert np.allclose(z["stats_kira3_fix"], k3, rtol=1e-4, atol=1e-3), "kira3_fix differs between evaluations"
+AssertionError: kira3_fix differs between evaluations

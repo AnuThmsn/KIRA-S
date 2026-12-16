@@ -1,0 +1,108 @@
+test_main 10/300 patches (20 s)
+test_main 20/300 patches (36 s)
+test_main 30/300 patches (54 s)
+test_main 40/300 patches (71 s)
+test_main 50/300 patches (87 s)
+test_main 60/300 patches (104 s)
+test_main 70/300 patches (122 s)
+test_main 80/300 patches (139 s)
+test_main 90/300 patches (156 s)
+test_main 100/300 patches (173 s)
+test_main 110/300 patches (190 s)
+test_main 120/300 patches (207 s)
+test_main 130/300 patches (223 s)
+test_main 140/300 patches (240 s)
+test_main 150/300 patches (256 s)
+test_main 160/300 patches (273 s)
+test_main 170/300 patches (290 s)
+test_main 180/300 patches (307 s)
+test_main 190/300 patches (323 s)
+test_main 200/300 patches (340 s)
+test_main 210/300 patches (357 s)
+test_main 220/300 patches (373 s)
+test_main 230/300 patches (389 s)
+test_main 240/300 patches (406 s)
+test_main 250/300 patches (422 s)
+test_main 260/300 patches (439 s)
+test_main 270/300 patches (455 s)
+test_main 280/300 patches (471 s)
+test_main 290/300 patches (488 s)
+{
+ "kira3_fix_check": {
+  "rmse_recomputed": [
+   4.406582767593483,
+   0.14095285956407105
+  ],
+  "rmse_saved": [
+   4.406582194491048,
+   0.14095284780235048
+  ],
+  "max_rel_diff": 1.300559957506664e-07
+ },
+ "timing": {
+  "LK2D": {
+   "s_per_volume": 0.0761885700005223,
+   "volume": [
+    24,
+    64,
+    64
+   ],
+   "s_per_1M_voxels": 0.7750302124076568,
+   "peak_vram_gb": 0.61080064,
+   "params": 36116
+  },
+  "kira3_fix": {
+   "s_per_volume": 0.1773676799995883,
+   "volume": [
+    24,
+    64,
+    64
+   ],
+   "s_per_1M_voxels": 1.804277343745812,
+   "peak_vram_gb": 0.663250944,
+   "params": 129487
+  },
+  "L0_s1": {
+   "s_per_1M_voxels": 0.6418694317668809,
+   "s_per_volume_brain_voxels": 0.05326354499993613,
+   "brain_voxels_per_volume": 82981.9,
+   "note": "signal model: brain voxels only, includes host transfer of the predictions"
+  },
+  "KIRA-S3": {
+   "s_per_1M_voxels": 1.105338031550152,
+   "s_per_volume_brain_voxels": 0.09172305000029154,
+   "brain_voxels_per_volume": 82981.9,
+   "note": "signal model: brain voxels only, includes host transfer of the predictions"
+  }
+ },
+ "calibration": {
+  "LK2D": {
+   "CBF": {
+    "n": 20372268,
+    "mean_z": 0.09328083988674334,
+    "sd_z": 1.0101699004284168,
+    "cover90": 0.897780060619662
+   },
+   "ATT": {
+    "n": 20372268,
+    "mean_z": 0.007666676656334557,
+    "sd_z": 0.9380954535248026,
+    "cover90": 0.9337572527516328
+   }
+  },
+  "kira3_fix": {
+   "CBF": {
+    "n": 20372268,
+    "mean_z": 0.097858906745337,
+    "sd_z": 1.0081158497875873,
+    "cover90": 0.8985954828397114
+   },
+   "ATT": {
+    "n": 20372268,
+    "mean_z": 0.043546998276346144,
+    "sd_z": 0.8797101559746119,
+    "cover90": 0.9461955340465774
+   }
+  }
+ }
+}

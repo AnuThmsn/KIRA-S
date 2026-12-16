@@ -1,0 +1,82 @@
+{
+ "run": "lite2d_3_s3",
+ "patches": 300,
+ "calibration": {
+  "LK2D": {
+   "CBF": {
+    "n": 20372268,
+    "mean_z": 0.08440211696620853,
+    "sd_z": 1.0241742734464492,
+    "cover90": 0.8935289384569258
+   },
+   "ATT": {
+    "n": 20372268,
+    "mean_z": 0.022557954505951255,
+    "sd_z": 0.9604140167681342,
+    "cover90": 0.929999448269579
+   }
+  },
+  "kira3_fix": {
+   "CBF": {
+    "n": 20372268,
+    "mean_z": 0.09785891253640716,
+    "sd_z": 1.008115877201787,
+    "cover90": 0.8985945992856563
+   },
+   "ATT": {
+    "n": 20372268,
+    "mean_z": 0.04354696672504212,
+    "sd_z": 0.8797102157394961,
+    "cover90": 0.9461953377012319
+   }
+  }
+ },
+ "kira3_fix_check": {
+  "rmse_recomputed": [
+   4.406582748804441,
+   0.14095285855040904
+  ],
+  "rmse_saved": [
+   4.406582194491048,
+   0.14095284780235048
+  ],
+  "max_rel_diff": 1.2579213737318184e-07
+ },
+ "timing": {
+  "LK2D": {
+   "s_per_volume": 0.07589278000014019,
+   "volume": [
+    24,
+    64,
+    64
+   ],
+   "s_per_1M_voxels": 0.7720212809259053,
+   "peak_vram_gb": 0.61080064,
+   "params": 36116
+  },
+  "kira3_fix": {
+   "s_per_volume": 0.1776249549999193,
+   "volume": [
+    24,
+    64,
+    64
+   ],
+   "s_per_1M_voxels": 1.8068944803865488,
+   "peak_vram_gb": 0.663250944,
+   "params": 129487
+  },
+  "L0_s1": {
+   "s_per_1M_voxels": 0.6338913064216168,
+   "s_per_volume_brain_voxels": 0.05260150500034797,
+   "brain_voxels_per_volume": 82981.9,
+   "note": "signal model: brain voxels only, includes host transfer of the predictions"
+  },
+  "KIRA-S3": {
+   "s_per_1M_voxels": 1.1054828221588395,
+   "s_per_volume_brain_voxels": 0.09173506500010262,
+   "brain_voxels_per_volume": 82981.9,
+   "note": "signal model: brain voxels only, includes host transfer of the predictions"
+  }
+ },
+ "eval_time_s": 529.8973963260651
+}

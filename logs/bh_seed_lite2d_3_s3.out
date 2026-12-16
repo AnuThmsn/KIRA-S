@@ -1,0 +1,8 @@
+test_main (44 s)
+slab noise-free (48 s)
+slab 10 (52 s)
+slab 20 (56 s)
+slab 30 (60 s)
+slab 40 (65 s)
+slab 50 (69 s)
+lite2d_3_s3 repro max rel diff 0.0

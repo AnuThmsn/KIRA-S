@@ -1,0 +1,8 @@
+test_main (45 s)
+slab noise-free (49 s)
+slab 10 (53 s)
+slab 20 (57 s)
+slab 30 (61 s)
+slab 40 (66 s)
+slab 50 (70 s)
+lite2d_3_s2 repro max rel diff 4.485490978645146e-08
