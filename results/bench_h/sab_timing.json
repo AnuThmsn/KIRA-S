@@ -1,0 +1,25 @@
+{
+ "n": 100000,
+ "gpu": "NVIDIA GeForce GTX 1650",
+ "when": "2026-12-16 19:53",
+ "chunk64": {
+  "s_per_1M": 241.7044711112976,
+  "ms_per_signal": 0.2417044711112976
+ },
+ "chunk256": {
+  "s_per_1M": 228.02813291549683,
+  "ms_per_signal": 0.2280281329154968
+ },
+ "test_main_base_voxels": 20372268.0,
+ "slab_all_voxels": {
+  "noise-free": 2019957.0,
+  "10": 2019957.0,
+  "20": 2019957.0,
+  "30": 2019957.0,
+  "40": 2019957.0,
+  "50": 2019957.0
+ },
+ "total_voxels": 32492010.0,
+ "projected_hours_all": 2.0580812152699033,
+ "note": "timing only (no metrics computed); rule: subset if projected > 2 h"
+}
