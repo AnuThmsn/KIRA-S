@@ -1,0 +1,60 @@
+{
+ "sid": "sub-17",
+ "timing": {
+  "load_preprocess_s": 1.1360425999882864,
+  "segmentation_s": 28.115269660949707,
+  "LK2D_gpu": {
+   "mean_s": 0.4780515199992806,
+   "sd_s": 0.0005134014745627379,
+   "warmup": 3,
+   "runs": 10,
+   "peak_vram_gb": 0.414070784
+  },
+  "kira3_fix_gpu": {
+   "mean_s": 1.1081671300024027,
+   "sd_s": 0.000709920136700942,
+   "warmup": 3,
+   "runs": 10,
+   "peak_vram_gb": 1.72966144
+  },
+  "NLLS-3_gpu": {
+   "mean_s": 2.5194817000010516,
+   "runs": 1,
+   "note": "LM fit + Jacobian SDs, one run"
+  },
+  "NLLS-4_gpu": {
+   "mean_s": 2.8683027000079164,
+   "runs": 1,
+   "note": "LM fit + Jacobian SDs, one run"
+  },
+  "cpu": {
+   "LK2D": {
+    "mean_s": 4.105273809999926,
+    "sd_s": 0.011464253108731818,
+    "warmup": 3,
+    "runs": 10,
+    "peak_vram_gb": null,
+    "first_run_s": 4.159866299989517
+   },
+   "kira3_fix": {
+    "mean_s": 8.766213400001288,
+    "sd_s": 0.30699880067893925,
+    "warmup": 3,
+    "runs": 10,
+    "peak_vram_gb": null,
+    "first_run_s": 8.673087000002852
+   }
+  }
+ },
+ "brain_voxels": 211874,
+ "volume_voxels": 622592,
+ "sigma": {
+  "1525": 0.47443199999999974,
+  "2025": 0.3064564931126221,
+  "2525": 0.3420077999839146,
+  "3025": 0.31143459050937483
+ },
+ "m0med": 1379.980712890625,
+ "torch_threads": 6,
+ "kira3_fix_mode": "whole volume"
+}

@@ -1,0 +1,105 @@
+{
+ "sub-15": {
+  "sigma": {
+   "1525": {
+    "sigma": 0.31134599999999996,
+    "n": 121801,
+    "offset_mean": 1.371672235860133,
+    "offset_median": 1.35
+   },
+   "2025": {
+    "sigma": 0.37065,
+    "n": 121811,
+    "offset_mean": 1.7858806675915966,
+    "offset_median": 1.77
+   },
+   "2525": {
+    "sigma": 0.355824,
+    "n": 121804,
+    "offset_mean": 1.7804255196873666,
+    "offset_median": 1.77
+   },
+   "3025": {
+    "sigma": 0.355824,
+    "n": 121813,
+    "offset_mean": 1.781489003636722,
+    "offset_median": 1.77
+   }
+  },
+  "brain_median_dm2025": 3.9,
+  "brain_voxels": 178519,
+  "mask_voxels": 178914,
+  "resampled": []
+ },
+ "sub-16": {
+  "sigma": {
+   "1525": {
+    "sigma": 0.38547599999999965,
+    "n": 39721,
+    "offset_mean": 1.889134462878578,
+    "offset_median": 1.87
+   },
+   "2025": {
+    "sigma": 0.400302,
+    "n": 39759,
+    "offset_mean": 1.9366523302899972,
+    "offset_median": 1.92
+   },
+   "2525": {
+    "sigma": 0.3854760000000003,
+    "n": 39739,
+    "offset_mean": 1.9194177004957345,
+    "offset_median": 1.9
+   },
+   "3025": {
+    "sigma": 0.400302,
+    "n": 39778,
+    "offset_mean": 1.9487887777163255,
+    "offset_median": 1.93
+   }
+  },
+  "brain_median_dm2025": 2.78,
+  "brain_voxels": 244774,
+  "mask_voxels": 258295,
+  "resampled": []
+ },
+ "sub-17": {
+  "sigma": {
+   "1525": {
+    "sigma": 0.47443199999999974,
+    "n": 55497,
+    "offset_mean": 2.131421698470188,
+    "offset_median": 2.01
+   },
+   "2025": {
+    "sigma": 0.3064564931126221,
+    "n": 56034,
+    "offset_mean": 1.95355549135359,
+    "offset_median": 1.914917685847894
+   },
+   "2525": {
+    "sigma": 0.3420077999839146,
+    "n": 52281,
+    "offset_mean": 1.8989389208694336,
+    "offset_median": 1.8743415880232837
+   },
+   "3025": {
+    "sigma": 0.31143459050937483,
+    "n": 56190,
+    "offset_mean": 1.9691595598288967,
+    "offset_median": 1.9351557370148247
+   }
+  },
+  "brain_median_dm2025": 2.5545980515835485,
+  "brain_voxels": 211874,
+  "mask_voxels": 213842,
+  "resampled": [
+   "Perfusion_2025",
+   "M0_2025",
+   "Perfusion_2525",
+   "M0_2525",
+   "Perfusion_3025",
+   "M0_3025"
+  ]
+ }
+}

@@ -1,0 +1,2076 @@
+{
+ "sub-15": {
+  "files": {
+   "brain_mask": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     40
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -106.1006
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -129.456
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -43.4666
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": true,
+    "dtype": "float32",
+    "min": 0.0,
+    "max": 1.0,
+    "median_in_mask": 1.0,
+    "n_nan": 0,
+    "header": {
+     "descrip": "2601.0 2025-12-08T15:20:57Z",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 4.685999870300293,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 0
+    }
+   },
+   "M0_1525": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     40
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -106.1006
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -129.456
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -43.4666
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": true,
+    "dtype": "int16",
+    "min": -126.0,
+    "max": 4032.0,
+    "median_in_mask": 1649.0,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=153923.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 4.685999870300293,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    }
+   },
+   "M0_2025": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     40
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -106.1006
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -129.456
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -43.4666
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": true,
+    "dtype": "int16",
+    "min": -104.0,
+    "max": 4065.0,
+    "median_in_mask": 1693.0,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=154227.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 4.8979997634887695,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    }
+   },
+   "M0_2525": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     40
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -106.1006
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -129.456
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -43.4666
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": true,
+    "dtype": "int16",
+    "min": -115.0,
+    "max": 4029.0,
+    "median_in_mask": 1693.0,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=154538.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 5.38100004196167,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    }
+   },
+   "M0_3025": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     40
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -106.1006
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -129.456
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -43.4666
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": true,
+    "dtype": "int16",
+    "min": -113.0,
+    "max": 4068.0,
+    "median_in_mask": 1705.0,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=154902.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 5.616000175476074,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    }
+   },
+   "Perfusion_1525": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     40
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -106.1006
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -129.456
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -43.4666
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": true,
+    "dtype": "int16",
+    "min": 0.0,
+    "max": 2013.0,
+    "median_in_mask": 474.0,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=153923.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 4.685999870300293,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    },
+    "neg_frac_in_mask": 0.0,
+    "p01_p99_in_mask": [
+     97.0,
+     1480.0
+    ],
+    "mad_outside_sd": 60.7866
+   },
+   "Perfusion_2025": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     40
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -106.1006
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -129.456
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -43.4666
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": true,
+    "dtype": "int16",
+    "min": 0.0,
+    "max": 1489.0,
+    "median_in_mask": 389.0,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=154227.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 4.8979997634887695,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    },
+    "neg_frac_in_mask": 0.0,
+    "p01_p99_in_mask": [
+     123.0,
+     1089.0
+    ],
+    "mad_outside_sd": 69.6822
+   },
+   "Perfusion_2525": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     40
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -106.1006
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -129.456
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -43.4666
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": true,
+    "dtype": "int16",
+    "min": 0.0,
+    "max": 1038.0,
+    "median_in_mask": 308.0,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=154538.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 5.38100004196167,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    },
+    "neg_frac_in_mask": 0.0,
+    "p01_p99_in_mask": [
+     118.0,
+     803.0
+    ],
+    "mad_outside_sd": 66.717
+   },
+   "Perfusion_3025": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     40
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -106.1006
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -129.456
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -43.4666
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": true,
+    "dtype": "int16",
+    "min": -9.0,
+    "max": 898.0,
+    "median_in_mask": 243.0,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=154902.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 5.616000175476074,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    },
+    "neg_frac_in_mask": 0.0,
+    "p01_p99_in_mask": [
+     113.0,
+     550.0
+    ],
+    "mad_outside_sd": 68.19959999999999
+   },
+   "Structural": {
+    "file_case": "as listed",
+    "shape": [
+     296,
+     512,
+     512
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     0.6,
+     0.4883,
+     0.4883
+    ],
+    "affine": [
+     [
+      0.6,
+      0.0,
+      0.0,
+      -86.2575
+     ],
+     [
+      0.0,
+      0.4883,
+      0.0,
+      -144.0623
+     ],
+     [
+      0.0,
+      0.0,
+      0.4883,
+      -130.3483
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": false,
+    "dtype": "int16",
+    "min": 0.0,
+    "max": 10364.0,
+    "median_in_mask": null,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=1.1e+02;Time=153228.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 7.4770002365112305,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    }
+   }
+  },
+  "json_sidecars": [],
+  "other": [],
+  "m0_between_plds": {
+   "1525": {
+    "median_ratio_to_mean": 0.9788163561899597,
+    "rel_rms_diff_to_mean": 0.02730809352938207,
+    "corr_with_mean": 0.999100787052885
+   },
+   "2025": {
+    "median_ratio_to_mean": 1.0043744531933507,
+    "rel_rms_diff_to_mean": 0.014166595972287845,
+    "corr_with_mean": 0.99961630491807
+   },
+   "2525": {
+    "median_ratio_to_mean": 1.0020974493277879,
+    "rel_rms_diff_to_mean": 0.01609572201160973,
+    "corr_with_mean": 0.999457547351953
+   },
+   "3025": {
+    "median_ratio_to_mean": 1.0143293560154087,
+    "rel_rms_diff_to_mean": 0.02273936052735824,
+    "corr_with_mean": 0.9991979865479739
+   }
+  },
+  "m0_identical_between_plds": false,
+  "perf_over_m0_median_in_mask": {
+   "1525": 0.32425075161205885,
+   "2025": 0.27550189760968535,
+   "2525": 0.2222222222222222,
+   "3025": 0.17028582307638807
+  },
+  "mask_voxels": 178914
+ },
+ "sub-16": {
+  "files": {
+   "brain_mask": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     38
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -109.1466
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -141.2041
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -58.1282
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": true,
+    "dtype": "float32",
+    "min": 0.0,
+    "max": 1.0,
+    "median_in_mask": 1.0,
+    "n_nan": 0,
+    "header": {
+     "descrip": "2601.0 2025-12-08T15:20:57Z",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 4.664999961853027,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 0
+    }
+   },
+   "M0_1525": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     38
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -109.1466
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -141.2041
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -58.1282
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": true,
+    "dtype": "int16",
+    "min": -94.0,
+    "max": 4520.0,
+    "median_in_mask": 1419.0,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=134950.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 4.664999961853027,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    }
+   },
+   "M0_2025": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     38
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -109.1466
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -141.2041
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -58.1282
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": true,
+    "dtype": "int16",
+    "min": -239.0,
+    "max": 4517.0,
+    "median_in_mask": 1426.0,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=135256.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 4.664999961853027,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    }
+   },
+   "M0_2525": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     38
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -109.1466
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -141.2041
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -58.1282
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": true,
+    "dtype": "int16",
+    "min": -176.0,
+    "max": 4531.0,
+    "median_in_mask": 1424.0,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=135608.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 4.664999961853027,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    }
+   },
+   "M0_3025": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     38
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -109.1466
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -141.2041
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -58.1282
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": true,
+    "dtype": "int16",
+    "min": -169.0,
+    "max": 4470.0,
+    "median_in_mask": 1400.0,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=135931.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 4.664999961853027,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    }
+   },
+   "Perfusion_1525": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     38
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -109.1466
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -141.2041
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -58.1282
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": true,
+    "dtype": "int16",
+    "min": 0.0,
+    "max": 1452.0,
+    "median_in_mask": 283.0,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=134950.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 4.664999961853027,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    },
+    "neg_frac_in_mask": 0.0,
+    "p01_p99_in_mask": [
+     121.0,
+     1046.0599999999977
+    ],
+    "mad_outside_sd": 99.3342
+   },
+   "Perfusion_2025": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     38
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -109.1466
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -141.2041
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -58.1282
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": true,
+    "dtype": "int16",
+    "min": 0.0,
+    "max": 1209.0,
+    "median_in_mask": 269.0,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=135256.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 4.664999961853027,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    },
+    "neg_frac_in_mask": 0.0,
+    "p01_p99_in_mask": [
+     120.0,
+     817.0
+    ],
+    "mad_outside_sd": 102.29939999999999
+   },
+   "Perfusion_2525": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     38
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -109.1466
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -141.2041
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -58.1282
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": true,
+    "dtype": "int16",
+    "min": -3.0,
+    "max": 908.0,
+    "median_in_mask": 248.0,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=135608.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 4.664999961853027,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    },
+    "neg_frac_in_mask": 0.0,
+    "p01_p99_in_mask": [
+     118.0,
+     656.0
+    ],
+    "mad_outside_sd": 99.3342
+   },
+   "Perfusion_3025": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     38
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -109.1466
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -141.2041
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -58.1282
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": true,
+    "dtype": "int16",
+    "min": -4.0,
+    "max": 820.0,
+    "median_in_mask": 235.0,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=135931.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 4.664999961853027,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    },
+    "neg_frac_in_mask": 0.0,
+    "p01_p99_in_mask": [
+     117.0,
+     537.0
+    ],
+    "mad_outside_sd": 103.782
+   },
+   "Structural": {
+    "file_case": "as listed",
+    "shape": [
+     320,
+     512,
+     512
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     0.5,
+     0.4883,
+     0.4883
+    ],
+    "affine": [
+     [
+      0.4999,
+      0.0086,
+      0.001,
+      -81.0887
+     ],
+     [
+      -0.0088,
+      0.4882,
+      -0.0018,
+      -144.5509
+     ],
+     [
+      -0.0011,
+      0.0018,
+      0.4883,
+      -133.8393
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": false,
+    "dtype": "int16",
+    "min": 0.0,
+    "max": 8309.0,
+    "median_in_mask": null,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=1.1e+02;Time=134100.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 7.4770002365112305,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    }
+   }
+  },
+  "json_sidecars": [],
+  "other": [],
+  "m0_between_plds": {
+   "1525": {
+    "median_ratio_to_mean": 1.0176360225140713,
+    "rel_rms_diff_to_mean": 0.16433303119225295,
+    "corr_with_mean": 0.9430566904579155
+   },
+   "2025": {
+    "median_ratio_to_mean": 0.9966430436404327,
+    "rel_rms_diff_to_mean": 0.09964471133692647,
+    "corr_with_mean": 0.9813290957456354
+   },
+   "2525": {
+    "median_ratio_to_mean": 1.0153152083580672,
+    "rel_rms_diff_to_mean": 0.10051474281382751,
+    "corr_with_mean": 0.9795224273939305
+   },
+   "3025": {
+    "median_ratio_to_mean": 0.9677933310572436,
+    "rel_rms_diff_to_mean": 0.1832428304583713,
+    "corr_with_mean": 0.9402307275753389
+   }
+  },
+  "m0_identical_between_plds": false,
+  "perf_over_m0_median_in_mask": {
+   "1525": 0.2490138067061144,
+   "2025": 0.22709842351938644,
+   "2525": 0.1970404984423676,
+   "3025": 0.17977031802120141
+  },
+  "mask_voxels": 258295
+ },
+ "sub-17": {
+  "files": {
+   "brain_mask": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     38
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -105.0846
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -150.4715
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -62.8253
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": true,
+    "dtype": "float32",
+    "min": 0.0,
+    "max": 1.0,
+    "median_in_mask": 1.0,
+    "n_nan": 0,
+    "header": {
+     "descrip": "2601.0 2025-12-08T15:20:57Z",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 4.664999961853027,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 0
+    }
+   },
+   "M0_1525": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     38
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -105.0846
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -150.4715
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -62.8253
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": true,
+    "dtype": "int16",
+    "min": -83.0,
+    "max": 4716.0,
+    "median_in_mask": 1332.0,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=132314.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 4.664999961853027,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    }
+   },
+   "M0_2025": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     38
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -104.0686
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -145.3935
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -67.9033
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": false,
+    "dtype": "int16",
+    "min": -123.0,
+    "max": 4769.0,
+    "median_in_mask": null,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=132619.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 4.876999855041504,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    }
+   },
+   "M0_2525": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     38
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -109.1466
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -149.4559
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -66.8877
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": false,
+    "dtype": "int16",
+    "min": -141.0,
+    "max": 4659.0,
+    "median_in_mask": null,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=132931.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 5.360000133514404,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    }
+   },
+   "M0_3025": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     38
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -109.1466
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -148.4403
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -65.8721
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": false,
+    "dtype": "int16",
+    "min": -93.0,
+    "max": 4716.0,
+    "median_in_mask": null,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=133253.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 5.59499979019165,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    }
+   },
+   "Perfusion_1525": {
+    "file_case": "lower-case name",
+    "shape": [
+     128,
+     128,
+     38
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -105.0846
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -150.4715
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -62.8253
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": true,
+    "dtype": "int16",
+    "min": 0.0,
+    "max": 2240.0,
+    "median_in_mask": 278.0,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=132314.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 4.664999961853027,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    },
+    "neg_frac_in_mask": 0.0,
+    "p01_p99_in_mask": [
+     122.0,
+     1055.0
+    ],
+    "mad_outside_sd": 109.71239999999999
+   },
+   "Perfusion_2025": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     38
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -104.0686
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -145.3935
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -67.9033
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": false,
+    "dtype": "int16",
+    "min": -2.0,
+    "max": 1906.0,
+    "median_in_mask": null,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=132619.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 4.876999855041504,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    }
+   },
+   "Perfusion_2525": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     38
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -109.1466
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -149.4559
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -66.8877
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": false,
+    "dtype": "int16",
+    "min": -1.0,
+    "max": 1026.0,
+    "median_in_mask": null,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=132931.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 5.360000133514404,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    }
+   },
+   "Perfusion_3025": {
+    "file_case": "as listed",
+    "shape": [
+     128,
+     128,
+     38
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     1.7188,
+     1.7188,
+     4.0
+    ],
+    "affine": [
+     [
+      1.7188,
+      0.0,
+      0.0,
+      -109.1466
+     ],
+     [
+      0.0,
+      1.7188,
+      0.0,
+      -148.4403
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -65.8721
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": false,
+    "dtype": "int16",
+    "min": 0.0,
+    "max": 754.0,
+    "median_in_mask": null,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=11;Time=133253.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 5.59499979019165,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    }
+   },
+   "Structural": {
+    "file_case": "as listed",
+    "shape": [
+     296,
+     512,
+     512
+    ],
+    "ndim": 3,
+    "voxel_mm": [
+     0.6,
+     0.5,
+     0.5
+    ],
+    "affine": [
+     [
+      0.6,
+      0.0,
+      0.0,
+      -85.7496
+     ],
+     [
+      0.0,
+      0.5,
+      0.0,
+      -161.9684
+     ],
+     [
+      0.0,
+      0.0,
+      0.5,
+      -141.965
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "orientation": "RAS",
+    "same_grid_as_mask": false,
+    "dtype": "int16",
+    "min": 0.0,
+    "max": 13698.0,
+    "median_in_mask": null,
+    "n_nan": 0,
+    "header": {
+     "descrip": "TE=1.4e+02;Time=131630.000",
+     "intent": "none",
+     "slice_duration": 0.0,
+     "slice_code": 0,
+     "slice_start": 0,
+     "slice_end": 0,
+     "toffset": 0.0,
+     "pixdim4": 6.501999855041504,
+     "xyzt_units": 10,
+     "scl_slope": null,
+     "scl_inter": null,
+     "extensions": [],
+     "qform_code": 1,
+     "sform_code": 1,
+     "dim_info": 54
+    }
+   }
+  },
+  "json_sidecars": [],
+  "other": [
+   "output/ATT.nii.gz",
+   "output/CBF_1525.nii.gz",
+   "output/CBF_2025.nii.gz",
+   "output/CBF_2525.nii.gz",
+   "output/CBF_3025.nii.gz",
+   "output/CBF_avg.nii.gz",
+   "output/Slice_15_CBF_ATT.png",
+   "output/Slice_20_CBF_ATT.png",
+   "output/Slice_25_CBF_ATT.png"
+  ],
+  "m0_between_plds": {
+   "1525": {
+    "median_ratio_to_mean": 1.0,
+    "rel_rms_diff_to_mean": 0.0,
+    "corr_with_mean": 1.0
+   }
+  },
+  "m0_identical_between_plds": true,
+  "perf_over_m0_median_in_mask": {
+   "1525": 0.24280227575044722
+  },
+  "mask_voxels": 213842
+ }
+}

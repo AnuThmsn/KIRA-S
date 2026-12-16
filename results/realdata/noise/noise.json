@@ -1,0 +1,303 @@
+{
+ "white_noise_mad_factor": 0.8629556428149665,
+ "subjects": {
+  "sub-15": {
+   "resampled": [],
+   "plds": {
+    "1525": {
+     "bg_voxels": 307826,
+     "zero_frac": 0.44324066193239037,
+     "zero_neighbour_zero_frac": 0.9661908217264652,
+     "largest_zero_component": 68590,
+     "n_zero_components": 5,
+     "negatives": 0,
+     "n_pos": 171385,
+     "pos_percentiles_1_5_25_50_75_95_99": [
+      0.65,
+      0.87,
+      1.14,
+      1.35,
+      1.57,
+      1.93,
+      2.21
+     ],
+     "pos_frac_below_quarter_median": 0.0019663331096653734,
+     "sigma_halfnormal_rms": 1.4043031267969233,
+     "sigma_halfnormal_meanx1p2533": 1.7114912986784143,
+     "sigma_rayleigh": 1.0895937819526522,
+     "sigma_within_brain": 0.05154146724727688
+    },
+    "2025": {
+     "bg_voxels": 307826,
+     "zero_frac": 0.4432276675784372,
+     "zero_neighbour_zero_frac": 0.9661977099716234,
+     "largest_zero_component": 68588,
+     "n_zero_components": 3,
+     "negatives": 0,
+     "n_pos": 171389,
+     "pos_percentiles_1_5_25_50_75_95_99": [
+      0.9,
+      1.18,
+      1.53,
+      1.77,
+      2.03,
+      2.43,
+      2.76
+     ],
+     "pos_frac_below_quarter_median": 0.001931279136934109,
+     "sigma_halfnormal_rms": 1.8261530356120041,
+     "sigma_halfnormal_meanx1p2533": 2.236385875762155,
+     "sigma_rayleigh": 1.4237595868344768,
+     "sigma_within_brain": 0.068721956329702
+    },
+    "2525": {
+     "bg_voxels": 307826,
+     "zero_frac": 0.44323091616692545,
+     "zero_neighbour_zero_frac": 0.9662001566464261,
+     "largest_zero_component": 68588,
+     "n_zero_components": 4,
+     "negatives": 0,
+     "n_pos": 171388,
+     "pos_percentiles_1_5_25_50_75_95_99": [
+      0.9,
+      1.18,
+      1.52,
+      1.76,
+      2.02,
+      2.41,
+      2.72
+     ],
+     "pos_frac_below_quarter_median": 0.0018729432632389666,
+     "sigma_halfnormal_rms": 1.8126062535904566,
+     "sigma_halfnormal_meanx1p2533": 2.2208430222827737,
+     "sigma_rayleigh": 1.4138644757591166,
+     "sigma_within_brain": 0.08590244541212713
+    },
+    "3025": {
+     "bg_voxels": 307826,
+     "zero_frac": 0.4432374133439021,
+     "zero_neighbour_zero_frac": 0.9662068822896848,
+     "largest_zero_component": 68591,
+     "n_zero_components": 3,
+     "negatives": 1,
+     "n_pos": 171385,
+     "pos_percentiles_1_5_25_50_75_95_99": [
+      0.9,
+      1.18,
+      1.52,
+      1.76,
+      2.02,
+      2.42,
+      2.74
+     ],
+     "pos_frac_below_quarter_median": 0.0016687574758584474,
+     "sigma_halfnormal_rms": 1.8160868899999365,
+     "sigma_halfnormal_meanx1p2533": 2.2242061383259917,
+     "sigma_rayleigh": 1.4159968691488332,
+     "sigma_within_brain": 0.08590244541212788
+    }
+   }
+  },
+  "sub-16": {
+   "resampled": [],
+   "plds": {
+    "1525": {
+     "bg_voxels": 189725,
+     "zero_frac": 0.6449967057583345,
+     "zero_neighbour_zero_frac": 0.9754505169723362,
+     "largest_zero_component": 61781,
+     "n_zero_components": 3,
+     "negatives": 0,
+     "n_pos": 67353,
+     "pos_percentiles_1_5_25_50_75_95_99": [
+      0.81,
+      1.21,
+      1.6,
+      1.86,
+      2.13,
+      2.54,
+      2.8647999999999594
+     ],
+     "pos_frac_below_quarter_median": 0.004751087553635324,
+     "sigma_halfnormal_rms": 1.9073795120458852,
+     "sigma_halfnormal_meanx1p2533": 2.3323544004721395,
+     "sigma_rayleigh": 1.4848564255200798,
+     "sigma_within_brain": 0.10308293449455301
+    },
+    "2025": {
+     "bg_voxels": 189725,
+     "zero_frac": 0.6447753327184083,
+     "zero_neighbour_zero_frac": 0.9754686560877704,
+     "largest_zero_component": 61739,
+     "n_zero_components": 3,
+     "negatives": 0,
+     "n_pos": 67395,
+     "pos_percentiles_1_5_25_50_75_95_99": [
+      0.8394000000000005,
+      1.25,
+      1.64,
+      1.91,
+      2.19,
+      2.62,
+      2.96
+     ],
+     "pos_frac_below_quarter_median": 0.0045552340678091845,
+     "sigma_halfnormal_rms": 1.9650874450810187,
+     "sigma_halfnormal_meanx1p2533": 2.402737051279769,
+     "sigma_rayleigh": 1.5296644235137333,
+     "sigma_within_brain": 0.10308293449455301
+    },
+    "2525": {
+     "bg_voxels": 189725,
+     "zero_frac": 0.6448912900250362,
+     "zero_neighbour_zero_frac": 0.9754616245353884,
+     "largest_zero_component": 61761,
+     "n_zero_components": 3,
+     "negatives": 1,
+     "n_pos": 67372,
+     "pos_percentiles_1_5_25_50_75_95_99": [
+      0.83,
+      1.23,
+      1.62,
+      1.88,
+      2.16,
+      2.59,
+      2.92
+     ],
+     "pos_frac_below_quarter_median": 0.004616161016446001,
+     "sigma_halfnormal_rms": 1.939138786245593,
+     "sigma_halfnormal_meanx1p2533": 2.3710694044707,
+     "sigma_rayleigh": 1.5094809581291764,
+     "sigma_within_brain": 0.10308293449455301
+    },
+    "3025": {
+     "bg_voxels": 189725,
+     "zero_frac": 0.6446541046251153,
+     "zero_neighbour_zero_frac": 0.9754607723470404,
+     "largest_zero_component": 61716,
+     "n_zero_components": 3,
+     "negatives": 0,
+     "n_pos": 67418,
+     "pos_percentiles_1_5_25_50_75_95_99": [
+      0.85,
+      1.26,
+      1.65,
+      1.92,
+      2.21,
+      2.67,
+      3.05
+     ],
+     "pos_frac_below_quarter_median": 0.004954166543059717,
+     "sigma_halfnormal_rms": 1.9869638490538706,
+     "sigma_halfnormal_meanx1p2533": 2.4266325519594174,
+     "sigma_rayleigh": 1.5448771149117528,
+     "sigma_within_brain": 0.10308293449455301
+    }
+   }
+  },
+  "sub-17": {
+   "resampled": [
+    "Perfusion_2025",
+    "M0_2025",
+    "Perfusion_2525",
+    "M0_2525",
+    "Perfusion_3025",
+    "M0_3025"
+   ],
+   "plds": {
+    "1525": {
+     "bg_voxels": 228618,
+     "zero_frac": 0.5783665328189381,
+     "zero_neighbour_zero_frac": 0.9637547110354824,
+     "largest_zero_component": 99822,
+     "n_zero_components": 3,
+     "negatives": 0,
+     "n_pos": 96393,
+     "pos_percentiles_1_5_25_50_75_95_99": [
+      0.84,
+      1.27,
+      1.71,
+      2.02,
+      2.4,
+      3.58,
+      5.500800000000018
+     ],
+     "pos_frac_below_quarter_median": 0.004253420891558515,
+     "sigma_halfnormal_rms": 2.3099523799226236,
+     "sigma_halfnormal_meanx1p2533": 2.7085779809737223,
+     "sigma_rayleigh": 1.7243731991402729,
+     "sigma_within_brain": 0.10308293449455376
+    },
+    "2025": {
+     "bg_voxels": 228618,
+     "zero_frac": 0.5889824948166811,
+     "zero_neighbour_zero_frac": 0.9668723040976125,
+     "largest_zero_component": 134613,
+     "n_zero_components": 5,
+     "negatives": 0,
+     "n_pos": 93966,
+     "pos_percentiles_1_5_25_50_75_95_99": [
+      0.042731408599216016,
+      0.717574699708532,
+      1.6140918375464797,
+      1.868058613097229,
+      2.1150700478141746,
+      2.5901315002928618,
+      3.640466993571858
+     ],
+     "pos_frac_below_quarter_median": 0.03292680331183619,
+     "sigma_halfnormal_rms": 1.9264198911416492,
+     "sigma_halfnormal_meanx1p2533": 2.2947106524026495,
+     "sigma_rayleigh": 1.4608911305416123,
+     "sigma_within_brain": 0.07341860264769864
+    },
+    "2525": {
+     "bg_voxels": 228618,
+     "zero_frac": 0.59954596750912,
+     "zero_neighbour_zero_frac": 0.9687129957552599,
+     "largest_zero_component": 137028,
+     "n_zero_components": 5,
+     "negatives": 0,
+     "n_pos": 91551,
+     "pos_percentiles_1_5_25_50_75_95_99": [
+      0.28699107442433414,
+      0.6128653381477147,
+      1.518548812165543,
+      1.8111473439829606,
+      2.0910246585146286,
+      2.5754949949257937,
+      3.1566652612698176
+     ],
+     "pos_frac_below_quarter_median": 0.03068235191314131,
+     "sigma_halfnormal_rms": 1.8565536179754514,
+     "sigma_halfnormal_meanx1p2533": 2.2201902097380803,
+     "sigma_rayleigh": 1.4134488730096153,
+     "sigma_within_brain": 0.07884387311415848
+    },
+    "3025": {
+     "bg_voxels": 228618,
+     "zero_frac": 0.5809122641261842,
+     "zero_neighbour_zero_frac": 0.9690288574863559,
+     "largest_zero_component": 132769,
+     "n_zero_components": 5,
+     "negatives": 0,
+     "n_pos": 95811,
+     "pos_percentiles_1_5_25_50_75_95_99": [
+      0.13569812373725051,
+      0.625431911025544,
+      1.6317396850446304,
+      1.8889606475611118,
+      2.140971095544177,
+      2.6119657293527094,
+      3.1602017826127615
+     ],
+     "pos_frac_below_quarter_median": 0.039640542317687946,
+     "sigma_halfnormal_rms": 1.9208926399544146,
+     "sigma_halfnormal_meanx1p2533": 2.3042530875960283,
+     "sigma_rayleigh": 1.4669661705137234,
+     "sigma_within_brain": 0.07326384899497532
+    }
+   }
+  }
+ }
+}
