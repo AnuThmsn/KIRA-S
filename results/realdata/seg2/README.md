@@ -1,0 +1,93 @@
+# Real-data tissue segmentation, version 2 (seg2)
+
+User brief, 2026-12-16 ("Fix the real-data tissue segmentation, then seeds 2 and 3 of KIRA-Lite-2D", Part 1). Code:
+code/realdata/seg2/. Outputs: results/realdata/seg2/. Subjects: sub-15, sub-16, sub-17. The earlier segmentation
+(code/realdata/segment.py, results/realdata/<sub>/pv.nii.gz) is left as it is.
+
+**This section (methods and the pre-registered choice) was written and committed before any segmentation was run and
+before any CBF or ATT statistic was computed with new tissue fractions.**
+
+## Problem
+Every method gives a GM/WM CBF ratio of about 1, but the CBF maps show cortex at about 35–45 and deep WM at about 10–20.
+
+A second likely cause was found before running anything, from the old QC figure (results/realdata/sub-15/qc_segmentation.png)
+and the mask sizes. The provided `brain_mask` contains scalp and skull: 178,914 / 258,295 / 213,842 voxels × 11.8 mm³ =
+2.1 / 3.0 / 2.5 L, while an adult brain is about 1.2–1.5 L. The old 4-class mixture labelled part of the scalp ring as WM, so
+"WM, pv > 0.7" includes non-brain voxels.
+
+## 1a. Structural image check (code/realdata/seg2/inspect_struct.py)
+- The script reports the header: shape, voxel size, orientation and `descrip`. That field holds TE and time; there is no series
+  description and no JSON sidecar in the subject folders.
+- It reports median Structural intensities in CSF, GM and WM regions. To avoid using the Structural to judge itself, the
+  regions come from Method B (M0-based): posterior > 0.9, inside the brain mask eroded by 3 voxels in-plane to drop the
+  scalp ring. Structural voxels are mapped to them through the header affines.
+- Rule for the likely contrast:
+  - T1: WM > GM > CSF;
+  - T2: CSF > GM > WM;
+  - FLAIR: GM > WM > CSF, with CSF darkest.
+- One axial slice is saved as a PNG.
+
+## 1b. Two segmentation methods
+**Method A, ANTsPy 0.6.3** (`antspyx`, installed into cache\pylib with `--no-deps` plus its 4 missing dependencies, about 90 MB)
+1. The Structural (0.49–0.6 mm) is resampled to 1 mm isotropic (linear) for speed. That is still much finer than the
+   1.72 × 1.72 × 4 mm ASL voxels.
+2. N4 bias correction (`ants.n4_bias_field_correction`, defaults).
+3. Rigid registration of the Structural (moving) to the mean M0 (fixed), Mattes mutual information. It is **initialised from
+   the header affines**: an identity transform in scanner space is passed explicitly, not ANTs' default centre-of-mass start.
+4. **Brain extraction (deviation from the brief, added because of the scalp problem above).** This step uses no CBF, ATT or
+   perfusion data. Inside the registered ASL brain mask (mapped to Structural space), voxels above the Otsu threshold of the N4
+   Structural are kept. Then:
+   - erode by 3 mm (ball) to cut the scalp from the brain;
+   - keep the largest connected component;
+   - dilate by 3 mm;
+   - fill holes slice by slice and in 3-D, to bring back the ventricles;
+   - apply a 4 mm closing to bring back sulcal CSF;
+   - intersect with the registered mask.
+
+   This is the "registered brain mask" for Atropos. Mask voxels outside it are non-brain and get pv = (GM 0, WM 0, CSF 1),
+   as the old segmentation did for non-brain tissue.
+5. Atropos, 3 classes, `kmeans[3]` initialisation, MRF `[0.1, 1x1x1]`, inside the extracted brain. Channel 1 is the N4
+   Structural; channel 2 is the mean M0 resampled into Structural space (Atropos supports several channels). The classes are
+   named from the class means:
+   - CSF = the highest mean M0;
+   - of the other two, GM = the higher mean M0, because M0 is roughly proton-density weighted and GM > WM.
+
+   The Structural order is reported as a cross-check.
+6. Probabilities are moved to ASL space with the registration (linear) on a 2 × 2 × 4 super-sampled ASL grid, then averaged
+   over each ASL voxel. This gives the partial-volume fractions.
+
+**Method B, M0-based (no Structural).** A 3-class Gaussian mixture (scikit-learn, seed 0, 3 initialisations) on the mean M0
+inside brain = brain_mask & M0 > 500, at ASL resolution. The posteriors are the fractions. The classes are named by mean:
+CSF > GM > WM. The class means are reported. Mask voxels with M0 ≤ 500 get pv = (0, 0, 1). Method B uses the brain mask as
+given, scalp included, as the brief describes it. Its fractions therefore include non-brain tissue.
+
+## 1c. Pre-registered choice (CBF and ATT are never used)
+Method A is used if **both** of the following hold. Otherwise Method B is used.
+1. **Registration QC passes.**
+   - The tissue-boundary overlay on M0 (GM/WM 0.5 contours, slices 15/20/25, `qc_A_<sub>.png`) looks aligned for every
+     subject. This is judged by eye from the PNG, before any CBF statistic.
+   - The mutual information between M0 and the Structural (Mattes MI from `ants.image_mutual_information`, inside the ASL
+     brain mask) improves after registration over the header-only alignment, for every subject.
+2. **Every subject's tissue fractions are plausible:** GM 0.35–0.60, WM 0.25–0.50 and CSF ≤ 0.30.
+   - For Method A they are measured inside its extracted brain, the mask it segments. With the scalp included, any 3-class
+     method's "CSF" class would also hold the non-brain volume.
+   - For Method B they are reported inside brain = mask & M0 > 500.
+
+For both methods and every subject, the report gives:
+- the fractions;
+- the Dice overlap between A and B for GM > 0.7 and for WM > 0.7, inside brain;
+- a QC overlay PNG per method.
+
+## 1d. With the chosen fractions
+- lite2d_3 (LK2D) and kira3_fix are re-run on sub-15/16/17 with the chosen pv, using the same inputs as run_inference.py.
+  NLLS-3 and NLLS-4 maps are reused from results/realdata/<sub>/.
+- Tissue statistics for every method, with GM = brain & pv_GM > 0.7 and WM = brain & pv_WM > 0.7: GM and WM CBF and ATT, the
+  GM/WM ratio, and the implausible fractions.
+- The held-out 2.525 s check and agreement with NLLS-4, for the new LK2D and kira3_fix maps.
+- New figures in results/realdata/seg2/figures_seg2/, in the reference style (slices 15/20/25, jet, CBF 0–80, ATT 0.5–3.0),
+  plus a side-by-side figure at slice 20.
+- A before/after table, old segmentation vs new, per subject and method: GM CBF, WM CBF, GM/WM ratio and the held-out
+  residual.
+
+## Results
+Filled in after the runs, below this line.
