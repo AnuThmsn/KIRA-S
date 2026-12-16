@@ -1,0 +1,80 @@
+{
+ "name": "dnn_bench",
+ "steps": [
+  {
+   "name": "kim3_bench_train",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/code/train_dnn_bench.py",
+    "D:/fiinal year project/s8 work/kira_net/configs/kim3_bench.yaml"
+   ]
+  },
+  {
+   "name": "kim3_bench_eval",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/code/eval_dnn_bench.py",
+    "--run",
+    "kim3_bench"
+   ]
+  },
+  {
+   "name": "luciw3_bench_train",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/code/train_dnn_bench.py",
+    "D:/fiinal year project/s8 work/kira_net/configs/luciw3_bench.yaml"
+   ]
+  },
+  {
+   "name": "luciw3_bench_eval",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/code/eval_dnn_bench.py",
+    "--run",
+    "luciw3_bench"
+   ]
+  },
+  {
+   "name": "qtmnet3_bench_train",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/code/train_dnn_bench.py",
+    "D:/fiinal year project/s8 work/kira_net/configs/qtmnet3_bench.yaml"
+   ]
+  },
+  {
+   "name": "qtmnet3_bench_eval",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/code/eval_dnn_bench.py",
+    "--run",
+    "qtmnet3_bench"
+   ]
+  },
+  {
+   "name": "mlp3_bench_eval",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/code/eval_dnn_bench.py",
+    "--run",
+    "mlp3"
+   ]
+  },
+  {
+   "name": "nlls3_bench_eval",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/code/eval_dnn_bench.py",
+    "--run",
+    "nlls3"
+   ]
+  },
+  {
+   "name": "bayes3_bench_eval",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/code/eval_dnn_bench.py",
+    "--run",
+    "bayes3"
+   ]
+  },
+  {
+   "name": "dnn_bench_report",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/code/dnn_bench_report.py"
+   ]
+  }
+ ]
+}
