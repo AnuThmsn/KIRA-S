@@ -1,0 +1,18 @@
+# E78: combined = E70b_ref + every change kept by the Stage-B val screen (STAGE_B_val_screen.md)
+# CBF-gap job (Stage C), KIRA's own signal benchmark, PLD3. Reference E70b_ref = kiras3 exactly (data, seed, schedule,
+# loss, sigma_hat floor 1e-4 only, descriptor N = 4, unbounded r) with divergence rule v3 and selection / early
+# stopping on the val RMSE in z-units in the val SNR bands ~10 and ~20 (E70_ref README: selection change).
+# Kept: E73 cbf_mix, E71a2 sigma_pool, E71c pool_feat, E72b lin_cbf 0.02. Dropped: E71b (conflicts with E71a2, which is
+# better on val; with pooled sigma the M2 weights are equal anyway), E72a, E74, E75 (not kept). 2M truths, seed 4321.
+id: E78s3
+name: combined_seed3
+k: 3
+sig_med_floor: 0.0
+eval_med_floor: 0.1
+true_n: false
+sel_strata: bands
+# ---- changes vs E70b_ref
+abl: {cbf_mix: true, pool_feat: true}   # E73 + E71c
+sigma_pool: true                         # E71a2
+lin_cbf_lambda: 0.02                     # E72b
+seed: 5678                               # E79 member 3 (only change vs E78_combined)

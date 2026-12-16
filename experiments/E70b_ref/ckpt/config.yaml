@@ -1,0 +1,31 @@
+config:
+  id: E70b
+  name: ref
+  k: 3
+  sig_med_floor: 0.0
+  eval_med_floor: 0.1
+  true_n: false
+  sel_strata: bands
+  abl: {}
+  lr: 0.0003
+  weight_decay: 0.0001
+  batch: 1024
+  epochs: 200
+  warmup_epochs: 5
+  patience: 20
+  min_rel_improve: 0.001
+  min_epochs: 60
+  seed: 4321
+  train_snr:
+  - 2.0
+  - 60.0
+  train_noise_free_share: 0.05
+  train_high_snr:
+  - 60.0
+  - 200.0
+  train_high_snr_share: 0.05
+  train_n_avg:
+  - 1
+  - 8
+  resynth_clip_sigma: 10.0
+  resynth_sigma_floor_snr: 200

@@ -1,0 +1,12 @@
+# E73m: evaluation-only variant of E73 (same checkpoint): CBF point estimate = median of the mixture instead of its mean.
+# Chosen on val only (E73's test-set output statistics are not used for the choice).
+ckpt_from: E73_cbf_mix
+point_cbf: mix_median
+id: E73m
+name: cbf_mix_median
+k: 3
+sig_med_floor: 0.0
+eval_med_floor: 0.1
+true_n: false
+sel_strata: bands
+abl: {cbf_mix: true}

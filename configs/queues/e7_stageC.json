@@ -1,0 +1,33 @@
+{
+ "name": "e7_stageC",
+ "steps": [
+  {
+   "name": "E78_combined",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py",
+    "D:/fiinal year project/s8 work/kira_net/experiments/E78_combined"
+   ]
+  },
+  {
+   "name": "E78_s2",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py",
+    "D:/fiinal year project/s8 work/kira_net/experiments/E78_s2"
+   ]
+  },
+  {
+   "name": "E78_s3",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py",
+    "D:/fiinal year project/s8 work/kira_net/experiments/E78_s3"
+   ]
+  },
+  {
+   "name": "E78_pld6",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py",
+    "D:/fiinal year project/s8 work/kira_net/experiments/E78_pld6"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+2026-12-16 05:47:28,872 E78 combined: K=3, abl {'cbf_mix': True, 'pool_feat': True}, params 82613, 2,000,000 truths, 1953 steps/epoch, early stop (patience 20), lam {'router': 0.2, 'resynth': 0.1}, mse_loss False, sel bands, sigma_pool True, lin_cbf 0.02, D: free 63 GB
+2026-12-16 05:47:58,562 EPOCH epoch=1 time_s=28.6 train_loss=7.953 val_loss=0.070314 val10 cbf_rmse=6.0195 att_rmse=0.3347 | val20 cbf_rmse=5.7517 att_rmse=0.2907 | sel=0.48036 best_epoch=1 bad=0 rising=0 skipped=0

@@ -1,0 +1,7 @@
+# E79: ensemble of 3 seeds of E78_combined (CBF averaged on the linear scale, ATT averaged); no training of its own.
+id: E79
+name: ensemble
+k: 3
+eval_med_floor: 0.1
+sigma_pool: true
+ensemble: [E78_combined, E78_s2, E78_s3]

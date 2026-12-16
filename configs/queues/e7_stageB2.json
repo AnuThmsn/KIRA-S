@@ -1,0 +1,68 @@
+{
+ "name": "e7_stageB2",
+ "steps": [
+  {
+   "name": "E70b_ref",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py",
+    "D:/fiinal year project/s8 work/kira_net/experiments/E70b_ref"
+   ]
+  },
+  {
+   "name": "E71a2_sigma_pool",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py",
+    "D:/fiinal year project/s8 work/kira_net/experiments/E71a2_sigma_pool"
+   ]
+  },
+  {
+   "name": "E71b_m2_equal_w",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py",
+    "D:/fiinal year project/s8 work/kira_net/experiments/E71b_m2_equal_w"
+   ]
+  },
+  {
+   "name": "E71c_pool_feat",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py",
+    "D:/fiinal year project/s8 work/kira_net/experiments/E71c_pool_feat"
+   ]
+  },
+  {
+   "name": "E72a_lin_cbf005",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py",
+    "D:/fiinal year project/s8 work/kira_net/experiments/E72a_lin_cbf005"
+   ]
+  },
+  {
+   "name": "E72b_lin_cbf002",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py",
+    "D:/fiinal year project/s8 work/kira_net/experiments/E72b_lin_cbf002"
+   ]
+  },
+  {
+   "name": "E73_cbf_mix",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py",
+    "D:/fiinal year project/s8 work/kira_net/experiments/E73_cbf_mix"
+   ]
+  },
+  {
+   "name": "E74_wide",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py",
+    "D:/fiinal year project/s8 work/kira_net/experiments/E74_wide"
+   ]
+  },
+  {
+   "name": "E75_data2x",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py",
+    "D:/fiinal year project/s8 work/kira_net/experiments/E75_data2x"
+   ]
+  }
+ ]
+}

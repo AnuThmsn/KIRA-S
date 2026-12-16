@@ -1,0 +1,12 @@
+# E20: reference (full CBF path: h + descriptor + scale-shape split)
+# Stage 2 (CBF-head test) on KIRA's own signal benchmark, PLD3. REF = kiras3 data/schedule + Stage-1 fix flags
+# + kept Stage-1 changes (E15av3 lin_cbf_lambda 0.05; E16v3 point_cbf mean_log1p). Rule v3, select val RMSE-z.
+id: E20
+name: ref_ks
+k: 3
+sig_med_floor: 0.1
+r_bound: 2.0
+true_n: true
+lin_cbf_lambda: 0.05
+point_cbf: mean_log1p
+abl: {}

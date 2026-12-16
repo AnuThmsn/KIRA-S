@@ -1,0 +1,4 @@
+2026-12-16 00:57:48,407 E71b m2_equal_w: K=3, abl {'m2_w': 'equal'}, params 79887, 2,000,000 truths, 1953 steps/epoch, early stop (patience 20), lam {'router': 0.2, 'resynth': 0.1}, mse_loss False, sel all, sigma_pool False, lin_cbf 0, D: free 63 GB
+2026-12-16 00:58:17,794 EPOCH epoch=1 time_s=28.3 train_loss=5.84 val_loss=0.017487 val10 cbf_rmse=6.1244 att_rmse=0.3097 | val20 cbf_rmse=5.9211 att_rmse=0.2662 | sel=0.53970 best_epoch=1 bad=0 rising=0 skipped=0
+2026-12-16 00:58:44,053 EPOCH epoch=2 time_s=26.2 train_loss=0.296 val_loss=-0.48054 val10 cbf_rmse=4.9969 att_rmse=0.2981 | val20 cbf_rmse=4.0854 att_rmse=0.2553 | sel=0.51051 best_epoch=2 bad=0 rising=0 skipped=0
+2026-12-16 00:59:10,241 EPOCH epoch=3 time_s=26.1 train_loss=-0.2355 val_loss=-0.78117 val10 cbf_rmse=4.9206 att_rmse=0.2841 | val20 cbf_rmse=3.9189 att_rmse=0.2287 | sel=0.47891 best_epoch=3 bad=0 rising=0 skipped=0

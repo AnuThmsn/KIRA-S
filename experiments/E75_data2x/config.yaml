@@ -1,15 +1,15 @@
 # E75: 2x training truths (4M: train + train_b), same schedule in steps (an epoch = 2M signals)
-# CBF-gap job (Stage B), KIRA's own signal benchmark, PLD3. Reference E70_ref = kiras3 exactly (data, seed, schedule,
+# CBF-gap job (Stage B), KIRA's own signal benchmark, PLD3. Reference E70b_ref = kiras3 exactly (data, seed, schedule,
 # loss, sigma_hat floor 1e-4 only, descriptor N = 4, unbounded r) with divergence rule v3 and selection / early
-# stopping on the val RMSE in z-units over the whole val set (SNR 2-60). One change vs E70_ref (below the line).
+# stopping on the val RMSE in z-units in the val SNR bands ~10 and ~20 (E70_ref README: selection change). One change vs E70b_ref (below the line).
 id: E75
 name: data2x
 k: 3
 sig_med_floor: 0.0        # training / validation inputs as kiras3 (1e-4 floor only)
 eval_med_floor: 0.1       # test and val-screen inputs as the reported signal table and E06 (effect on val ~1e-5)
 true_n: false             # as kiras3: descriptor N = 4
-sel_strata: all
+sel_strata: bands       # val SNR bands ~10 [8.5, 11.5) and ~20 [17, 23.5) (ks_train default; see E70b_ref README)
 abl: {}
-# ---- change vs E70_ref
+# ---- change vs E70b_ref
 extra_train: [train_b]
 epoch_size: 2000000

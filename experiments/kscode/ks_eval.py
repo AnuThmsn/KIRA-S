@@ -60,6 +60,8 @@ def predict(net, cfg, d, oracle=False):
             orc = dict(att=att, pi=torch.nn.functional.one_hot(reg, 3).float())
         o = net(y, s, w, n_avg=n, oracle=orc)
         pc = o["cbf"]
+        if cfg.get("point_cbf") == "mix_median":          # [E73 family] median of the CBF mixture
+            pc = mix_median(o)
         if cfg.get("point_cbf") == "mean_log1p":
             import losses as L
             m, v = L.log1p_cbf_moments(o)
@@ -67,6 +69,19 @@ def predict(net, cfg, d, oracle=False):
         cb.append(pc.float())
         at.append(o["att"].float())
     return torch.cat(cb).cpu().numpy(), torch.cat(at).cpu().numpy()
+
+
+def mix_median(o, iters=40):
+    """Median of the 2-component Gaussian mixture on log(CBF + 1) (bisection on the mixture CDF) -> CBF."""
+    import math
+    pw = torch.softmax(o["mix_logit"], 1)
+    sd = o["mix_v"].sqrt()
+    lo, hi = (o["mix_m"] - 6 * sd).min(1).values, (o["mix_m"] + 6 * sd).max(1).values
+    for _ in range(iters):
+        mid = 0.5 * (lo + hi)
+        cdf = (pw * 0.5 * (1 + torch.erf((mid[:, None] - o["mix_m"]) / (sd * math.sqrt(2))))).sum(1)
+        lo, hi = torch.where(cdf < 0.5, mid, lo), torch.where(cdf < 0.5, hi, mid)
+    return (torch.exp(0.5 * (lo + hi)) - 1).clamp(min=0)
 
 
 def load_net(d, cfg):
