@@ -1,0 +1,23 @@
+# lite2d_nb_3_s2 (user, 2026-12-17, NB seeds brief): seed 4321; otherwise identical to lite2d_nb_3.yaml (same seeds as lite2d_3_s2/s3).
+# lite2d_nb_3 (user, 2026-12-16, LK2D-NB brief): copy of lite2d_3.yaml; only the model changes (code/model_lite2d_nb.py: no sigma_hat input). Was: lite2d_3: KIRA-Lite-2D (code/model_lite2d.py, <= 40k parameters), PLD3.
+# Copy of kira3_fix.yaml (same simulator, slabs, budget, schedule, seed, early stopping and selection); only the model changes,
+# plus the CBF edge loss in-plane only (edge_axes [2, 3]) as for the pure 2-D kira6_2d (the model has no z coupling).
+# Train with: python code/train_lite2d_nb.py configs/lite2d_nb_3.yaml   (train.py with build_model swapped for LK2D)
+train:
+  name: lite2d_nb_3_s2
+  plds: pld3
+  patch: [6, 48, 48]
+  budget: 40000                # up to 40,000 fresh slabs: 8 whole epochs of 4,496 = 35,968
+  epoch_patches: 4500
+  early_stop_after: 25000
+  patience: 3
+  batch: 8
+  accum: 1
+  warmup_frac: 0.05            # 5 % of the 5,000 cosine steps = 250
+  robust_share: 0.0
+  lam: {resid: 0.0}
+  resynth_plds: acquired_plus_dense_from_first
+  edge_axes: [2, 3]            # CBF gradient loss along y, x only (2-D model)
+arch: {residual_basis: false, lite2d: true, lite2d_nb: true, c: 32, blocks: 3, mlp_ratio: 2, m3_k: 7, cbf_ch: 12, g_hidden: 48, r_hidden: 16,
+       att_hidden: 32, film_hidden: 16, var_hidden: 16, d: 24, attn: bcast}   # bcast = fastest exact attention (results/lite2d_3/speed.md)
+seed: 4321                     # lite2d_nb_3 used the default 1234; the seed sets the weight init and the training-slab stream

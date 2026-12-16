@@ -1,0 +1,72 @@
+# LK2D-NB (lite2d_nb_3) seeds 2 and 3: 3-seed simulation, Bench-H and real data (seg2)
+
+User brief, 2026-12-17 ("LK2D-NB: seeds 2 and 3, Bench-H on 3 seeds, and real data with the seg2 segmentation"). LK2D-NB is
+the main model. Branch `lite2d`. **These rules were written and committed before training or testing seeds 2 and 3.**
+
+## Runs (Part 1)
+- `configs/lite2d_nb_3_s2.yaml` (seed 4321) and `configs/lite2d_nb_3_s3.yaml` (seed 5678): copies of `lite2d_nb_3.yaml` that
+  change only the run name and the top-level `seed` (lite2d_nb_3 used the default 1234). These are the same seeds as
+  lite2d_3_s2 / _s3. A check that the loaded configs are identical apart from `seed` and `train.name` passed.
+- Training: `python code/train_lite2d_nb.py lite2d_nb_3_s{2,3}.yaml`, one after the other. Parallel CPU work must not slow an
+  epoch by more than 20 %. The reference is lite2d_nb_3's mean epoch (logs/lite2d_nb_3.log).
+
+## Testing (Part 2, once per model)
+- `code/lite2d_nb_3seed/eval_nb_seed.py <run>` calls `code/eval_lite2d_nb.py`'s `main()` unchanged, with its module-level run
+  name set to the seed's run.
+- It covers test_main (300 patches, 22 strata), test_snr_slab (noise-free, 10–50), the Bench-H subset statistics, calibration
+  and timing. Outputs go in `results/lite2d_nb_3_s{2,3}/eval/`, and the script refuses to evaluate a run twice.
+- lite2d_nb_3's saved statistics are reused; it is not re-tested.
+- Bench-H subset scoring of the seeds is part of this same evaluation (`benchh_subset.npz`): it uses the fixed subset (seed
+  20261216) and the same `stats_of` as Bench-H. DNN-H, NLLS-3 and Bayes come from results/bench_h/eval and are not
+  recomputed.
+
+## 3-seed analysis (code/lite2d_nb_3seed/analyze_nb.py)
+**Statistics.**
+- Per-seed pooled metrics (`metrics.from_suff`) give the mean ± SD over the 3 seeds.
+- Paired differences use one patch bootstrap (`metrics.boot_idx(P, 2000, seed 0)`) shared by every model, with 95 %
+  percentile CIs.
+
+**Comparisons.**
+1. **NB − lite2d_3, 3 seeds vs 3 seeds.** The statistic is the mean over NB seeds minus the mean over lite2d_3 seeds of the
+   metric. NB's original rule is re-checked on test_main overall (`all`): **NB is usable without σ̂ if the CBF RMSE upper
+   CI ≤ +5 % and the ATT RMSE upper CI ≤ +10 %** of lite2d_3's 3-seed-mean RMSE. The difference at each test_main SNR level
+   (3, 5, 10, 15, 20, 30; patches grouped by their SNR) is descriptive.
+2. **NB − kira3_fix**, 3-seed mean vs one run, under lite2d_3's original pass rule: CBF RMSE upper CI ≤ +0.22 and ATT RMSE
+   upper CI ≤ +0.007 s. It is reported either way.
+3. **Bench-H on 3 seeds.** NB 3-seed mean minus R (DNN-H, NLLS-3, Bayes), on test_main and at each test_snr_slab level, using
+   the Bench-H decision rule unchanged:
+   - RMSE and MAE are ruled (Bayes MAE uses the posterior median);
+   - **better** if hi < 0, **worse** if lo > 0, otherwise **inconclusive**;
+   - "(< 5 %)" is added when the CI lies within ±5 % of R;
+   - CCC is reported but not ruled.
+
+## Real data (Part 3; code/realdata/seg2/nb_seg2.py, outputs in results/realdata/seg2/)
+**Inputs.** The same as the seg2 run:
+- the Method A tissue fractions (`seg2/<sub>/pv.nii.gz`);
+- ΔM = Perfusion / 100 and M0 = the mean of the 4 M0 volumes;
+- brain = brain_mask & M0 > 500, which is the model's region as in every real-data run;
+- PLDs 1.525 / 2.025 / 3.025 s, with 2.525 s held out.
+
+No σ̂ is used. LK2D-NB never reads it; a placeholder is passed and is bit-exact irrelevant (checked).
+
+**Outputs.**
+- Per seed: `<sub>/nb{,_s2,_s3}_{cbf,att,cbf_sd,att_sd,flag}.nii.gz`.
+- 3-seed means: `<sub>/nb_mean_*`. lite2d_3's 3-seed means: `<sub>/lk2d_mean_*`, from the existing seg2 seed maps.
+
+**Masks.** GM / WM = pv > 0.7 inside brain. These are the seg2 masks used for every seg2 table. The extracted-brain mask is
+also reported, as a second, stricter region for the GM / WM fractions.
+
+**Tables and timing.**
+- Tissue statistics, agreement with NLLS-4, the held-out 2.525 s check (RMSE/σ, bias/σ, r in GM, WM and brain) and NB seed
+  variability, all with the functions used before (code/realdata/analysis.py).
+- Timing: GPU (3 warm-ups + 10 runs) and CPU (fp32), for NB against lite2d_3 and NLLS-3 (code/realdata/run_nb.py's method).
+- SNR (b): noise injection with code/realdata/snr.py's seeds and method, at SNR 10, 5 draws, for the 3-seed-mean NB. Levels at
+  or above a subject's native SNR are N/A. lite2d_3 and NLLS-3 rows come from results/realdata/snr.json.
+
+**Figures.** Reference style, from the 3-seed mean maps, in `results/realdata/seg2/figures_nb/`.
+
+## Summary (Part 4)
+results/LITE2D_NB_3SEED_SUMMARY.md / .json: main table, SNR table, verdict tables, real-data table and limitations.
+
+## Results
+Filled in after testing.
