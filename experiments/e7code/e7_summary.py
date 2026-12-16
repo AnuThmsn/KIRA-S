@@ -22,7 +22,9 @@ sys.stdout.reconfigure(encoding="utf-8")
 BINS = ["all"] + [b[0] for b in E.SNR_BINS]
 STAGE_B = ["E71a2_sigma_pool", "E71b_m2_equal_w", "E71c_pool_feat", "E72a_lin_cbf005", "E72b_lin_cbf002", "E73_cbf_mix",
            "E73m_cbf_mix_median", "E74_wide", "E75_data2x"]
-ROWS = {3: ["E70b_ref", "E78_combined", "E79_ensemble"], 6: ["E78_pld6"]}
+ROWS = {3: ["E70b_ref", "E78_combined", "E78_s2", "E78_s3", "E79_ensemble"], 6: ["E78_pld6"]}
+SEEDS = ["E78_combined", "E78_s2", "E78_s3"]
+LEVEL_SETS = ["test_signal", "snr10", "snr20", "snr30", "snr40", "snr50", "noise_free", "test_voxels"]
 
 
 @torch.no_grad()
@@ -82,6 +84,35 @@ def main():
                 for x in ("RMSE", "MAE"):
                     cells += [E.fmt_ci(r[tgt]["gap"][x], nd, True), f"{100 * r[tgt]['closure_vs_old'][x]:+.0f} %"]
             L.append(f"| {ex} | " + " | ".join(cells) + " |")
+        if k == 3:
+            rs = [json.loads((E.EXP / ex / "results.json").read_text())["sets"]["test_signal"] for ex in SEEDS
+                  if (E.EXP / ex / "results.json").exists()]
+            if len(rs) == len(SEEDS):
+                L += ["", "Single-seed mean ± SD (E78_combined, E78_s2, E78_s3), test_signal:", "",
+                      "| Stratum | CBF RMSE | CBF MAE | ATT RMSE | ATT MAE |", "|---|---|---|---|---|"]
+                for b in BINS:
+                    cells = []
+                    for tgt, x, nd in (("CBF", "RMSE", 3), ("CBF", "MAE", 3), ("ATT", "RMSE", 4), ("ATT", "MAE", 4)):
+                        v = np.array([r[b][tgt]["run"][x][0] for r in rs])
+                        cells.append(f"{v.mean():.{nd}f} ± {v.std(ddof=1):.{nd}f}")
+                    L.append(f"| {b} | " + " | ".join(cells) + " |")
+        L += ["", f"### PLD{k}: all test sets, overall CBF RMSE / MAE and ATT RMSE / MAE (old KIRA-S{k} from each results.json)", "",
+              "| Model | " + " | ".join(LEVEL_SETS) + " |", "|---|" + "---|" * len(LEVEL_SETS)]
+        first = True
+        for ex in ROWS[k]:
+            p = E.EXP / ex / "results.json"
+            if not p.exists():
+                continue
+            R = json.loads(p.read_text())["sets"]
+            todo = ([("old KIRA-S%d" % k, "old_metrics")] if first else []) + [(ex, "run")]
+            first = False
+            for nm, key in todo:
+                for tgt, nd in (("CBF", 3), ("ATT", 4)):
+                    def v(sn, x):
+                        q = R[sn]["all"][tgt][key][x]
+                        return q[0] if isinstance(q, list) else q
+                    cells = [f"{v(sn, 'RMSE'):.{nd}f} / {v(sn, 'MAE'):.{nd}f}" if sn in R else "–" for sn in LEVEL_SETS]
+                    L.append(f"| {nm} {tgt} | " + " | ".join(cells) + " |")
         L.append("")
     # Stage-B changes
     L += ["## Stage-B changes (one change each vs E70b_ref; val screen STAGE_B_val_screen.md, test = e7_eval once if kept)", "",

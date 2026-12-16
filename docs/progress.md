@@ -328,3 +328,11 @@
 - E75 (4M truths, same steps): 60 epochs, best 33, 25.7 min. Val vs E70b_ref: CBF RMSE +0.057 [+0.045, +0.068], SNR 2–5 +0.111, SNR 40–60 +5.0 % → not kept (equal in the selection bands; earlier checkpoint).
 - Stage-B verdicts (STAGE_B_val_screen.md): kept E73 cbf_mix (val CBF RMSE −0.171, 33 % closure), E71a2 sigma_pool (−0.029), E71c pool_feat (SNR 5–20), E72b lin_cbf 0.02 (weak), E71b (conflicts with E71a2 → dropped); not kept E72a, E74, E75, E73m.
 - Stage C queue e7_stageC: E78_combined (cbf_mix + pool_feat + sigma_pool + lin_cbf 0.02), E78_s2 (seed 1234), E78_s3 (seed 5678), E78_pld6 (k 6). E79_ensemble = mean of E78 + s2 + s3 (no training).
+
+### 2026-12-16 08:20 — CBF-gap Stage C complete (job STOPPED here as the brief requires)
+- E78_combined (E73 + E71a2 + E71c + E72b): test_signal CBF RMSE 5.021 / MAE 2.804 (50 % / 46 % closure); ATT RMSE +0.0012 [+0.0008, +0.0017] → not met.
+- E78_s2 / E78_s3 (seeds 1234 / 5678): 5.122 / 2.864 and 4.991 / 2.794; single-seed mean ± SD 5.045 ± 0.068 / 2.821 ± 0.038.
+- E79 ensemble (3 seeds): 5.026 / 2.812 (49 % / 42 %), ATT not worse → criterion missed by 0.006 on CBF RMSE.
+- E78_pld6: CBF RMSE 4.332 vs old KIRA-S6 4.297 (closure −15 %); better at SNR 5–20, worse at 2–5 → not confirmed (1 seed).
+- Most important change: E73 mixture CBF head. Training GPU 464 min, test evals 42 min. STAGE_BC_SUMMARY.md written.
+- Next (needs the user's go-ahead): Stage 2/3 ablations with E78 as reference, or resume the paused s7 Stage-1 work.

@@ -20,8 +20,11 @@
     "ended": "2026-12-16T07:21:26"
   },
   "E78_pld6": {
-    "state": "running",
+    "state": "done",
     "retries": 0,
-    "started": "2026-12-16T07:21:26"
-  }
+    "started": "2026-12-16T07:21:26",
+    "ended": "2026-12-16T07:55:59"
+  },
+  "queue_state": "complete",
+  "ended": "2026-12-16T07:55:59"
 }

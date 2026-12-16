@@ -33,3 +33,7 @@
 | E74 | wide | B | screened: not kept | trunk width 128 (202k params vs 80k): val CBF n.s. (+0.005), ATT RMSE +0.0007; gap is not capacity | [E74_wide](E74_wide/) |
 | E75 | data2x | B | screened: not kept | 4M truths, same steps: val CBF RMSE +0.057 overall, +0.111 at SNR 2–5, +5 % at 40–60; equal in the selection bands, earlier checkpoint (epoch 33) | [E75_data2x](E75_data2x/) |
 | E78 | combined | C | done (test once) | E73 + E71a2 + E71c + E72b: test_signal CBF RMSE 5.021 (ref 5.223, 50 % closure), MAE 2.804 (46 %); ATT RMSE +0.0012 → criterion not met (by 0.001 on CBF RMSE, and ATT) | [E78_combined](E78_combined/) |
+| E78_s2 | combined_seed2 | C | done (test once) | seed 1234: CBF RMSE 5.122 / MAE 2.864 (25 % closure); ATT not worse | [E78_s2](E78_s2/) |
+| E78_s3 | combined_seed3 | C | done (test once) | seed 5678: CBF RMSE 4.991 / MAE 2.794 (57 %); ATT not worse; meets the thresholds alone (not a pre-selected model) | [E78_s3](E78_s3/) |
+| E79 | ensemble | C | done (test once) | 3 seeds of E78: CBF RMSE 5.026 / MAE 2.812 (49 % / 42 % closure), ATT not worse → criterion not met by 0.006; single seeds 5.045 ± 0.069 | [E79_ensemble](E79_ensemble/) |
+| E78_pld6 | combined_pld6 | C | done (test once) | E78 config at PLD6: CBF RMSE 4.332 vs old KIRA-S6 4.297 (closure −15 %); better at SNR 5–20, worse at 2–5 (+0.12); voxels +0.11; ATT ≈ → not confirmed (1 seed, no PLD6 protocol reference) | [E78_pld6](E78_pld6/) |
