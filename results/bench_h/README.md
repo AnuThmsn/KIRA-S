@@ -103,4 +103,6 @@ results/bench_h/: README.md, tables.md, figure snr_rmse.png, eval/*.npz (per-pat
 results/BENCH_H_SUMMARY.md and .json.
 
 ## Results
-(written after the runs)
+See results/BENCH_H_SUMMARY.md (conclusion + all tables), tables.md, snr_rmse.png, timing.json; BENCH_H_SUMMARY.json
+(every CI). Reproduction check passed for LK2D and NLLS-3 (max relative difference 0.0). DNN-H trained 11.5 min (ATT net
+18 epochs, best 8; CBF net 29 epochs, best 19).

@@ -1,0 +1,37 @@
+{
+ "gpu": "NVIDIA GeForce GTX 1650",
+ "when": "2026-12-16 20:35",
+ "lk2d": {
+  "volumes": 20,
+  "s_per_volume": 0.2155194949998986,
+  "brain_voxels_per_volume": 79882.25,
+  "s_per_1M_brain_voxels": 2.697964754371573,
+  "peak_vram_gb": 0.527823872,
+  "params": 36116
+ },
+ "dnnh": {
+  "volumes": 20,
+  "s_per_volume": 0.040040064999629976,
+  "brain_voxels_per_volume": 79882.25,
+  "s_per_1M_brain_voxels": 0.5012385730200386,
+  "peak_vram_gb": 0.399906816,
+  "params": 79490
+ },
+ "nlls3": {
+  "volumes": 5,
+  "s_per_volume": 1.7490508399991085,
+  "brain_voxels_per_volume": 80511.4,
+  "s_per_1M_brain_voxels": 21.72426314781644,
+  "peak_vram_gb": 0.36492032,
+  "params": 0
+ },
+ "bayes": {
+  "volumes": 2,
+  "s_per_volume": 17.33747829999629,
+  "brain_voxels_per_volume": 76103.5,
+  "s_per_1M_brain_voxels": 227.81446714009596,
+  "peak_vram_gb": 2.032665088,
+  "params": 0
+ },
+ "note": "s per volume = estimate every brain voxel of one 24 x 64 x 64 test volume (LK2D processes the whole volume); DNN-H / Bayes: brain voxels gathered on the GPU (dM/M0), predictions scattered back"
+}
