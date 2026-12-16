@@ -111,5 +111,27 @@ For both methods and every subject, the report gives:
 - The pre-registered choice (1c) is unchanged.
 - Method B stays as pre-registered and is reported as run.
 
+## Amendment 2 (2026-12-16, after Method A's second run; before any CBF or ATT statistic)
+In sub-17, brain extraction kept only 382 mL. The N4 Structural still has a strong frontal intensity drop, so the 2-class Otsu
+threshold separated "bright posterior tissue" from everything else (QC by eye; no perfusion data used). The extraction
+threshold is now the **lower threshold of a 3-class Otsu**, which separates dark CSF, bone and air from all tissue. It is
+applied to all three subjects, and nothing else changed. Extracted brain volumes are now 1,010 / 1,226 / 912 mL (sub-15 / 16
+/ 17).
+
+## Decision (1c), recorded before any CBF or ATT statistic with the new fractions
+| Subject | Contrast (TE) | Structural median CSF / WM / GM | A: GM / WM / CSF (extracted brain) | B: GM / WM / CSF (brain) | Mattes MI header → registered | Dice A–B GM > 0.7 / WM > 0.7 | A passes |
+|---|---|---|---|---|---|---|---|
+| sub-15 | FLAIR (110 ms) | 1386 / 2382 / 3172 | 0.558 / 0.327 / 0.115 | 0.201 / 0.388 / 0.411 | −0.518 → −0.546 | 0.05 / 0.00 | yes |
+| sub-16 | FLAIR (110 ms) | 712 / 1912 / 2475 | 0.458 / 0.404 / 0.137 | 0.251 / 0.426 / 0.323 | −0.588 → −0.620 | 0.17 / 0.00 | yes |
+| sub-17 | FLAIR (140 ms) | 549 / 1037 / 1416 | 0.435 / 0.417 / 0.149 | 0.187 / 0.436 / 0.376 | −0.490 → −0.523 | 0.05 / 0.00 | yes |
+
+- **Registration overlay, judged by eye** (qc/qc_A_*.png, qc/reg_*.png): aligned for all three subjects. Ventricles labelled CSF
+  match the bright ventricles on M0, and the GM ribbon and Structural contours follow the M0 brain edge.
+- Mattes MI is more negative after registration in all three, so registration improved MI. The histogram MI also improved
+  (choice.json).
+- **Method A is chosen.** Its pv is copied to results/realdata/seg2/<sub>/pv.nii.gz.
+- Method B's fractions are implausible for every subject. Its "WM" class is mostly scalp, and its "CSF" class is the whole
+  brain. That is why the Dice overlap with A is near 0.
+
 ## Results
 Filled in after the runs, below this line.

@@ -1,0 +1,264 @@
+{
+ "choice": "A",
+ "rule": "A if (overlay aligned by eye & MI improved & fractions plausible) for every subject, else B",
+ "subjects": {
+  "sub-15": {
+   "header": {
+    "shape": [
+     296,
+     512,
+     512
+    ],
+    "zooms": [
+     0.6000019907951355,
+     0.48829999566078186,
+     0.48829999566078186
+    ],
+    "orientation": "RAS",
+    "descrip": "TE=1.1e+02;Time=153228.000",
+    "series_description": "not present (no JSON sidecar; NIfTI header has only 'descrip')",
+    "png": "results\\realdata\\seg2\\inspect\\sub-15_structural_axial.png"
+   },
+   "contrast": "FLAIR",
+   "header_te_ms": 110.0,
+   "structural_median_by_class": {
+    "GM": 3171.701416015625,
+    "WM": 2381.85791015625,
+    "CSF": 1386.30810546875
+   },
+   "shell_share": {
+    "GM": 0.5746428550231766,
+    "WM": 0.17307361311420924,
+    "CSF": 0.25228353186261415
+   },
+   "A": {
+    "fractions_extracted": {
+     "GM": 0.5580126047134399,
+     "WM": 0.32661065459251404,
+     "CSF": 0.11537674814462662
+    },
+    "fractions_brain": {
+     "GM": 0.2694297730922699,
+     "WM": 0.15813876688480377,
+     "CSF": 0.5724314451217651
+    },
+    "plausible": {
+     "GM": true,
+     "WM": true,
+     "CSF": true,
+     "all": true
+    },
+    "mi_header": {
+     "mattes": -0.5182732473675893,
+     "hist_nats": 0.3039640533792834
+    },
+    "mi_registered": {
+     "mattes": -0.5456471283099916,
+     "hist_nats": 0.3365891722244912
+    },
+    "mi_improved": true,
+    "extracted_brain_ml": 1010.11,
+    "n_gm07": 37197,
+    "n_wm07": 15925,
+    "overlay_aligned_by_eye": true,
+    "passes": true
+   },
+   "B": {
+    "fractions_brain": {
+     "GM": 0.2012072056531906,
+     "WM": 0.38768908381462097,
+     "CSF": 0.4111036956310272
+    },
+    "plausible": {
+     "GM": false,
+     "WM": true,
+     "CSF": false,
+     "all": false
+    },
+    "class_means_m0": {
+     "CSF": 2450.4661406266446,
+     "GM": 1711.3711067554989,
+     "WM": 813.2996173451899
+    },
+    "n_gm07": 16609,
+    "n_wm07": 68402
+   },
+   "dice_A_vs_B": {
+    "GM": 0.05058915362598967,
+    "WM": 0.0
+   }
+  },
+  "sub-16": {
+   "header": {
+    "shape": [
+     320,
+     512,
+     512
+    ],
+    "zooms": [
+     0.5000010132789612,
+     0.48829999566078186,
+     0.48829999566078186
+    ],
+    "orientation": "RAS",
+    "descrip": "TE=1.1e+02;Time=134100.000",
+    "series_description": "not present (no JSON sidecar; NIfTI header has only 'descrip')",
+    "png": "results\\realdata\\seg2\\inspect\\sub-16_structural_axial.png"
+   },
+   "contrast": "FLAIR",
+   "header_te_ms": 110.0,
+   "structural_median_by_class": {
+    "GM": 2474.63671875,
+    "WM": 1911.834228515625,
+    "CSF": 711.8927612304688
+   },
+   "shell_share": {
+    "GM": 0.6320031393383241,
+    "WM": 0.19503139338324077,
+    "CSF": 0.17296546727843515
+   },
+   "A": {
+    "fractions_extracted": {
+     "GM": 0.45831629633903503,
+     "WM": 0.4044544994831085,
+     "CSF": 0.13722935318946838
+    },
+    "fractions_brain": {
+     "GM": 0.19786132872104645,
+     "WM": 0.17326954007148743,
+     "CSF": 0.6288691163063049
+    },
+    "plausible": {
+     "GM": true,
+     "WM": true,
+     "CSF": true,
+     "all": true
+    },
+    "mi_header": {
+     "mattes": -0.5874673880982411,
+     "hist_nats": 0.18367206587826718
+    },
+    "mi_registered": {
+     "mattes": -0.6201650937128839,
+     "hist_nats": 0.26054744405845376
+    },
+    "mi_improved": true,
+    "extracted_brain_ml": 1226.194,
+    "n_gm07": 31935,
+    "n_wm07": 27307,
+    "overlay_aligned_by_eye": true,
+    "passes": true
+   },
+   "B": {
+    "fractions_brain": {
+     "GM": 0.2509772777557373,
+     "WM": 0.42557477951049805,
+     "CSF": 0.3234480917453766
+    },
+    "plausible": {
+     "GM": false,
+     "WM": true,
+     "CSF": false,
+     "all": false
+    },
+    "class_means_m0": {
+     "CSF": 2348.3367501906305,
+     "GM": 1735.3415367912582,
+     "WM": 868.7601064409716
+    },
+    "n_gm07": 34793,
+    "n_wm07": 100890
+   },
+   "dice_A_vs_B": {
+    "GM": 0.16892458937777244,
+    "WM": 0.0
+   }
+  },
+  "sub-17": {
+   "header": {
+    "shape": [
+     296,
+     512,
+     512
+    ],
+    "zooms": [
+     0.6000019907951355,
+     0.5,
+     0.5
+    ],
+    "orientation": "RAS",
+    "descrip": "TE=1.4e+02;Time=131630.000",
+    "series_description": "not present (no JSON sidecar; NIfTI header has only 'descrip')",
+    "png": "results\\realdata\\seg2\\inspect\\sub-17_structural_axial.png"
+   },
+   "contrast": "FLAIR",
+   "header_te_ms": 140.0,
+   "structural_median_by_class": {
+    "GM": 1416.2138671875,
+    "WM": 1036.5767822265625,
+    "CSF": 549.197265625
+   },
+   "shell_share": {
+    "GM": 0.6044162181381264,
+    "WM": 0.228902811323762,
+    "CSF": 0.16668097053811165
+   },
+   "A": {
+    "fractions_extracted": {
+     "GM": 0.4345893859863281,
+     "WM": 0.416535884141922,
+     "CSF": 0.14887474477291107
+    },
+    "fractions_brain": {
+     "GM": 0.16204485297203064,
+     "WM": 0.15344074368476868,
+     "CSF": 0.6845144629478455
+    },
+    "plausible": {
+     "GM": true,
+     "WM": true,
+     "CSF": true,
+     "all": true
+    },
+    "mi_header": {
+     "mattes": -0.4900565807313712,
+     "hist_nats": 0.3019663481871589
+    },
+    "mi_registered": {
+     "mattes": -0.5226544421876647,
+     "hist_nats": 0.32481968763169267
+    },
+    "mi_improved": true,
+    "extracted_brain_ml": 912.019,
+    "n_gm07": 21062,
+    "n_wm07": 21046,
+    "overlay_aligned_by_eye": true,
+    "passes": true
+   },
+   "B": {
+    "fractions_brain": {
+     "GM": 0.1873253732919693,
+     "WM": 0.43644973635673523,
+     "CSF": 0.3762247860431671
+    },
+    "plausible": {
+     "GM": false,
+     "WM": true,
+     "CSF": false,
+     "all": false
+    },
+    "class_means_m0": {
+     "CSF": 2493.0452056548365,
+     "GM": 1570.9502532449787,
+     "WM": 827.1757746458795
+    },
+    "n_gm07": 23639,
+    "n_wm07": 90399
+   },
+   "dice_A_vs_B": {
+    "GM": 0.05042392787633386,
+    "WM": 0.0
+   }
+  }
+ }
+}
