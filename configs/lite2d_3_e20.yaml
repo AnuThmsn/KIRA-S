@@ -1,0 +1,23 @@
+# lite2d_3_e20 (user, 2026-12-17): lite2d_3 (seed 1234, the model behind results/realdata/seg2/figures_seg2/*_lk2d.png) trained for
+# up to 20 epochs instead of 8, with early stopping. Identical to lite2d_3.yaml apart from name, budget and early_stop_after:
+#   budget 90,000 -> 20 whole epochs of 4,496 patches (= 89,920); the cosine LR and the A/B/C curriculum stretch over 20 epochs.
+#   early_stop_after 56,250 = the same share of the budget as lite2d_3 (25,000 / 40,000 = 62.5 %), i.e. about epoch 13, inside
+#   phase B; patience 3 and the >= 0.5 % val improvement rule unchanged (train.py). Best-val checkpoint kept, as before.
+# Train with: python code/train_lite2d.py lite2d_3_e20.yaml
+train:
+  name: lite2d_3_e20
+  plds: pld3
+  patch: [6, 48, 48]
+  budget: 90000                # up to 90,000 fresh slabs: 20 whole epochs of 4,496 = 89,920
+  epoch_patches: 4500
+  early_stop_after: 56250      # 62.5 % of the budget, as in lite2d_3
+  patience: 3
+  batch: 8
+  accum: 1
+  warmup_frac: 0.05            # 5 % of the 5,000 cosine steps = 250
+  robust_share: 0.0
+  lam: {resid: 0.0}
+  resynth_plds: acquired_plus_dense_from_first
+  edge_axes: [2, 3]            # CBF gradient loss along y, x only (2-D model)
+arch: {residual_basis: false, lite2d: true, c: 32, blocks: 3, mlp_ratio: 2, m3_k: 7, cbf_ch: 12, g_hidden: 48, r_hidden: 16,
+       att_hidden: 32, film_hidden: 16, var_hidden: 16, d: 24, attn: bcast}   # bcast = fastest exact attention (results/lite2d_3/speed.md)
