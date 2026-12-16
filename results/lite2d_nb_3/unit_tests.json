@@ -1,0 +1,115 @@
+{
+ "all_pass": true,
+ "checks": {
+  "sigma_hat / w in the input change no output (bit-exact; fp32 + AMP; einsum + bcast; random / 0 / x1e6 / NaN)": {
+   "ok": true,
+   "einsum sig=random": true,
+   "einsum sig=zero": true,
+   "einsum sig=huge": true,
+   "einsum sig=nan": true,
+   "einsum amp sig=random": true,
+   "einsum amp sig=zero": true,
+   "einsum amp sig=huge": true,
+   "einsum amp sig=nan": true,
+   "bcast sig=random": true,
+   "bcast sig=zero": true,
+   "bcast sig=huge": true,
+   "bcast sig=nan": true,
+   "bcast amp sig=random": true,
+   "bcast amp sig=zero": true,
+   "bcast amp sig=huge": true,
+   "bcast amp sig=nan": true
+  },
+  "PLD-order permutation invariance": {
+   "ok": true,
+   "max_abs": 1.430511474609375e-06,
+   "cbf_rel": 1.028232532007678e-06
+  },
+  "scale equivariance without sigma (y x c: CBF x c, rest unchanged; scanner-unit y and M0 x c through preprocess.finish: CBF and ATT unchanged)": {
+   "ok": true,
+   "0.21": {
+    "cbf_rel_y": 1.308311084358138e-06,
+    "invariants": 1.1255511935814866e-06,
+    "cbf_rel_y_m0": 1.0715481266743154e-06,
+    "att_rel_y_m0": 8.226330692195916e-07
+   },
+   "3.7": {
+    "cbf_rel_y": 1.1701506537065143e-06,
+    "invariants": 1.2355558283161372e-06,
+    "cbf_rel_y_m0": 1.0697317520680372e-06,
+    "att_rel_y_m0": 7.217254847091681e-07
+   },
+   "40.0": {
+    "cbf_rel_y": 1.1069348602177342e-06,
+    "invariants": 1.1336833267705515e-06,
+    "cbf_rel_y_m0": 1.0519705710976268e-06,
+    "att_rel_y_m0": 8.334064318660239e-07
+   }
+  },
+  "per-slice independence (change slice 2: other slices unchanged)": {
+   "ok": true,
+   "max_abs_other_slices": 0.0,
+   "slice_z_changed_by": 0.03597831726074219
+  },
+  "masked K = 6 (3 active) == K = 3": {
+   "ok": true,
+   "max_abs": 1.430511474609375e-06,
+   "cbf_rel": 9.74458885139029e-07
+  },
+  "forward / backward finite (zero-signal voxels, all-zero patch, tiny signal; fp32 and AMP)": {
+   "ok": true,
+   "zero-signal voxels": {
+    "outputs_finite": true,
+    "grads_finite": true
+   },
+   "zero-signal voxels amp": {
+    "outputs_finite": true,
+    "grads_finite": true
+   },
+   "all-zero patch": {
+    "outputs_finite": true,
+    "grads_finite": true
+   },
+   "all-zero patch amp": {
+    "outputs_finite": true,
+    "grads_finite": true
+   },
+   "tiny signal 1e-9": {
+    "outputs_finite": true,
+    "grads_finite": true
+   },
+   "tiny signal 1e-9 amp": {
+    "outputs_finite": true,
+    "grads_finite": true
+   }
+  },
+  "parameter count (expected ~36k; <= 40,000)": {
+   "ok": true,
+   "M1": 6480,
+   "FiLM": 3504,
+   "M3": 18848,
+   "M4": 1353,
+   "M5": 5859,
+   "M6": 0,
+   "total": 36044,
+   "inference": 36044,
+   "lite2d_3_total": 36116,
+   "removed": 72
+  },
+  "attention variants identical to einsum (pad4 / sdpa / bcast)": {
+   "ok": true,
+   "pad4": {
+    "outputs_max_abs": 0.0,
+    "cbf_rel": 0.0
+   },
+   "sdpa": {
+    "outputs_max_abs": 1.430511474609375e-06,
+    "cbf_rel": 1.029349050440942e-06
+   },
+   "bcast": {
+    "outputs_max_abs": 1.430511474609375e-06,
+    "cbf_rel": 5.923207027080934e-07
+   }
+  }
+ }
+}
