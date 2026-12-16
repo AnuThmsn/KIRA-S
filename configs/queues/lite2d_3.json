@@ -1,0 +1,12 @@
+{
+ "name": "lite2d_3",
+ "steps": [
+  {
+   "name": "lite2d_3_train",
+   "args": [
+    "D:/fiinal year project/s8 work/kira_net/code/train_lite2d.py",
+    "D:/fiinal year project/s8 work/kira_net/configs/lite2d_3.yaml"
+   ]
+  }
+ ]
+}

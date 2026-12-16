@@ -18,4 +18,4 @@ train:
   resynth_plds: acquired_plus_dense_from_first
   edge_axes: [2, 3]            # CBF gradient loss along y, x only (2-D model)
 arch: {residual_basis: false, lite2d: true, c: 32, blocks: 3, mlp_ratio: 2, m3_k: 7, cbf_ch: 12, g_hidden: 48, r_hidden: 16,
-       att_hidden: 32, film_hidden: 16, var_hidden: 16, d: 24, attn: einsum}
+       att_hidden: 32, film_hidden: 16, var_hidden: 16, d: 24, attn: bcast}   # bcast = fastest exact attention (results/lite2d_3/speed.md)
