@@ -1,0 +1,98 @@
+{
+ "all_pass": true,
+ "checks": {
+  "PLD-order permutation invariance": {
+   "ok": true,
+   "max_abs": 9.5367431640625e-07,
+   "cbf_rel": 9.78922912509006e-07
+  },
+  "CBF scale equivariance / ATT invariance (model inputs y, sigma x c: CBF x c, rest unchanged; scanner-unit y, sigma, M0 x c through preprocess.finish: CBF and ATT unchanged)": {
+   "ok": true,
+   "0.21": {
+    "cbf_rel_y_sig": 1.2933898005940136e-06,
+    "invariants": 1.0925632523139939e-06,
+    "cbf_rel_y_sig_m0": 1.070725375029724e-06,
+    "att_rel_y_sig_m0": 1.133811338149826e-06
+   },
+   "3.7": {
+    "cbf_rel_y_sig": 1.3532217053580098e-06,
+    "invariants": 1.1679154567900696e-06,
+    "cbf_rel_y_sig_m0": 1.070725375029724e-06,
+    "att_rel_y_sig_m0": 1.1343096275595599e-06
+   },
+   "40.0": {
+    "cbf_rel_y_sig": 1.0266570598105318e-06,
+    "invariants": 1.139453161158599e-06,
+    "cbf_rel_y_sig_m0": 1.070725375029724e-06,
+    "att_rel_y_sig_m0": 8.933374715525133e-07
+   }
+  },
+  "per-slice independence (change slice 2: other slices unchanged)": {
+   "ok": true,
+   "max_abs_other_slices": 0.0,
+   "nu_other": 0.0,
+   "slice_z_changed_by": 0.05661439895629883
+  },
+  "masked K = 6 (3 active) == K = 3": {
+   "ok": true,
+   "max_abs": 9.5367431640625e-07,
+   "cbf_rel": 9.17095178465388e-07
+  },
+  "forward / backward finite (sigma_hat -> 0, zero-signal voxels, all-zero patch; fp32 and AMP)": {
+   "ok": true,
+   "sigma_hat -> 0": {
+    "outputs_finite": true,
+    "grads_finite": true
+   },
+   "sigma_hat -> 0 amp": {
+    "outputs_finite": true,
+    "grads_finite": true
+   },
+   "zero-signal voxels": {
+    "outputs_finite": true,
+    "grads_finite": true
+   },
+   "zero-signal voxels amp": {
+    "outputs_finite": true,
+    "grads_finite": true
+   },
+   "all-zero patch": {
+    "outputs_finite": true,
+    "grads_finite": true
+   },
+   "all-zero patch amp": {
+    "outputs_finite": true,
+    "grads_finite": true
+   }
+  },
+  "inference parameters <= 40,000": {
+   "ok": true,
+   "M1": 6504,
+   "FiLM": 3520,
+   "M3": 18848,
+   "M4": 1385,
+   "M5": 5859,
+   "M6": 0,
+   "total": 36116,
+   "inference": 36116
+  },
+  "attention variants identical to einsum (pad4 / sdpa / bcast; encoder to 1e-6)": {
+   "ok": true,
+   "pad4": {
+    "encoder_max_abs": 0.0,
+    "outputs_max_abs": 0.0,
+    "cbf_rel": 0.0
+   },
+   "sdpa": {
+    "encoder_max_abs": 3.5762786865234375e-07,
+    "outputs_max_abs": 9.5367431640625e-07,
+    "cbf_rel": 5.744553845943301e-07
+   },
+   "bcast": {
+    "encoder_max_abs": 2.980232238769531e-07,
+    "outputs_max_abs": 9.5367431640625e-07,
+    "cbf_rel": 9.747916465130402e-07
+   }
+  }
+ }
+}
