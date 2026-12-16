@@ -1,0 +1,3 @@
+2026-12-16 18:12:14,420 run kim3_bench_smoke: plds [1.525, 2.025, 3.025], patch [6, 48, 48], batch 8 x accum 1, epoch 64 patches, budget 64, early stop allowed after 64, params 14562
+2026-12-16 18:12:21,660 EPOCH epoch=1 patches=64 phase=C lr=4e-05 time_s=7.185 train_time_s=5.616 val_time_s=1.569 c_free_gb=18.68 d_free_gb=62.36 ram_gb=1.85 vram_gb=0.3205 train_cbf=0.7617 train_att=0.3528 train_loss=1.115 val_loss=0.9527 val_mae_cbf=31.62 val_mae_att=0.3898
+2026-12-16 18:12:21,674 finished: 64 fresh patches, 656,124 voxel curves, 1 epochs

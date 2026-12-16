@@ -1,0 +1,21 @@
+{
+ "run": "kim3_bench",
+ "name": "Kim-3",
+ "patches": 2,
+ "params": 14562,
+ "mc_passes": 0,
+ "test_main_time_s": 1.374840259552002,
+ "timing": {
+  "s_per_volume": 0.006856744999822695,
+  "volume": [
+   24,
+   64,
+   64
+  ],
+  "s_per_1M_voxels": 0.06975041707176406,
+  "peak_vram_gb": 0.523500544,
+  "params": 14562,
+  "mc_passes": 0
+ },
+ "eval_time_s": 10.414084434509277
+}

@@ -1,0 +1,79 @@
+training ATT net (4, 64), params 12801
+  epoch   1: train=0.372231 val=0.432762 (13.9 s)
+  epoch   2: train=0.357171 val=0.417516 (13.3 s)
+  epoch   3: train=0.354609 val=0.423305 (13.8 s)
+  epoch   4: train=0.353122 val=0.419445 (17.1 s)
+  epoch   5: train=0.351994 val=0.418969 (14.6 s)
+  epoch   6: train=0.351172 val=0.413844 (13.3 s)
+  epoch   7: train=0.350678 val=0.417601 (13.7 s)
+  epoch   8: train=0.350548 val=0.411139 (13.9 s)
+  epoch   9: train=0.349972 val=0.422131 (13.5 s)
+  epoch  10: train=0.349603 val=0.412928 (13.4 s)
+  epoch  11: train=0.349363 val=0.411588 (13.3 s)
+  epoch  12: train=0.349305 val=0.413372 (13.7 s)
+  epoch  13: train=0.349092 val=0.411185 (13.7 s)
+  epoch  14: train=0.348810 val=0.413975 (13.5 s)
+  epoch  15: train=0.348747 val=0.421000 (13.5 s)
+  epoch  16: train=0.348727 val=0.413720 (13.6 s)
+  epoch  17: train=0.348572 val=0.412357 (13.7 s)
+  epoch  18: train=0.348467 val=0.415279 (13.6 s)
+  early stop at epoch 18 (no val improvement for 10 epochs)
+training CBF net (5, 128), params 66689
+  epoch   1: train=0.139548 val=0.155181 (15.2 s)
+  epoch   2: train=0.121939 val=0.149350 (14.9 s)
+  epoch   3: train=0.119568 val=0.145935 (15.2 s)
+  epoch   4: train=0.118181 val=0.145546 (15.0 s)
+  epoch   5: train=0.117353 val=0.144289 (15.0 s)
+  epoch   6: train=0.116893 val=0.142568 (15.0 s)
+  epoch   7: train=0.116142 val=0.145074 (14.9 s)
+  epoch   8: train=0.115914 val=0.141566 (14.8 s)
+  epoch   9: train=0.115690 val=0.143398 (14.9 s)
+  epoch  10: train=0.115433 val=0.144689 (15.0 s)
+  epoch  11: train=0.115164 val=0.141063 (15.1 s)
+  epoch  12: train=0.114870 val=0.146791 (14.9 s)
+  epoch  13: train=0.114792 val=0.142566 (14.9 s)
+  epoch  14: train=0.114595 val=0.142892 (15.1 s)
+  epoch  15: train=0.114599 val=0.144511 (15.0 s)
+  epoch  16: train=0.114499 val=0.143871 (15.1 s)
+  epoch  17: train=0.114346 val=0.142409 (15.1 s)
+  epoch  18: train=0.114257 val=0.142138 (15.1 s)
+  epoch  19: train=0.114199 val=0.139526 (15.1 s)
+  epoch  20: train=0.114046 val=0.141722 (15.0 s)
+  epoch  21: train=0.114110 val=0.139941 (15.1 s)
+  epoch  22: train=0.113935 val=0.141204 (15.0 s)
+  epoch  23: train=0.114012 val=0.142672 (14.8 s)
+  epoch  24: train=0.113858 val=0.140805 (14.6 s)
+  epoch  25: train=0.113875 val=0.141150 (14.8 s)
+  epoch  26: train=0.113549 val=0.143217 (15.0 s)
+  epoch  27: train=0.113708 val=0.141518 (15.0 s)
+  epoch  28: train=0.113617 val=0.141955 (14.9 s)
+  epoch  29: train=0.113653 val=0.140583 (15.1 s)
+  early stop at epoch 29 (no val improvement for 10 epochs)
+{
+ "train_seconds": 687.3061199188232,
+ "params": 79490,
+ "val_metrics": {
+  "cbf": {
+   "rmse": 6.866885980413923,
+   "mae": 4.253464404760357
+  },
+  "att": {
+   "rmse": 0.3272408715479618,
+   "mae": 0.23660866132110359
+  }
+ },
+ "att_net": {
+  "best_val": 0.4111390481798016,
+  "epochs": 18,
+  "best_epoch": 8,
+  "seconds": 252.29278564453125,
+  "params": 12801
+ },
+ "cbf_net": {
+  "best_val": 0.1395264383635902,
+  "epochs": 29,
+  "best_epoch": 19,
+  "seconds": 434.6745939254761,
+  "params": 66689
+ }
+}

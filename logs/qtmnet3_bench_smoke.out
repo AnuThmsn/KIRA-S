@@ -1,0 +1,3 @@
+2026-12-16 18:12:51,764 run qtmnet3_bench_smoke: plds [1.525, 2.025, 3.025], patch [6, 48, 48], batch 8 x accum 1, epoch 64 patches, budget 64, early stop allowed after 64, params 193541
+2026-12-16 18:13:04,078 EPOCH epoch=1 patches=64 phase=C lr=4e-05 time_s=12.24 train_time_s=9.879 val_time_s=2.364 c_free_gb=18.68 d_free_gb=62.35 ram_gb=1.906 vram_gb=0.3168 train_cbf=0.5895 train_att=0.2595 train_loss=0.849 val_loss=0.6688 val_mae_cbf=26.6 val_mae_att=0.3864
+2026-12-16 18:13:04,101 finished: 64 fresh patches, 656,124 voxel curves, 1 epochs

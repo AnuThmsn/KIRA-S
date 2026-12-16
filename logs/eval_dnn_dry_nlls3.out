@@ -1,0 +1,21 @@
+{
+ "run": "nlls3",
+ "name": "NLLS-3",
+ "patches": 2,
+ "params": 0,
+ "mc_passes": 0,
+ "test_main_time_s": 0.0029964447021484375,
+ "timing": {
+  "s_per_volume": 1.4096446600015042,
+  "volume": [
+   24,
+   64,
+   64
+  ],
+  "s_per_1M_voxels": 14.339647013361656,
+  "peak_vram_gb": 0.466646528,
+  "params": 0,
+  "note": "Levenberg-Marquardt on brain voxels, first 5 volumes"
+ },
+ "eval_time_s": 34.99242568016052
+}

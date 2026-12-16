@@ -1,0 +1,16 @@
+{
+ "run": "bayes3",
+ "name": "Bayes-3",
+ "patches": 2,
+ "params": 0,
+ "mc_passes": 0,
+ "test_main_time_s": 31.756574153900146,
+ "timing": {
+  "s_per_1M_voxels": 227.9366452011075,
+  "s_per_volume_brain_voxels": 15.521003950001614,
+  "brain_voxels_per_volume": 68093.5,
+  "peak_vram_gb": 2.133312,
+  "note": "base voxels only, includes host transfer of the predictions"
+ },
+ "eval_time_s": 274.6264691352844
+}

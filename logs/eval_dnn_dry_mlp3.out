@@ -1,0 +1,16 @@
+{
+ "run": "mlp3",
+ "name": "MLP-3",
+ "patches": 2,
+ "params": 50434,
+ "mc_passes": 0,
+ "test_main_time_s": 1.0040552616119385,
+ "timing": {
+  "s_per_1M_voxels": 0.25224145538635206,
+  "s_per_volume_brain_voxels": 0.020149614999536426,
+  "brain_voxels_per_volume": 79882.25,
+  "peak_vram_gb": 0.526848512,
+  "note": "brain voxels only, includes host transfer of the predictions"
+ },
+ "eval_time_s": 10.529546022415161
+}

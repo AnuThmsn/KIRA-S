@@ -1,0 +1,9 @@
+{
+  "supervisor_pid": 28144,
+  "started": "2026-12-16T18:20:12",
+  "kim3_bench_train": {
+    "state": "running",
+    "retries": 0,
+    "started": "2026-12-16T18:20:12"
+  }
+}
