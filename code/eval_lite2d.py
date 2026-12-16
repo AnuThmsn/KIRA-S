@@ -45,10 +45,10 @@ SIGNAL = (("KIRA-S3", "old"), ("E78_s1", "E78_combined"), ("E78_s2", "E78_s2"), 
           ("L0_s1", "E120_lite"), ("L0_s2", "E120_lite_s2"), ("L0_s3", "E120_lite_s3"))
 
 
-def lk2d_method(run: str) -> MT.Method:
+def lk2d_method(run: str, ckpt: str | None = None) -> MT.Method:
     cfg = config.load(str(ROOT / "configs" / f"{run}.yaml"))
     net = LK.KiraLite2D(cfg).cuda().eval()
-    common.load_weights(net, MT.CK / run / "best.pt")
+    common.load_weights(net, MT.CK / (ckpt or run) / "best.pt")
 
     @torch.no_grad()
     def pred(x: dict) -> dict:
@@ -92,23 +92,27 @@ def calib_out(acc):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", default="lite2d_3")
+    ap.add_argument("--dry", type=int, default=0, help="code check only: N patches, smoke checkpoint, output tmp/")
     a = ap.parse_args()
     out = ROOT / "results" / a.run / "eval"
-    if (out / "test_main_stats.npz").exists():
+    if a.dry:
+        out = ROOT / "tmp" / "eval_lite2d_dry"
+        MT.CK = MT.CK  # smoke checkpoint dir below
+    if (out / "test_main_stats.npz").exists() and not a.dry:
         raise SystemExit("already evaluated: the test set is evaluated once per model")
-    if not (MT.CK / a.run / "FINISHED").exists():
+    if not a.dry and not (MT.CK / a.run / "FINISHED").exists():
         raise SystemExit("run not finished")
     out.mkdir(parents=True, exist_ok=True)
     torch.backends.cudnn.benchmark = True
     cfg = config.load()
     plds3 = list(ph.PHYS["pld3"])
-    lk = lk2d_method(a.run)
+    lk = lk2d_method(a.run, ckpt=f"{a.run}_smoke" if a.dry else a.run)
     k3 = MT._kira("kira3_fix", "kira3_fix.yaml", "kira3_fix/best.pt")
     spatial = [lk, k3]
     sig = signal_predictors()
     names = [m.name for m in spatial] + list(sig)
     man = json.loads((es.set_dir(cfg, "test_main") / "manifest.json").read_text())
-    P = man["n"]
+    P = a.dry or man["n"]
     stats, strata, snr = None, None, np.zeros(P)
     cal = {m.name: {} for m in spatial}
     p = 0
@@ -141,14 +145,18 @@ def main():
                     stats[nm][0, p, si] = MX.suff(pc[None], db["cbf"], S[sn])
                     stats[nm][1, p, si] = MX.suff(pa[None], db["att"], S[sn])
             p += 1
+            if p >= P:
+                break
         del d
+        if p >= P:
+            break
         print(f"test_main {p}/{P} patches ({time.time() - t0:.0f} s)", flush=True)
     np.savez_compressed(out / "test_main_stats.npz", names=np.array(names), strata=np.array(strata), snr=snr,
                         **{f"stats_{n}": v for n, v in stats.items()})
     res = dict(run=a.run, patches=P, calibration={n: calib_out(c) for n, c in cal.items()})
     # consistency: recomputed kira3_fix vs the saved kira3_fix evaluation
     z = np.load(ROOT / "results" / "kira3_fix" / "eval" / "test_main_stats.npz")
-    saved = z["stats_KIRA-3"]
+    saved = z["stats_KIRA-3"][:, :P]
     assert [str(s) for s in z["strata"]] == strata
     r_new, r_old = MX.from_suff(stats["kira3_fix"][:, :, 0].sum(1)), MX.from_suff(saved[:, :, 0].sum(1))
     res["kira3_fix_check"] = dict(rmse_recomputed=r_new["rmse"].tolist(), rmse_saved=r_old["rmse"].tolist(),
@@ -164,6 +172,8 @@ def main():
                 db = {k: (v[b:b + 1] if torch.is_tensor(v) and v.dim() > 0 and v.shape[0] == Bc else v) for k, v in d.items()}
                 st = SE.slab_strata(db, None)
                 for m in spatial:
+                    if a.dry and len(rows[m.name]) >= a.dry:
+                        continue
                     o = m.predict(es.model_inputs(SE.floored(db, 3), m.plds))
                     rows[m.name].append([[MX.suff(o[tg].float(), db[tg], st[s]) for s in ("all", "gm", "wm")] for tg in ("cbf", "att")])
         for n, v in rows.items():
