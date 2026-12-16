@@ -65,4 +65,6 @@ held-out 2.525 s check, lite2d_3's σ̂ × 0.5 / × 2 movement vs LK2D-NB; SNR (
 (native SNR from the option-A σ; 5 draws; levels ≥ native SNR N/A).
 
 ## Results
-(written after the runs)
+See results/LITE2D_NB_SUMMARY.md (conclusion and all tables), tables.md, test_main_by_snr.md, snr_rmse.png,
+unit_tests.json. **Verdict: not usable without σ̂ under the rule** (CBF RMSE upper CI +14.5 % > +5 %; ATT +2.4 % ≤ +10 %).
+Training: 8 epochs, 44.6 min, best epoch 8.
