@@ -1,0 +1,12 @@
+# E122: L1 with gated distillation (Bayes targets only where the posterior is wide)
+# KIRA-Lite L2 (docs/KIRA-Lite_L2_Prompt.md); L0 recipe (E120) + the change below; seed 4321.
+id: E122
+name: gated_distill
+seed: 4321            # seed 1 (= E78's seed); seeds 2 / 3 = 1234 / 5678 (as E78_s2 / E78_s3)
+sig_med_floor: 0.0    # training / val sigma_hat floor 1e-4 ||y|| only (as E78)
+eval_med_floor: 0.1   # test inputs as E78's test evaluation
+beta_nll: 1.0
+lam: {regime: 0.2, aux: 0.1, resynth: 0.1, distill: 1.0}
+distill: true
+# ---- L2 change
+distill_gate: {snr_full: 8, snr_zero: 15, min_cbf_sd_steps: 2}   # brief values; Step 0 gave no reason to change the cutoff

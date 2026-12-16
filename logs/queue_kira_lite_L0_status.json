@@ -1,0 +1,12 @@
+{
+  "supervisor_pid": 9348,
+  "started": "2026-12-16T09:54:15",
+  "E120_lite": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T09:54:15",
+    "ended": "2026-12-16T10:16:19"
+  },
+  "queue_state": "complete",
+  "ended": "2026-12-16T10:16:19"
+}

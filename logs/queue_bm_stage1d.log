@@ -9,3 +9,6 @@
 2026-12-15T23:29:28 start E14v3_log_tokens: ['D:/fiinal year project/s8 work/kira_net/experiments/bmcode/bm_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E14v3_log_tokens']
 2026-12-15T23:45:58 exit E14v3_log_tokens: code 0
 2026-12-15T23:45:58 start E13bv3_snr_logu_bench: ['D:/fiinal year project/s8 work/kira_net/experiments/bmcode/bm_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E13bv3_snr_logu_bench']
+2026-12-16T08:01:18 start E13bv3_snr_logu_bench: ['D:/fiinal year project/s8 work/kira_net/experiments/bmcode/bm_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E13bv3_snr_logu_bench']
+2026-12-16T08:01:24 exit E13bv3_snr_logu_bench: code 0
+2026-12-16T08:01:24 start E11v3_wide_deep: ['D:/fiinal year project/s8 work/kira_net/experiments/bmcode/bm_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E11v3_wide_deep']

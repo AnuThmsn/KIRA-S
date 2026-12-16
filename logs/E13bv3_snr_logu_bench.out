@@ -61,3 +61,4 @@
 2026-12-15 23:58:41,427 EPOCH epoch=60 time_s=24.3 train_loss=-2.138 val_loss=-1.6557 val10 cbf_rmse=4.1570 att_rmse=0.3645 | val15 cbf_rmse=3.4420 att_rmse=0.3319 | best_epoch=40 bad=20 rising=0 skipped=0 sel=0.30716
 2026-12-15 23:58:41,502 early stop at epoch 60 (best epoch 40)
 2026-12-15 23:58:41,524 finished: 60 epochs (early stop), best epoch 40, 12.5 min
+2026-12-16 08:01:23,663 already finished / failed

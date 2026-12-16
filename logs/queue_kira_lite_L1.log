@@ -1,0 +1,11 @@
+2026-12-16T10:17:14 start E120_lite_eval: ['D:/fiinal year project/s8 work/kira_net/experiments/litecode/lite_eval.py', 'E120_lite']
+2026-12-16T10:20:25 exit E120_lite_eval: code 0
+2026-12-16T10:20:25 start distill_build: ['D:/fiinal year project/s8 work/kira_net/experiments/litecode/build_distill.py', '--n', '300000']
+2026-12-16T10:45:32 exit distill_build: code 0
+2026-12-16T10:45:32 start distill_check: ['D:/fiinal year project/s8 work/kira_net/experiments/litecode/build_distill.py', '--check-val', '20000']
+2026-12-16T10:48:14 exit distill_check: code 0
+2026-12-16T10:48:14 start E121_lite_distill: ['D:/fiinal year project/s8 work/kira_net/experiments/litecode/lite_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E121_lite_distill']
+2026-12-16T11:16:06 exit E121_lite_distill: code 0
+2026-12-16T11:16:06 start E121_lite_distill_eval: ['D:/fiinal year project/s8 work/kira_net/experiments/litecode/lite_eval.py', 'E121_lite_distill']
+2026-12-16T11:19:35 exit E121_lite_distill_eval: code 0
+2026-12-16T11:19:35 queue complete

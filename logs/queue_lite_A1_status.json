@@ -1,0 +1,21 @@
+{
+  "supervisor_pid": 22996,
+  "started": "2026-12-16T08:15:25",
+  "E80_beta_nll05": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T08:15:25",
+    "ended": "2026-12-16T08:44:32"
+  },
+  "E81_beta_nll10": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T08:44:32",
+    "ended": "2026-12-16T09:17:55"
+  },
+  "E82_split_mv": {
+    "state": "running",
+    "retries": 0,
+    "started": "2026-12-16T09:17:55"
+  }
+}

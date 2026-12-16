@@ -329,10 +329,70 @@
 - Stage-B verdicts (STAGE_B_val_screen.md): kept E73 cbf_mix (val CBF RMSE −0.171, 33 % closure), E71a2 sigma_pool (−0.029), E71c pool_feat (SNR 5–20), E72b lin_cbf 0.02 (weak), E71b (conflicts with E71a2 → dropped); not kept E72a, E74, E75, E73m.
 - Stage C queue e7_stageC: E78_combined (cbf_mix + pool_feat + sigma_pool + lin_cbf 0.02), E78_s2 (seed 1234), E78_s3 (seed 5678), E78_pld6 (k 6). E79_ensemble = mean of E78 + s2 + s3 (no training).
 
-### 2026-12-16 08:20 — CBF-gap Stage C complete (job STOPPED here as the brief requires)
+### 2026-12-16 08:00 — CBF-gap Stage C complete (job STOPPED here as the brief requires)
 - E78_combined (E73 + E71a2 + E71c + E72b): test_signal CBF RMSE 5.021 / MAE 2.804 (50 % / 46 % closure); ATT RMSE +0.0012 [+0.0008, +0.0017] → not met.
 - E78_s2 / E78_s3 (seeds 1234 / 5678): 5.122 / 2.864 and 4.991 / 2.794; single-seed mean ± SD 5.045 ± 0.068 / 2.821 ± 0.038.
 - E79 ensemble (3 seeds): 5.026 / 2.812 (49 % / 42 %), ATT not worse → criterion missed by 0.006 on CBF RMSE.
 - E78_pld6: CBF RMSE 4.332 vs old KIRA-S6 4.297 (closure −15 %); better at SNR 5–20, worse at 2–5 → not confirmed (1 seed).
 - Most important change: E73 mixture CBF head. Training GPU 464 min, test evals 42 min. STAGE_BC_SUMMARY.md written.
 - Next (needs the user's go-ahead): Stage 2/3 ablations with E78 as reference, or resume the paused s7 Stage-1 work.
+
+### 2026-12-16 08:01 — s7 Stage-1 queue bm_stage1d resumed (as asked: "do the resume rest after this")
+- E13bv3 skipped (already finished); E11v3_wide_deep running, then E12b_data4x. Then E19 combination, E17 ensemble, bm_eval tests, STAGE1_SUMMARY.md.
+
+### 2026-12-16 08:05–08:40 — Lite/loss job started (priority; brief docs/KIRA-S_Lite_Loss_Prompt.md)
+- s7 queue bm_stage1d supervisor stopped at 08:05 (own pid 10984) so E12b does not start; E11v3_wide_deep finished alone at 08:15 (60 epochs, best 23, 13.6 min); E12b, E19, E17, bm_eval, STAGE1_SUMMARY wait until after this job.
+- onnx 1.23.2 + onnxruntime 1.23.2 installed (user approved) with pip --target into s8 work\cache\pylib on D: (pip temp / cache on D:); shadowed duplicates (numpy, sympy, mpmath) removed; 67 MB. Used only via sys.path.append in the Part-B timing script.
+- Part A code (flags, defaults = original path): kscode/ks_losses.py (per-sample NLLs, beta-NLL weights, closed-form mixture CRPS, SNR-decade weights), ks_train flags beta_nll / split_mv / crps / snr_balance, model switch abl.split_mv (means detached inside the variances, outputs unchanged). Tests kscode/ks_loss_tests.py PASS: CRPS = closed form for one Gaussian and = Monte-Carlo for random mixtures (max rel diff 1.1e-3), gradchecks, neutral Part-A path == original loss and gradients exactly, split gradient isolation, SNR weights E[w] = 1.
+- SNR-decade weights (E84, from the training SNR distribution): decade masses 0.426 / 0.495 / 0.079 for SNR [1,10) / [10,100) / [100,inf] incl. noise-free → weights 0.78 / 0.67 / 4.23 (balancing by count up-weights the rare high-SNR samples).
+- Part B size switches (tok_d, tok_layers, tok_nf, exp_hidden, g_hidden; defaults = current sizes) and e8code/param_count.py (per-module counts; all variants forward/backward OK). E78: M1 20,288, trunk 36,096, router 201, experts 12,870, g 8,161, r 257, CBF variance head 2,113, mixture head 2,627 = 82,613.
+- Gates after the changes: ks_tests PASS (KiraSX no switch = KiraS, diff 0), check_kiras_val PASS, sig_tests pass, ks_loss_tests PASS.
+- Tools: e8code/e8lib.py (predictive moments, calibration, multi-model bootstrap), e8code/e8_seeds.py (3-seed paired comparison; self-test diff 0; E78 val CBF RMSE 5.196 ± 0.064, calibration SD z CBF 0.95 / ATT 1.05).
+- Queue lite_A1 (E80 beta-NLL 0.5, E81 beta-NLL 1.0, E82 split, E83 CRPS, E84 SNR-balanced, E85 no lambda_lin) started 08:15 right after E11v3.
+- 08:45 user: push 388fb32 (done) and push after each lite/loss part without asking; after the job: E07 (brief docs/E07_SNR_Input_Prompt.md), then the remaining s7 Stage-1 (E12b, E19, E17, bm_eval, STAGE1_SUMMARY), then the Stage 2/3 ablations with the model LITE_LOSS_SUMMARY.md recommends as reference; E84 kept as specified (control).
+- 09:10 user: Part D brief (docs/KIRA-S_PartD_Prompt.md). Queue: lite/loss (A–C, running) → E07 → lite/loss C.3 s7 port (after E07, as asked earlier) → Part D (E101–E109) → remaining s7 Stage-1 → Stage 2/3 ablations with Part D's recommended final model as reference. Push after each part; STOP before any spatial/2D work.
+- 09:25 user: added E86 (beta-NLL 0.75, same rule) as queue lite_A2 (jobs.py --after lite_A1, runs right after E85). Stage 2/3 ablations: 1 seed for screening, 3 seeds only for blocks whose removal changes results beyond the CI. E07 brief read (docs/E07_SNR_Input_Prompt.md); its "STOP / no push" lines are superseded by the user's later queue instructions (run back to back, push after each part).
+- 09:35 user, priority change: goal = best and lightest KIRA-S signal architecture; s7 baselines secondary. E07 dropped (no E07 code), lite/loss C.3 dropped, remaining s7 Stage-1 (E12b, E19, E17, bm_eval, STAGE1_SUMMARY) dropped and marked "cancelled (priority change)" in INDEX.md (E11v3 had already finished training; left as is, unscreened). New queue: Part A (+E86) → Part B → Part C.1 + C.2 → Part D (D_REF = LITE_LOSS_SUMMARY's recommended model; no s7 port since E07 is dropped) → Stage 2/3 ablations on Part D's final model (1 seed; 3 seeds only where the effect exceeds the CI) → one final s7 check (final model + SNR input as E07 defines it, 3 seeds on the DNN's s7 data, E07_0 bound, E07f robustness; unpaired vs H-DELM) → stop. Push after each part; stop before spatial/2D.
+- 09:45 user, priority change: accuracy track only (docs/Accuracy_Track_Prompt.md): (1) finish Part A → LOSS_BEST; (2) noise handling E110 (aux log σ head, weight 0.1), E111 (average-set input); (3) D2 grid head E104/E105 and D1 distillation (timing run, set, E101–E103, E106) with D_REF = LOSS_BEST (+ kept step-2 change); (4) 3-seed confirmations + test once; (5) ACCURACY_TRACK_SUMMARY.md, push, STOP. Deferred (marked in INDEX.md, nothing deleted): Part B, C.2, D3, Stage 2/3, E07, s7 Stage-1 leftovers, final s7 check. Nothing deferred was running (GPU: Part A E82 only).
+
+## Paused for KIRA-Lite (urgent) — 2026-12-16 09:44
+- Stopped queue supervisors (own pids): lite_A1 (pid 22996, configs/queues/lite_A1.json) and lite_A2 (pid 2816, configs/queues/lite_A2.json, was waiting with --after lite_A1).
+- Stopped run: E82_split_mv (pid 18796) right after epoch 53 was logged and saved (ckpt/epoch_0053.pt + epoch_0053_opt.pt + best.pt at 09:43:04; best epoch 53, sel 0.31787). ks_train resumes from epoch_0053 on relaunch.
+- Finished before the pause: E80_beta_nll05, E81_beta_nll10 (both screened vs E78 in PART_A_val_screen.md).
+- Pending, unchanged: lite_A1 steps E82 (resume), E83_crps, E84_snr_balance, E85_no_lin; lite_A2 step E86_beta_nll075; then the rest of Part A (combination screen, 3-seed confirmations, PART_A_LOSS_SUMMARY.md) and accuracy-track steps 2–5 (docs/Accuracy_Track_Prompt.md). Deferred items stay as marked in INDEX.md.
+- Resume later with: cd code; python jobs.py ../configs/queues/lite_A1.json (finished steps skip; E82 restarts and resumes), then python jobs.py ../configs/queues/lite_A2.json.
+
+### 2026-12-16 09:50–10:15 — KIRA-Lite (urgent; docs/KIRA-Lite_Urgent_Prompt.md)
+- New code only (experiments/litecode/): lite_model.py (KiraLite), lite_losses.py, lite_tests.py, lite_train.py, build_distill.py, lite_eval.py. No existing file changed.
+- KiraLite params: encoder 6,504, FiLM 3,296, trunk 10,848, ATT head 1,865, CBF g 2,341, r 7 = 24,861 (+ 49 training-only aux = 24,910).
+- Unit tests ALL PASS (permutation 9e-13, CBF scale equivariance 2e-7 / ATT invariance 6e-9, K=3 vs masked K=6 7e-13, finite incl. sigma_hat -> 0, NLLs = scipy, gradchecks). Gates PASS: check_kiras_val, sig_tests, ks_tests, ks_loss_tests.
+- CBF mixture on log CBF (exact equivariance; E73 used log(CBF + 1)); NLL target floored at CBF 1 (0.15 % of truths < 1).
+- E120 (L0, seed 4321) started 09:54 (queue kira_lite_L0), ~20 s/epoch (CUDA graph works).
+- Bayes distillation set (build_distill.py): E06 grid + training-truth prior; likelihood generalised to N 1-8 (N = 1: chi2_26 sigma_hat) and the training SNR mixture (0.90 log-U 2-60, 0.05 log-U 60-200); noise-free -> truth targets. Timing on 10k: 6.8 ms/signal (shared GPU) -> 300k (~35 min). Interleaving slowed L0 by ~70 % (20 -> 35 s/epoch) -> built after L0, as the brief says.
+- Bug found and fixed before use: posterior variances from a float32 softmax were swamped by the weight-normalisation error (log(CBF+1) SD z 6.2); now float64 softmax + centred variance (SD z 0.985 CBF-log1p / 0.986 CBF / 0.98 ATT on 2k training signals). The first 10k part was deleted and is rebuilt.
+- lite_eval.py checked on a random-init model in a temporary folder (deleted): E78 / old KIRA-S3 / Bayes test_signal CBF RMSE reproduce 5.021 / 5.223 / 4.818. Per-voxel predictions not saved (20M voxels).
+- Queues: kira_lite_L1 (after L0: E120 test eval, distillation set 300k, 20k val check, E121 train, E121 eval), kira_lite_seeds (after L1: E120/E121 seeds 1234 and 5678, each trained then tested once).
+
+### 2026-12-16 10:16–11:20 — KIRA-Lite seed 1 of L0 and L1 (interim: experiments/KIRA_LITE_INTERIM.md / .json)
+- E120 (L0): 60 epochs (best 27), 21.8 min. Test once: test_signal CBF RMSE 5.366 (E78 seed 1 5.021, old KIRA-S3 5.223, Bayes 4.818), MAE 2.966; ATT RMSE 0.2711 (old 0.2716; not worse). Gap concentrated at SNR 2–5 (9.171 vs E78 8.441; bias +2.28). Inference 1.15 s / 1M (E78 1.75).
+- Val-only point-statistic check on E120 (user request; lite_val_stats.py): median / exp(Σ w m) better at SNR 2–5 (−0.43 / −0.50) but worse beyond the CI in every bin above SNR 5 → mixture mean kept (E120_lite/README.md Notes).
+- Distillation set data/distill_pld3: 300k, 25 min (5.0 ms/signal), 24 MB, sha256_all 0e4c85da97e4…; 20k val check: posterior-mean CBF RMSE 4.7486 vs E06 4.7485, ATT 0.2710 vs 0.2710.
+- E121 (L1): 67 epochs (best 47), 27.6 min. Test once: CBF RMSE 5.418, MAE 2.981; ATT RMSE 0.2702. L1 − L0: CBF RMSE +0.053 [+0.042, +0.064] (SNR 2–5 +0.111; noise-free 1.153 vs 0.253), ATT RMSE −0.0009 [−0.0014, −0.0004]; calibration closer to 1 (SD z CBF 0.99 vs 0.89).
+- Neither meets the CBF target (≤ 5.05) on seed 1; ATT target met by both. Seeds 1234 / 5678 of both started 11:20 (queue kira_lite_seeds).
+
+### 2026-12-16 11:25–11:55 — KIRA-Lite L2 brief received (docs/KIRA-Lite_L2_Prompt.md); Step 0 done, Step 1 prepared (not started)
+- L2 queued behind the seeds queue + KIRA_LITE_SUMMARY.md + push (user). User: train E123 first, then E122, then E124.
+- Step 0 (E122_diag/README.md; l2_diag.py; val 20k with the cached E06 val posterior; ran alongside the seeds: 11 s, epoch times unchanged): val SNR 2–5 CBF bias Bayes +0.12, E78 +0.68, L0 +2.37, L1 +2.51; L0's excess over Bayes grows with true CBF (+0.5 at 0–20 → +3.8 above 60); L0 mean / median ×1.17 (CBF 0–10) → ×1.01 (> 60), about half the excess; Bayes distillation targets calibrated at every SNR (no grid limit); noise-free samples carry 42 % of E121's distillation loss (KL to near-zero target variances). Gate unchanged (8 → 15, CBF SD ≥ 2 steps): 53.3 % of distillation samples active, mean weight 0.459.
+- New code (no existing file changed): lite2_model.py (KiraLite2, cbf_space log | log1p), lite2_train.py (lite_train + point loss / gate / log1p NLL, installed at run time), lite2_eval.py, lite2_val_stats.py, l2_val_rule.py, lite2_summary.py, lite2_tests.py (ALL PASS: log mode == KiraLite exactly; lite2 loss without options == lite_train exactly; E123 point loss equivariant 2e-6; E124 CBF equivariance error median 6e-4–2e-3, max 2.8e-2 (by design); gate weights as specified).
+- E123 kappa fixed before training: 3101.66 = training CBF SD 18.12 / median noise-free ||y|| 0.005842; lambda 0.2, delta 1.
+- Folders + configs + READMEs (decision rule written before any val result): E123_point_loss, E122_gated_distill, E124_log1p_mix; smoke tests OK. Queue configs/queues/kira_lite_L2a.json (per run: train, val point-stat check, val rule vs E120, test once) — not started.
+
+## 2026-12-16 12:21 — KIRA-Lite L2 Step 2 amended (before any L2 val result)
+- If E123 is kept over L0, train E125 = E123 + E122's gate (λ 0.2, κ 3101.66, δ 1, seed 4321), whether or not E122 is kept; E125 is kept over E123 by the same 3-part rule (ref E123) and tested once either way. If E124 is also kept, still only E125. Seeds 1234/5678 go to the single best kept model; none kept → no seeds. Recorded in docs/KIRA-Lite_L2_Prompt.md and the E122–E125 READMEs.
+
+## 2026-12-16 13:05 — KIRA-Lite seeds done; 3-seed summary written
+- kira_lite_seeds queue complete 13:04 (E120_lite_s2/s3, E121_lite_distill_s2/s3: train + one test each).
+- experiments/KIRA_LITE_SUMMARY.md/.json (lite_summary.py), with a plain conclusion appended.
+- test_signal CBF RMSE: L0 5.352 ± 0.028, L1 5.395 ± 0.021 (E78 5.045 ± 0.068, old KIRA-S3 5.223, Bayes 4.818). Target ≤ 5.05 NOT met; ATT not worse than old KIRA-S3 (met); 24,861 params (met); stretch not met.
+- Deficit is at SNR 2–5 (L0 9.132, bias +2.07 vs E78 8.494, +1.01). Distillation: L1 − L0 CBF +0.043 [+0.033, +0.054], ATT −0.0006 [−0.0009, −0.0003].
+- READMEs (Results/Conclusion) and INDEX.md updated. Next: KIRA-Lite L2 (E123 → E122 → E124).

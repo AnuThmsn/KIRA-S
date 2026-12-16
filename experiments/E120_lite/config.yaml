@@ -1,0 +1,13 @@
+# E120 (L0): KIRA-Lite, no distillation. Urgent KIRA-Lite job (docs/KIRA-Lite_Urgent_Prompt.md), KIRA's own signal
+# benchmark, PLD3. Model experiments/litecode/lite_model.py (24,910 params incl. the 49-param training-only aux head).
+# Data / optimiser / schedule = KIRA-S (2M truths, noise redrawn per epoch, AdamW 3e-4, warm-up 5, cosine 200, batch
+# 1024, patience 20, min 60 epochs); band selection (SNR ~10 / ~20), divergence rule v3.
+# Loss: beta-NLL (beta 1) ATT + log-CBF mixtures, 0.2 regime CE, 0.1 aux log sigma, 0.1 re-synthesis (clip 10 sigma).
+id: E120
+name: lite
+seed: 4321            # seed 1 (= E78's seed); seeds 2 / 3 = 1234 / 5678 (as E78_s2 / E78_s3)
+sig_med_floor: 0.0    # training / val sigma_hat floor 1e-4 ||y|| only (as E78)
+eval_med_floor: 0.1   # test inputs as E78's test evaluation
+beta_nll: 1.0
+lam: {regime: 0.2, aux: 0.1, resynth: 0.1}
+distill: false

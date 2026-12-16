@@ -1,0 +1,54 @@
+{
+  "supervisor_pid": 13316,
+  "started": "2026-12-16T11:20:14",
+  "E120_lite_s2": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T11:20:14",
+    "ended": "2026-12-16T11:43:17"
+  },
+  "E120_lite_s2_eval": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T11:43:17",
+    "ended": "2026-12-16T11:46:30"
+  },
+  "E121_lite_distill_s2": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T11:46:30",
+    "ended": "2026-12-16T12:10:17"
+  },
+  "E121_lite_distill_s2_eval": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T12:10:17",
+    "ended": "2026-12-16T12:13:27"
+  },
+  "E120_lite_s3": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T12:13:27",
+    "ended": "2026-12-16T12:33:51"
+  },
+  "E120_lite_s3_eval": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T12:33:51",
+    "ended": "2026-12-16T12:37:11"
+  },
+  "E121_lite_distill_s3": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T12:37:11",
+    "ended": "2026-12-16T13:00:52"
+  },
+  "E121_lite_distill_s3_eval": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T13:00:52",
+    "ended": "2026-12-16T13:04:18"
+  },
+  "queue_state": "complete",
+  "ended": "2026-12-16T13:04:18"
+}

@@ -1,0 +1,17 @@
+# E82: split mean / uncertainty (MSE on z-scored linear CBF and ATT for the means; NLL with means detached); replaces lambda_lin
+# Lite/loss job Part A (docs/KIRA-S_Lite_Loss_Prompt.md), KIRA's own signal benchmark, PLD3. Reference = E78_combined
+# (E73 mixture CBF head + pooled sigma_hat + pooled-noise scalar + lambda_lin 0.02; band selection, rule v3, seed 4321).
+# One loss change vs E78 (below the line). Single-seed screen with E78's seed.
+id: E82
+name: split_mv
+k: 3
+sig_med_floor: 0.0
+eval_med_floor: 0.1
+true_n: false
+sel_strata: bands
+# ---- E78 configuration
+abl: {cbf_mix: true, pool_feat: true}   # E73 + E71c
+sigma_pool: true                         # E71a2
+lin_cbf_lambda: 0.0                      # E82 replaces lambda_lin
+# ---- change vs E78
+split_mv: true

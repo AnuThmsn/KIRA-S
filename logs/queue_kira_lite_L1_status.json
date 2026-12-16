@@ -1,0 +1,36 @@
+{
+  "supervisor_pid": 14160,
+  "started": "2026-12-16T10:17:14",
+  "E120_lite_eval": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T10:17:14",
+    "ended": "2026-12-16T10:20:25"
+  },
+  "distill_build": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T10:20:25",
+    "ended": "2026-12-16T10:45:32"
+  },
+  "distill_check": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T10:45:32",
+    "ended": "2026-12-16T10:48:14"
+  },
+  "E121_lite_distill": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T10:48:14",
+    "ended": "2026-12-16T11:16:06"
+  },
+  "E121_lite_distill_eval": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T11:16:06",
+    "ended": "2026-12-16T11:19:35"
+  },
+  "queue_state": "complete",
+  "ended": "2026-12-16T11:19:35"
+}

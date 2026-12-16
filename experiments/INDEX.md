@@ -18,6 +18,12 @@
 | E18 | band_weights | 1 | screened: keep | ATT-band loss weights: val CBF RMSE −0.056 / −0.036, CBF MAE −0.040 / −0.032 (SNR 10 / 15); ATT RMSE +0.004 worse (1.3 %, within 2 % tolerance) | [E18_band_weights](E18_band_weights/) |
 | E14v3 | log_tokens | 1 | screened: keep | log-signal token feature: val CBF MAE −0.018 / −0.017, CBF RMSE −0.023 / −0.011 (n.s. at 15); ATT MAE +0.0012 worse (0.5 %, within tolerance) | [E14v3_log_tokens](E14v3_log_tokens/) |
 | E13bv3 | snr_logu_bench | 1 | screened: keep (marginal) | training SNR log-U 5-500: only CBF MAE 15 −0.017 [−0.031, −0.002] significant; ATT RMSE +0.002 / +0.003 worse (≤ 0.8 %) | [E13bv3_snr_logu_bench](E13bv3_snr_logu_bench/) |
+| E11v3 | wide_deep | 1 | deferred | trained to the end (60 epochs, best 23, 13.6 min, 2026-12-16 08:15) before the priority change; not screened, no README; deferred | [E11v3_wide_deep](E11v3_wide_deep/) |
+| E12b | data4x | 1 | deferred | config only, never started; deferred | [E12b_data4x](E12b_data4x/) |
+| E19 | combination | 1 | deferred | s7 Stage-1 combination (would have combined E15av3, E16v3, E18, E14v3, E13bv3); not created | – |
+| E17 | ensemble | 1 | deferred | s7 Stage-1 seed ensemble; not created | – |
+| bm_eval / STAGE1_SUMMARY | s7 Stage-1 tests and summary | 1 | deferred | not run; the Stage-1 val screens (STAGE1_val_screen_v3.md) stand as the record | – |
+| E07 | snr_input | – | deferred | E07 job (docs/E07_SNR_Input_Prompt.md); deferred (accuracy track first, user 2026-12-16) | – |
 | E70_diag | diag | B (CBF gap) | done | 82 % of KIRA-S3's CBF MSE gap to Bayes at SNR 2–5, excess variance; oracle σ closes 1/3 of the CBF RMSE gap without retraining (via SNR information, not the M2 weights) | [E70_diag](E70_diag/) |
 | E70_ref | ref | B (CBF gap) | superseded (record) | kiras3 retrained, whole-val RMSE selection: best epoch 27, trades high-SNR accuracy for SNR 2–5 (val SNR 40–60 CBF RMSE 0.982 vs kiras3 0.901) → selection switched to mid-SNR bands, see README | [E70_ref](E70_ref/) |
 | E71a | sigma_pool | B | record (whole-val selection) | best epoch 11; CBF RMSE all −0.023 but > 2 % worse at SNR 10–60 → re-run as E71a2 | [E71a_sigma_pool](E71a_sigma_pool/) |
@@ -37,3 +43,15 @@
 | E78_s3 | combined_seed3 | C | done (test once) | seed 5678: CBF RMSE 4.991 / MAE 2.794 (57 %); ATT not worse; meets the thresholds alone (not a pre-selected model) | [E78_s3](E78_s3/) |
 | E79 | ensemble | C | done (test once) | 3 seeds of E78: CBF RMSE 5.026 / MAE 2.812 (49 % / 42 % closure), ATT not worse → criterion not met by 0.006; single seeds 5.045 ± 0.069 | [E79_ensemble](E79_ensemble/) |
 | E78_pld6 | combined_pld6 | C | done (test once) | E78 config at PLD6: CBF RMSE 4.332 vs old KIRA-S6 4.297 (closure −15 %); better at SNR 5–20, worse at 2–5 (+0.12); voxels +0.11; ATT ≈ → not confirmed (1 seed, no PLD6 protocol reference) | [E78_pld6](E78_pld6/) |
+| E20–E25 | Stage 2 CBF-input ablations | 2 | deferred | configs drafted (E20_ref_ks … E25_cbf_rawbranch); not run; deferred (accuracy track first) | [E20_ref_ks](E20_ref_ks/) |
+| E31–E42 | Stage 3 block ablations | 3 | deferred | planned; not created; deferred | – |
+| E90–E98 | Part B lite (fewer parameters) | lite/loss B | deferred | size switches + e8code/param_count.py ready; no runs; deferred (accuracy track, user 2026-12-16) | – |
+| C.2 | PLD6 confirmation of LOSS_BEST / E98_lite | lite/loss C | deferred | not run; deferred | – |
+| E107–E109 | Part D3 unrolled physics refinement | D | deferred | not created; deferred | – |
+| final s7 check | final model + SNR input on s7 | – | deferred | not created; deferred | – |
+| E120 | lite (L0) | KIRA-Lite | done (test once) | 24,861 params: test_signal CBF RMSE 5.366 (E78 s1 5.021, old 5.223), ATT 0.2711 (not worse); gap at SNR 2–5 (bias +2.28) | [E120_lite](E120_lite/) |
+| E121 | lite_distill (L1) | KIRA-Lite | done (test once) | + Bayes distillation (300k): CBF RMSE 5.418, ATT 0.2702; distillation worse on CBF | [E121_lite_distill](E121_lite_distill/) |
+| E120s2 / E120s3 | lite seeds 2 / 3 | KIRA-Lite | done (test once) | CBF RMSE 5.319 / 5.370; L0 3 seeds 5.352 ± 0.028 (target ≤ 5.05 not met), ATT 0.2713 ± 0.0002 | [E120_lite_s2](E120_lite_s2/), [E120_lite_s3](E120_lite_s3/) |
+| E121s2 / E121s3 | lite_distill seeds 2 / 3 | KIRA-Lite | done (test once) | 3 seeds 5.395 ± 0.021; L1 − L0 CBF +0.043 [+0.033, +0.054], ATT −0.0006; summary KIRA_LITE_SUMMARY.md | [E121_lite_distill_s2](E121_lite_distill_s2/), [E121_lite_distill_s3](E121_lite_distill_s3/) |
+| E122_diag | L2 Step 0 diagnostics | KIRA-Lite L2 | done (val only) | Bayes unbiased at SNR 2–5 (+0.12) vs L0 +2.37; half the excess = lognormal mean; noise-free = 42 % of the distill loss | [E122_diag](E122_diag/) |
+| E123 / E122 / E124 | point_loss / gated_distill / log1p_mix | KIRA-Lite L2 | queued | decision rules in the READMEs; E125_point_gated conditional on E123 | [E123_point_loss](E123_point_loss/), [E122_gated_distill](E122_gated_distill/), [E124_log1p_mix](E124_log1p_mix/), [E125_point_gated](E125_point_gated/) |

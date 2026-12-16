@@ -15,6 +15,12 @@ Stage B (CBF-gap job, E7x) flags, all off by default:
   abl.cbf_mix         -> mixture NLL on log(CBF + 1) for the CBF head [E73]
   extra_train: [name] -> extra truth pools (data/signal/<name>) appended to the 2M training truths [E75]
   epoch_size: n       -> an 'epoch' is n signals (default: one pass over the truths), so the schedule in steps is kept
+Lite/loss job Part A (E80-E85) flags, all off by default (off = the original code path, bit-identical); need abl.cbf_mix:
+  beta_nll: b         -> beta-NLL: per-sample NLL x sg(mixture variance)^b / batch mean, CBF and ATT [E80 b 0.5, E81 b 1]
+  split_mv: true      -> point path (mixture means) trained by MSE on z-scored linear CBF and ATT; variances / weights by the
+                         NLL with the means detached (model abl split_mv detaches the means inside the variances) [E82]
+  crps: true          -> closed-form mixture CRPS (z-scored: ATT / sd_att, log(CBF + 1) / sd_lc) instead of the NLL [E83]
+  snr_balance: true   -> every per-sample loss term x w(SNR) equalising the training-SNR decades (mean 1) [E84]
 Outputs: train.log, history.csv, ckpt/ (fp16 weights + separate optimiser files, best.pt)."""
 import ks_model as KM  # noqa: I001  (envguard first)
 
@@ -36,6 +42,7 @@ import losses as L
 import physics as ph
 import sig_common as sc
 import sig_train as ST
+import ks_losses as KL
 
 torch.backends.cuda.matmul.allow_tf32 = True
 torch.backends.cudnn.allow_tf32 = True
@@ -77,13 +84,62 @@ def draw(cbf, att, plds, scfg, ref, g, med):
     sp = ref / snr
     yb, sg = sc.noisy(clean, sp, n, bs, g, nmax=n_hi, sync_free=True)
     sp_norm = sp.clamp(min=ref / scfg["resynth_sigma_floor_snr"])
-    return yb, in_sig(sc.floor_sig(yb, sg, med)), sp_norm, n.float()
+    return yb, in_sig(sc.floor_sig(yb, sg, med)), sp_norm, n.float(), snr
 
 
-def ks_loss(net, y, s, plds, cbf, att, sp, n, lam):
+def part_a() -> bool:
+    return bool(CFG.get("beta_nll", 0) or CFG.get("split_mv") or CFG.get("crps") or CFG.get("snr_balance"))
+
+
+def ks_loss_a(o, cbf, att, sp, w, lam, reg, net):
+    """Part-A loss (E80-E85): the E78 terms computed per sample, with beta-NLL / split / CRPS / SNR weights."""
+    red = (lambda x: x.mean()) if w is None else (lambda x: (x * w).mean())
+    pi, mu, lv = o["pi"], o["mu"], o["logvar"]
+    mm, vv, lg = o["mix_m"], o["mix_v"], o["mix_logit"]
+    pw = torch.softmax(lg, 1)
+    split = CFG.get("split_mv", False)
+    mu_n, mm_n = (mu.detach(), mm.detach()) if split else (mu, mm)
+    if CFG.get("crps"):
+        sa, sl = G["sd_att"], G["sd_lc"]
+        att_t = KL.crps_gmm(att.float() / sa, pi, mu_n / sa, lv.exp() / sa ** 2)
+        cbf_t = KL.crps_gmm(torch.log1p(cbf.float().clamp(min=0)) / sl, pw, mm_n / sl, vv / sl ** 2)
+    else:
+        att_t = KL.att_nll_ps(pi, mu_n, lv, att)
+        cbf_t = KL.cbf_mix_nll_ps(mm_n, vv, lg, cbf)
+    b = CFG.get("beta_nll", 0)
+    if b:
+        att_t = att_t * KL.beta_w(o["att_var"], b)
+        cbf_t = cbf_t * KL.beta_w(KL.mix_moments(pw, mm, vv)[1], b)
+    terms = dict(att_nll=red(att_t), cbf_nll=red(cbf_t))
+    loss = terms["att_nll"] + terms["cbf_nll"]
+    if split:
+        att_pt = (pi.detach() * mu).sum(1)
+        cbf_pt = (pw.detach() * (torch.exp((mm + 0.5 * vv.detach()).clamp(max=8.0)) - 1.0)).sum(1)
+        terms["att_mse"] = red(((att_pt - att) / G["sd_att"]) ** 2)
+        terms["cbf_mse"] = red(((cbf_pt - cbf) / G["sd_cbf"]) ** 2)
+        loss = loss + terms["att_mse"] + terms["cbf_mse"]
+    if CFG.get("lin_cbf_lambda", 0) > 0:
+        terms["lin_cbf"] = red(((o["cbf"].float() - cbf) / 50.0) ** 2)
+        loss = loss + CFG["lin_cbf_lambda"] * terms["lin_cbf"]
+    terms["router"] = red(F.cross_entropy(o["router_logits"].float(), reg.long(), reduction="none"))
+    loss = loss + lam["router"] * terms["router"]
+    if lam["resynth"] > 0:
+        yhat = net.resynth(o, G["wr"])
+        yc = ph.buxton(cbf[:, None], att[:, None], G["wr"][None])
+        r = ((yhat.float() - yc) / sp[:, None]).clamp(-G["clip"], G["clip"])
+        terms["resynth"] = red((r ** 2).sum(1))
+        loss = loss + lam["resynth"] * terms["resynth"]
+    return loss, terms
+
+
+def ks_loss(net, y, s, plds, cbf, att, sp, n, lam, w=None, force_a=False):
     o = net(y, s, plds, n_avg=n if CFG.get("true_n", True) else 4.0)
     mask = torch.ones_like(att, dtype=torch.bool)
     reg = sc.regime(att, G["plds_list"])
+    if part_a() or force_a:                     # [E80-E85] (force_a: tests only)
+        assert CFG.get("abl", {}).get("cbf_mix"), "Part-A losses need abl.cbf_mix"
+        loss, terms = ks_loss_a(o, cbf, att, sp, w if CFG.get("snr_balance") else None, lam, reg, net)
+        return loss, terms, o
     if CFG.get("mse_loss"):                     # [E41] plain MSE on z-scored ATT and log(CBF + 1)
         terms = dict(att_mse=(((o["att"] - att) / G["sd_att"]) ** 2).mean(),
                      cbf_mse=(((F.softplus(o["log_cbf"]) - torch.log1p(cbf.clamp(min=0))) / G["sd_lc"]) ** 2).mean())
@@ -110,11 +166,11 @@ def build_graph(net, opt, B, k, plds, lam, dev, lr_base, skips):
     """sig_train.build_graph with the per-signal N as an extra static input."""
     st = dict(y=torch.full((B, k), 5e-3, device=dev), s=torch.full((B, k), 1e-3, device=dev),
               sp=torch.full((B,), 1e-3, device=dev), cbf=torch.full((B,), 50.0, device=dev),
-              att=torch.full((B,), 1.5, device=dev), n=torch.full((B,), 4.0, device=dev))
+              att=torch.full((B,), 1.5, device=dev), n=torch.full((B,), 4.0, device=dev), w=torch.ones(B, device=dev))
     params = list(net.parameters())
 
     def step():
-        loss, _, _ = ks_loss(net, st["y"], st["s"], plds, st["cbf"], st["att"], st["sp"], st["n"], lam)
+        loss, _, _ = ks_loss(net, st["y"], st["s"], plds, st["cbf"], st["att"], st["sp"], st["n"], lam, w=st["w"])
         loss.backward()
         tn = torch.nn.utils.clip_grad_norm_(params, 1.0)
         ok = torch.isfinite(tn) & torch.isfinite(loss)
@@ -169,7 +225,8 @@ def validate(net, val, plds, k, lam, ref):
         s = in_sig(s)
         cbf, att, snr = val["cbf"][sl], val["att"][sl], val["snr"][sl]
         nn_ = torch.full_like(cbf, 4.0)
-        loss, _, o = ks_loss(net, y, s, plds, cbf, att, ref / snr, nn_, lam)
+        wv = KL.snr_decade_weights(snr, CFG) if CFG.get("snr_balance") else None
+        loss, _, o = ks_loss(net, y, s, plds, cbf, att, ref / snr, nn_, lam, w=wv)
         tot += float(loss) * cbf.numel()
         n += cbf.numel()
         pc, pa = o["cbf"].float(), o["att"].float()
@@ -206,8 +263,12 @@ def get_log(d):
 
 
 def make_net(cfg):
-    return KM.KiraSX(abl=cfg.get("abl", {}), k=cfg["k"], width=cfg.get("width", 64), blocks=cfg.get("blocks", 4),
-                     r_bound=cfg.get("r_bound"), log_tokens=cfg.get("log_tokens", False))
+    abl = dict(cfg.get("abl", {}))
+    if cfg.get("split_mv"):                               # [E82] means detached inside the variances
+        abl["split_mv"] = True
+    return KM.KiraSX(abl=abl, k=cfg["k"], width=cfg.get("width", 64), blocks=cfg.get("blocks", 4),
+                     r_bound=cfg.get("r_bound"), log_tokens=cfg.get("log_tokens", False),
+                     **{kk: cfg[kk] for kk in ("tok_d", "tok_layers", "tok_nf", "exp_hidden", "g_hidden") if kk in cfg})
 
 
 def main() -> None:
@@ -284,7 +345,7 @@ def main() -> None:
     log(f"{CFG['id']} {CFG['name']}: K={k}, abl {CFG.get('abl', {})}, params {nparams}, {M:,} truths, {spe} steps/epoch, "
         f"{'budget ' + str(budget) + ' epochs' if budget else 'early stop (patience ' + str(CFG['patience']) + ')'}, lam {lam}, "
         f"mse_loss {CFG.get('mse_loss', False)}, sel {CFG.get('sel_strata', 'bands')}, sigma_pool {CFG.get('sigma_pool', False)}, "
-        f"lin_cbf {CFG.get('lin_cbf_lambda', 0)}, D: free {free:.0f} GB")
+        f"lin_cbf {CFG.get('lin_cbf_lambda', 0)}, part A {dict(beta_nll=CFG.get('beta_nll', 0), split_mv=CFG.get('split_mv', False), crps=CFG.get('crps', False), snr_balance=CFG.get('snr_balance', False))}, D: free {free:.0f} GB")
     graph, gst, gloss = build_graph(net, opt, Bt, k, plds, lam, dev, lr_base, skips)
     hist_p = d / "history.csv"
     max_ep = min(E, budget or E, a.max_epochs or E)
@@ -307,9 +368,11 @@ def main() -> None:
         for st in range(spe):
             idx = perm[st * Bt:(st + 1) * Bt]
             cbf, att = tr["cbf"][idx], tr["att"][idx]
-            y, s, sp, n = draw(cbf, att, plds, CFG, ref, g, CFG["sig_med_floor"])
+            y, s, sp, n, snr = draw(cbf, att, plds, CFG, ref, g, CFG["sig_med_floor"])
             for k_, v_ in (("y", y), ("s", s), ("sp", sp), ("cbf", cbf), ("att", att), ("n", n)):
                 gst[k_].copy_(v_)
+            if CFG.get("snr_balance"):                    # [E84]
+                gst["w"].copy_(KL.snr_decade_weights(snr, CFG))
             graph.replay()
             sched.step()
             if st % 50 == 0:

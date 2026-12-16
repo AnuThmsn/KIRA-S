@@ -23,6 +23,13 @@ Stage B (CBF-gap job, E7x; all off by default):
   cbf_mix [False]   True: CBF head = 2-component Gaussian mixture on log(CBF + 1) (component 1 = the original head,
                     component 2 = offset / variance / weight from a small head on (h, protocol)); o['cbf'] = mixture
                     mean in linear space; o['cbf_c1'] = exp(log CBF) of component 1                     [E73]
+Lite/loss job (off by default):
+  split_mv [False]  True: the CBF variances use detached means (sigmoid(log CBF).detach() in the delta method and the
+                    ATT mixture variance detached), so a NLL with detached means trains only variances / weights; every
+                    output value is unchanged                                                            [E82]
+Size switches (lite/loss job Part B; constructor arguments, defaults = the current sizes, nothing rebuilt when default):
+  tok_d [32] token width d of M1 (and its pool); tok_layers [2] transformer layers in M1; tok_nf [8] Fourier pairs;
+  exp_hidden [64] hidden width of each ATT expert; g_hidden [96] hidden width of the CBF head g     [E93-E97]
 forward(..., n_avg) accepts a per-signal tensor [M] (true N in the descriptor); oracle=dict(att, pi) feeds the true
 ATT / regime probabilities to g (evaluation only).
 """
@@ -88,12 +95,20 @@ def _trunk(din: int, width: int, blocks: int):
 
 
 class KiraSX(SM.KiraS):
-    def __init__(self, abl: dict | None = None, k: int = 3, width: int = 64, blocks: int = 4, **kw):
+    def __init__(self, abl: dict | None = None, k: int = 3, width: int = 64, blocks: int = 4, tok_d: int = 32,
+                 tok_layers: int = 2, tok_nf: int = 8, exp_hidden: int = 64, g_hidden: int = 96, **kw):
         a = dict(cbf_in="full", m2=True, m1="attn", fourier=True, sigma=True, trunk=True, single_head=False,
-                 r_term=True, att_var_prop=True, desc=True, m2_w="sigma", pool_feat=False, cbf_mix=False)
+                 r_term=True, att_var_prop=True, desc=True, m2_w="sigma", pool_feat=False, cbf_mix=False, split_mv=False)
         a.update(abl or {})
         self.abl = a
         super().__init__(width=width, blocks=blocks, **kw)
+        self.tok_d = tok_d
+        if (tok_d, tok_layers, tok_nf) != (32, 2, 8):        # [E93/E94/E97] smaller token encoder
+            assert a["m1"] == "attn" and a["fourier"], "token-size switches need the attention M1 with Fourier features"
+            self.m1 = M.TokenEncoder(d=tok_d, layers=tok_layers, nf=tok_nf, n_extra=1 if self.log_tokens else 0)
+            self.trunk_in = nn.Linear(tok_d + 1, width)
+        if exp_hidden != 64:                                 # [E95] smaller ATT experts
+            self.m4 = M.RegimeExperts(c=width, hidden=exp_hidden, lv_min=self.m4.lv_min)
         hw = width
         if not a["trunk"]:                                   # [E35] heads on the 32-d embedding
             del self.trunk_in, self.trunk
@@ -112,8 +127,8 @@ class KiraSX(SM.KiraS):
             assert ci == "full", "pool_feat needs cbf_in = full"
             gin += 1
             self.m4.router = M.conv1(hw + 2, 3)
-        if ci != "full" or hw != width or a["pool_feat"]:
-            self.g = nn.Sequential(nn.Linear(gin, 96), nn.GELU(), nn.Linear(96, 1))
+        if ci != "full" or hw != width or a["pool_feat"] or g_hidden != 96:
+            self.g = nn.Sequential(nn.Linear(gin, g_hidden), nn.GELU(), nn.Linear(g_hidden, 1))
         if ci == "own_trunk":                                # [E23]
             self.trunk_c = _trunk(32 + 1, width, blocks)
         if ci in ("own_branch", "raw_branch"):               # [E24] / [E25]
@@ -154,7 +169,7 @@ class KiraSX(SM.KiraS):
         if not a["sigma"]:
             rho = torch.zeros_like(rho)
         ex = torch.log(u.clamp(min=1e-3))[:, :, None] * km5[:, :, None] if self.log_tokens else None
-        e = self.m1(u, rho, plds, tau, kmask, ex).reshape(32, Mn).t()
+        e = self.m1(u, rho, plds, tau, kmask, ex).reshape(-1, Mn).t()
         rho_mean = ((rho * km5).sum(1) / km5.sum(1)).reshape(Mn, 1)
         if a["trunk"]:
             h = self.trunk(self.trunk_in(torch.cat([e, rho_mean.to(e.dtype)], 1)))
@@ -222,12 +237,18 @@ class KiraSX(SM.KiraS):
         var = lv_c.exp() + dg ** 2 * o["att_var"]
         o.update(log_cbf=log_cbf, cbf=log_cbf.exp(), logvar_cbf=lv_c, var_log_cbf=var, norm=norm.reshape(Mn), s=s_)
         if a["cbf_mix"]:
-            sg = torch.sigmoid(log_cbf)
+            if a["split_mv"]:                                              # [E82] same values, means detached in variances
+                sg = torch.sigmoid(log_cbf.detach())
+                attv = o["att_var"].detach()
+                varv = lv_c.exp() + dg ** 2 * attv
+            else:
+                sg = torch.sigmoid(log_cbf)
+                attv, varv = o["att_var"], var
             m1 = F.softplus(log_cbf)                                       # component 1 = L.log1p_cbf_moments
-            v1 = (var * sg ** 2).clamp(min=1e-6)
+            v1 = (varv * sg ** 2).clamp(min=1e-6)
             z = self.mix(torch.cat([hv, desc], 1)).float()
             m2 = m1 + z[:, 0]
-            v2 = ((-9.0 + 11.0 * torch.sigmoid(z[:, 1])).exp() + (dg * sg) ** 2 * o["att_var"]).clamp(min=1e-6)
+            v2 = ((-9.0 + 11.0 * torch.sigmoid(z[:, 1])).exp() + (dg * sg) ** 2 * attv).clamp(min=1e-6)
             lg = torch.stack([torch.zeros_like(z[:, 2]), z[:, 2] - 2.0], 1)  # component 2 starts at weight 0.12
             mm, vv = torch.stack([m1, m2], 1), torch.stack([v1, v2], 1)
             pw = torch.softmax(lg, 1)

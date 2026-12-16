@@ -1,0 +1,34 @@
+config:
+  id: E121s3
+  name: lite_distill_seed3
+  seed: 5678
+  sig_med_floor: 0.0
+  eval_med_floor: 0.1
+  beta_nll: 1.0
+  lam:
+    regime: 0.2
+    aux: 0.1
+    resynth: 0.1
+    distill: 1.0
+  distill: true
+  lr: 0.0003
+  weight_decay: 0.0001
+  batch: 1024
+  epochs: 200
+  warmup_epochs: 5
+  patience: 20
+  min_rel_improve: 0.001
+  min_epochs: 60
+  train_snr:
+  - 2.0
+  - 60.0
+  train_noise_free_share: 0.05
+  train_high_snr:
+  - 60.0
+  - 200.0
+  train_high_snr_share: 0.05
+  train_n_avg:
+  - 1
+  - 8
+  resynth_clip_sigma: 10.0
+  resynth_sigma_floor_snr: 200
