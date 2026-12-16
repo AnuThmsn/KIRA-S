@@ -65,6 +65,22 @@ also reported, as a second, stricter region for the GM / WM fractions.
 
 **Figures.** Reference style, from the 3-seed mean maps, in `results/realdata/seg2/figures_nb/`.
 
+### Amendment 1 (before any training result or real-data run): regions and SNR (b)
+- **Statistics region.** The brief asks for "pv > 0.7 inside the extracted brain", so every real-data statistic in this job
+  uses **brain_x = brain & extracted brain**. That covers the tissue statistics, the implausible fractions, agreement, the
+  held-out check and the voxel-wise SD.
+  - The extracted brain is `seg2/<sub>/brain_extracted_A.nii.gz`: ASL voxels at least 50 % inside Method A's extraction.
+  - GM = brain_x & pv_GM > 0.7 and WM = brain_x & pv_WM > 0.7.
+  - The model input region is unchanged (brain = mask & M0 > 500, as in the seg2 run), so the maps are the seg2 maps.
+  - For continuity with earlier tables, the held-out residual over the old region (brain) is also given. Figures are white
+    outside brain_x.
+- **SNR (b).** The native SNR and the noise draws are exactly those of code/realdata/snr.py: native SNR from
+  results/realdata/analysis.json, rng seed `1000·level + draw`.
+  - NB (3-seed mean) and **lite2d_3 (3-seed mean, re-run on the same noisy data with the seg2 fractions and σ_eff as in
+    snr.py)** are both computed here, so the comparison uses the same pv.
+  - NLLS-3 does not use pv, and its rows are reused from results/realdata/snr.json. Its "change vs native" is measured over
+    the old region, as before.
+
 ## Summary (Part 4)
 results/LITE2D_NB_3SEED_SUMMARY.md / .json: main table, SNR table, verdict tables, real-data table and limitations.
 
