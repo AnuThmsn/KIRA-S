@@ -134,4 +134,45 @@ applied to all three subjects, and nothing else changed. Extracted brain volumes
   brain. That is why the Dice overlap with A is near 0.
 
 ## Results
-Filled in after the runs, below this line.
+
+**Summary.** The cause was the segmentation:
+- The provided brain mask includes scalp and skull, and the old 4-class mixture labelled a scalp/skull ring as WM
+  (figures_seg2/<sub>_tissue_masks.png).
+- With Method A, the GM/WM CBF ratio rises from 0.80–1.07 to **1.19–1.50** for every method. That includes NLLS-3 and NLLS-4,
+  whose maps did not change. So the change comes from the tissue masks, not from the models.
+- WM CBF drops by about 8–11 ml/100 g/min, and GM CBF changes by ≤ 1.2.
+- The ratio is still below the expected 2–3. Possible reasons, none of them tested here:
+  - partial volume in the 1.72 × 1.72 × 4 mm ASL voxels, where pv > 0.7 GM voxels still contain WM and the label is smeared
+    by the readout point-spread;
+  - residual registration error of about 1 voxel;
+  - WM ASL signal near the noise floor.
+- LK2D's and kira3_fix's maps changed only slightly with the new fractions:
+  - held-out brain residual 1.92 / 2.46 / 1.82 (LK2D) vs 1.93 / 2.50 / 1.95 before;
+  - LK2D's CBF CCC with NLLS-4 fell slightly (0.905 / 0.866 / 0.907 → 0.874 / 0.826 / 0.894), while kira3_fix's stayed about the
+    same or rose.
+
+Full tables: tables.md and analysis2.json. Choice and fractions: choice.json, <sub>/method_a.json, <sub>/method_b.json.
+QC: qc/qc_A_<sub>.png, qc/qc_B_<sub>.png, qc/reg_<sub>.png. Structural slice: inspect/<sub>_structural_axial.png.
+
+Figures, in figures_seg2/:
+- <sub>_lk2d.png, <sub>_kira3_fix.png, <sub>_nlls3.png and <sub>_nlls4.png;
+- <sub>_side_by_side_slice20.png;
+- <sub>_tissue_masks.png.
+
+### Ratios and the before/after summary
+
+| Subject | Method | GM CBF old → new | WM CBF old → new | GM/WM old → new | held-out brain RMSE/σ old → new |
+|---|---|---|---|---|---|
+| sub-15 | LK2D | 30.9 → 30.5 | 29.2 → 20.3 | 1.06 → **1.50** | 1.93 → 1.92 |
+| sub-15 | kira3_fix | 31.0 → 30.5 | 30.0 → 20.3 | 1.03 → **1.50** | 1.97 → 1.94 |
+| sub-15 | NLLS-3 | 31.3 → 30.7 | 29.8 → 20.6 | 1.05 → **1.49** | 2.11 → 2.11 |
+| sub-15 | NLLS-4 | 31.0 → 30.6 | 29.0 → 20.5 | 1.07 → **1.49** | 1.36 → 1.36 |
+| sub-16 | LK2D | 26.2 → 27.3 | 31.0 → 22.0 | 0.85 → **1.24** | 2.50 → 2.46 |
+| sub-16 | kira3_fix | 26.3 → 27.5 | 32.7 → 21.9 | 0.80 → **1.25** | 2.61 → 2.55 |
+| sub-16 | NLLS-3 | 26.6 → 27.6 | 32.1 → 22.4 | 0.83 → **1.24** | 2.79 → 2.79 |
+| sub-16 | NLLS-4 | 26.5 → 26.0 | 29.5 → 21.8 | 0.90 → **1.19** | 1.49 → 1.49 |
+| sub-17 | LK2D | 22.5 → 22.6 | 26.6 → 17.8 | 0.85 → **1.27** | 1.95 → 1.82 |
+| sub-17 | kira3_fix | 22.9 → 22.7 | 28.0 → 18.1 | 0.82 → **1.26** | 2.15 → 1.96 |
+| sub-17 | NLLS-3 | 23.1 → 22.9 | 27.5 → 18.3 | 0.84 → **1.25** | 2.33 → 2.33 |
+| sub-17 | NLLS-4 | 22.7 → 22.8 | 25.3 → 17.8 | 0.90 → **1.28** | 1.20 → 1.20 |
+
