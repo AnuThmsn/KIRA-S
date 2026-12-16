@@ -396,3 +396,21 @@
 - test_signal CBF RMSE: L0 5.352 ± 0.028, L1 5.395 ± 0.021 (E78 5.045 ± 0.068, old KIRA-S3 5.223, Bayes 4.818). Target ≤ 5.05 NOT met; ATT not worse than old KIRA-S3 (met); 24,861 params (met); stretch not met.
 - Deficit is at SNR 2–5 (L0 9.132, bias +2.07 vs E78 8.494, +1.01). Distillation: L1 − L0 CBF +0.043 [+0.033, +0.054], ATT −0.0006 [−0.0009, −0.0003].
 - READMEs (Results/Conclusion) and INDEX.md updated. Next: KIRA-Lite L2 (E123 → E122 → E124).
+
+## 2026-12-16 ~13:30 — KIRA-Lite L3 partly done, then PAUSED (L2 and L3) for KIRA-Lite-2D (new top priority)
+L3 brief (docs/KIRA-Lite_L3_Prompt.md, received ~13:15):
+- Step A (E126_diag, val only) DONE: **H3 not supported** (L0 log-bias vs ρ Spearman +0.33 < 0.8; SNR 2–5 noise-energy
+  correlation +0.655 [+0.651, +0.659] holds but Bayes shows the same). L0's log-bias against ρ ≈ Bayes's; the SNR 2–5 excess is
+  spread / skew, not a log shift. → E126 (noise-corrected scale) NOT trained (by the brief's rule).
+- Step B (E128_rho_calib, val only) DONE: ρ-calibration NOT kept (SNR 2–5 RMSE worse for all seeds, +0.036 / +0.178 / +0.172);
+  no test.
+- D1 (E129_sa_bayes): code done; val check DONE — matches E06 (RMSE rel. diff 2e-8; max per-signal diff CBF 5e-5).
+  NOT done: `--time` (needs an idle GPU) and the single `--test`.
+- D2 (E127 hybrid): not started (no folder, no code).
+L2 queue kira_lite_L2a: E123 was at epoch 40 of a run expected to stop at ~45–65 (best epoch 13), i.e. more than half-way
+→ let it finish. The L2a supervisor (PID 6576) was stopped at ~13:30; E123 training (PID 7920) continues and a manual chain
+(logs/E123_finish_manual.log) runs E123's val_stats, val_rule and single test when it exits. E122, E124, E125 NOT started.
+**Resume point:** L2 = E122_gated_distill → E124_log1p_mix (configs/queues/kira_lite_L2a.json steps 5–12; steps 1–4 = E123
+done by the manual chain; restart with a new queue file of only steps 5–12, or mark steps 1–4 done in
+logs/queue_kira_lite_L2a_status.json), then E125 if E123 is kept, seeds, KIRA_LITE_L2_SUMMARY. L3 = D1 `--time` + `--test`,
+then D2 (E127), then KIRA_LITE_L3_SUMMARY.
