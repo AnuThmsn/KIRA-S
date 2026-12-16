@@ -3403,33 +3403,33 @@
   "when": "2026-12-16 20:35",
   "lk2d": {
    "volumes": 20,
-   "s_per_volume": 0.2125244050002948,
+   "s_per_volume": 0.2155194949998986,
    "brain_voxels_per_volume": 79882.25,
-   "s_per_1M_brain_voxels": 2.6604709431731677,
+   "s_per_1M_brain_voxels": 2.697964754371573,
    "peak_vram_gb": 0.527823872,
    "params": 36116
   },
   "dnnh": {
    "volumes": 20,
-   "s_per_volume": 0.038528165000025184,
+   "s_per_volume": 0.040040064999629976,
    "brain_voxels_per_volume": 79882.25,
-   "s_per_1M_brain_voxels": 0.4823119654244239,
+   "s_per_1M_brain_voxels": 0.5012385730200386,
    "peak_vram_gb": 0.399906816,
    "params": 79490
   },
   "nlls3": {
    "volumes": 5,
-   "s_per_volume": 1.6188853600004223,
+   "s_per_volume": 1.7490508399991085,
    "brain_voxels_per_volume": 80511.4,
-   "s_per_1M_brain_voxels": 20.10752961692906,
+   "s_per_1M_brain_voxels": 21.72426314781644,
    "peak_vram_gb": 0.36492032,
    "params": 0
   },
   "bayes": {
    "volumes": 2,
-   "s_per_volume": 42.28031655000086,
+   "s_per_volume": 17.33747829999629,
    "brain_voxels_per_volume": 76103.5,
-   "s_per_1M_brain_voxels": 555.5633650226449,
+   "s_per_1M_brain_voxels": 227.81446714009596,
    "peak_vram_gb": 2.032665088,
    "params": 0
   },
