@@ -85,3 +85,26 @@ def save_nii(arr: np.ndarray, sub: dict, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     assert str(path).lower().startswith(str(OUT).lower()), "real-data maps only under results/realdata"
     nib.save(nib.Nifti1Image(arr.astype(np.float32), sub["affine"]), str(path))
+
+
+# ---------------------------------------------------------------- noise (user's choice A, 2026-12-16)
+def background(sub: dict) -> np.ndarray:
+    """Outside the brain mask and away from the head: M0_mean < 5 % of the brain-median M0, dilated 3 voxels with the mask."""
+    head = sub["m0"] >= 0.05 * np.median(sub["m0"][sub["brain"]])
+    head = ndimage.binary_dilation(head | sub["mask"], iterations=3)
+    return ~head
+
+
+def sigma_k(sub: dict) -> dict:
+    """sigma_k per PLD (dM units) = 1.4826 * MAD of the positive background values, using only background voxels at least
+    2 voxels from any exact-zero (scanner-masked) voxel: the non-zero region is eroded twice (3x3x3), so interpolation into
+    the scanner mask (sub-17's resampled series) does not enter. Returns {pld_ms: dict(sigma, n, offset_mean)}."""
+    bg = background(sub)
+    out = {}
+    for p in PLD_MS:
+        x = sub["dm"][p]
+        nz = ndimage.binary_erosion(x != 0, structure=np.ones((3, 3, 3)), iterations=2)
+        v = x[bg & nz & (x > 0)]
+        med = np.median(v)
+        out[p] = dict(sigma=float(1.4826 * np.median(np.abs(v - med))), n=int(v.size), offset_mean=float(v.mean()), offset_median=float(med))
+    return out
