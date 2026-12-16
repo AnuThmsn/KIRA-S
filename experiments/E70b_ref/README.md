@@ -21,3 +21,9 @@ reference is exactly the old KIRA-S3, and E06's test gaps apply to it (test_sign
 
 ## Conclusion
 Reference for E71a2–E75. Its test evaluation (Stage C) will reproduce E06's KIRA-S3 row.
+
+## Test evaluation (once, 2026-12-16 06:05; results.md / results.json)
+`python experiments/e7code/e7_eval.py E70b_ref --ref E70b_ref`. Identical to the old KIRA-S3 row (the weights are bit-identical):
+test_signal CBF RMSE 5.223 [4.925, 5.524], MAE 2.905 [2.792, 3.029]; ATT RMSE 0.2716, MAE 0.1801; snr10 CBF RMSE 3.743;
+noise-free 0.114; test_voxels CBF RMSE 5.940 [5.425, 6.460], MAE 3.422. Success criterion not met (by design: this is the reference).
+Inference 1.66 s per 1M signals. Ran alongside E78_combined's training (GPU shared).

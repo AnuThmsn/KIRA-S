@@ -1,0 +1,7 @@
+2026-12-16T05:47:20 start E78_combined: ['D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E78_combined']
+2026-12-16T06:15:11 exit E78_combined: code 0
+2026-12-16T06:15:11 start E78_s2: ['D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E78_s2']
+2026-12-16T06:43:29 exit E78_s2: code 0
+2026-12-16T06:43:29 start E78_s3: ['D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E78_s3']
+2026-12-16T07:21:26 exit E78_s3: code 0
+2026-12-16T07:21:26 start E78_pld6: ['D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E78_pld6']

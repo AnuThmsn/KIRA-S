@@ -1,0 +1,27 @@
+{
+  "supervisor_pid": 4964,
+  "started": "2026-12-16T05:47:20",
+  "E78_combined": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T05:47:20",
+    "ended": "2026-12-16T06:15:11"
+  },
+  "E78_s2": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T06:15:11",
+    "ended": "2026-12-16T06:43:29"
+  },
+  "E78_s3": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T06:43:29",
+    "ended": "2026-12-16T07:21:26"
+  },
+  "E78_pld6": {
+    "state": "running",
+    "retries": 0,
+    "started": "2026-12-16T07:21:26"
+  }
+}

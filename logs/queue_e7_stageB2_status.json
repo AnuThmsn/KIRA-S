@@ -1,0 +1,60 @@
+{
+  "supervisor_pid": 5148,
+  "started": "2026-12-16T00:59:43",
+  "E70b_ref": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T00:59:43",
+    "ended": "2026-12-16T01:31:20"
+  },
+  "E71a2_sigma_pool": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T01:31:20",
+    "ended": "2026-12-16T02:02:57"
+  },
+  "E71b_m2_equal_w": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T02:02:57",
+    "ended": "2026-12-16T02:34:21"
+  },
+  "E71c_pool_feat": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T02:34:21",
+    "ended": "2026-12-16T03:07:56"
+  },
+  "E72a_lin_cbf005": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T03:07:56",
+    "ended": "2026-12-16T03:37:23"
+  },
+  "E72b_lin_cbf002": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T03:37:23",
+    "ended": "2026-12-16T04:09:00"
+  },
+  "E73_cbf_mix": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T04:09:00",
+    "ended": "2026-12-16T04:41:29"
+  },
+  "E74_wide": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T04:41:29",
+    "ended": "2026-12-16T05:20:00"
+  },
+  "E75_data2x": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T05:20:00",
+    "ended": "2026-12-16T05:45:56"
+  },
+  "queue_state": "complete",
+  "ended": "2026-12-16T05:45:56"
+}

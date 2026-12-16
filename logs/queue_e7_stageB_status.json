@@ -1,0 +1,27 @@
+{
+  "supervisor_pid": 15020,
+  "started": "2026-12-15T23:59:00",
+  "make_train_b": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-15T23:59:00",
+    "ended": "2026-12-16T00:04:13"
+  },
+  "E70_ref": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T00:04:13",
+    "ended": "2026-12-16T00:31:38"
+  },
+  "E71a_sigma_pool": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T00:31:38",
+    "ended": "2026-12-16T00:57:39"
+  },
+  "E71b_m2_equal_w": {
+    "state": "running",
+    "retries": 0,
+    "started": "2026-12-16T00:57:39"
+  }
+}

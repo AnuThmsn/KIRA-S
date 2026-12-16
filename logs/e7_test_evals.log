@@ -1,0 +1,51 @@
+== E73_cbf_mix 04:42:12
+  test_signal: 12 strata
+  snr10: 7 strata
+  snr20: 7 strata
+  snr30: 7 strata
+  snr40: 7 strata
+  snr50: 7 strata
+  noise_free: 7 strata
+  test_voxels: 13 strata
+**Success criterion** (test_signal CBF RMSE ≤ 5.02, CBF MAE ≤ 2.84, ATT not worse than the reference beyond its CI half-width): CBF not met; ATT worse → **NOT MET**.
+== E71a2_sigma_pool 04:46:17
+  test_signal: 12 strata
+  snr10: 7 strata
+  snr20: 7 strata
+  snr30: 7 strata
+  snr40: 7 strata
+  snr50: 7 strata
+  noise_free: 7 strata
+  test_voxels: 13 strata
+**Success criterion** (test_signal CBF RMSE ≤ 5.02, CBF MAE ≤ 2.84, ATT not worse than the reference beyond its CI half-width): CBF not met; ATT ok → **NOT MET**.
+== E71b_m2_equal_w 04:50:21
+  test_signal: 12 strata
+  snr10: 7 strata
+  snr20: 7 strata
+  snr30: 7 strata
+  snr40: 7 strata
+  snr50: 7 strata
+  noise_free: 7 strata
+  test_voxels: 13 strata
+**Success criterion** (test_signal CBF RMSE ≤ 5.02, CBF MAE ≤ 2.84, ATT not worse than the reference beyond its CI half-width): CBF not met; ATT ok → **NOT MET**.
+== E71c_pool_feat 04:54:21
+  test_signal: 12 strata
+  snr10: 7 strata
+  snr20: 7 strata
+  snr30: 7 strata
+  snr40: 7 strata
+  snr50: 7 strata
+  noise_free: 7 strata
+  test_voxels: 13 strata
+**Success criterion** (test_signal CBF RMSE ≤ 5.02, CBF MAE ≤ 2.84, ATT not worse than the reference beyond its CI half-width): CBF not met; ATT worse → **NOT MET**.
+== E72b_lin_cbf002 04:58:21
+  test_signal: 12 strata
+  snr10: 7 strata
+  snr20: 7 strata
+  snr30: 7 strata
+  snr40: 7 strata
+  snr50: 7 strata
+  noise_free: 7 strata
+  test_voxels: 13 strata
+**Success criterion** (test_signal CBF RMSE ≤ 5.02, CBF MAE ≤ 2.84, ATT not worse than the reference beyond its CI half-width): CBF not met; ATT worse → **NOT MET**.
+ALL EVALS DONE 05:02:21

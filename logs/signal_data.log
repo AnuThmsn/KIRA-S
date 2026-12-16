@@ -15,3 +15,4 @@
 2026-12-13 10:45:04,626 test_snr_slab 40: 96.2 MB, verified True
 2026-12-13 10:45:23,277 test_snr_slab 50: 96.2 MB, verified True
 2026-12-13 10:45:23,288 done in 271 s; data/signal total 0.58 GB
+2026-12-16 00:04:12,709 train_b: 2,000,000 signals, 10.5 MB, verified True

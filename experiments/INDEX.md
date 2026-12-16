@@ -32,3 +32,4 @@
 | E73m | cbf_mix_median | B (eval only) | screened: not kept | mixture median vs mean on E73: better at SNR 2–5, > 2 % worse at SNR 5–20 → E78 keeps the mean | [E73m_cbf_mix_median](E73m_cbf_mix_median/) |
 | E74 | wide | B | screened: not kept | trunk width 128 (202k params vs 80k): val CBF n.s. (+0.005), ATT RMSE +0.0007; gap is not capacity | [E74_wide](E74_wide/) |
 | E75 | data2x | B | screened: not kept | 4M truths, same steps: val CBF RMSE +0.057 overall, +0.111 at SNR 2–5, +5 % at 40–60; equal in the selection bands, earlier checkpoint (epoch 33) | [E75_data2x](E75_data2x/) |
+| E78 | combined | C | done (test once) | E73 + E71a2 + E71c + E72b: test_signal CBF RMSE 5.021 (ref 5.223, 50 % closure), MAE 2.804 (46 %); ATT RMSE +0.0012 → criterion not met (by 0.001 on CBF RMSE, and ATT) | [E78_combined](E78_combined/) |

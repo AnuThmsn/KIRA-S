@@ -1,0 +1,39 @@
+{
+  "supervisor_pid": 11216,
+  "started": "2026-12-15T21:30:46",
+  "E01v3_ref": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-15T21:30:46",
+    "ended": "2026-12-15T21:51:10"
+  },
+  "E15av3_lin_cbf005": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-15T21:51:10",
+    "ended": "2026-12-15T22:35:20"
+  },
+  "E15b_lin_cbf010": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-15T22:35:20",
+    "ended": "2026-12-15T23:11:25"
+  },
+  "E18_band_weights": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-15T23:11:25",
+    "ended": "2026-12-15T23:29:28"
+  },
+  "E14v3_log_tokens": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-15T23:29:28",
+    "ended": "2026-12-15T23:45:58"
+  },
+  "E13bv3_snr_logu_bench": {
+    "state": "running",
+    "retries": 0,
+    "started": "2026-12-15T23:45:58"
+  }
+}

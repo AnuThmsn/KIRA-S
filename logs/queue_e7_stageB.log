@@ -1,0 +1,7 @@
+2026-12-15T23:59:00 start make_train_b: ['D:/fiinal year project/s8 work/kira_net/experiments/E75_data2x/make_train_b.py']
+2026-12-16T00:04:13 exit make_train_b: code 0
+2026-12-16T00:04:13 start E70_ref: ['D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E70_ref']
+2026-12-16T00:31:38 exit E70_ref: code 0
+2026-12-16T00:31:38 start E71a_sigma_pool: ['D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E71a_sigma_pool']
+2026-12-16T00:57:39 exit E71a_sigma_pool: code 0
+2026-12-16T00:57:39 start E71b_m2_equal_w: ['D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E71b_m2_equal_w']

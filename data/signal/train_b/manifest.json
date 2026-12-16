@@ -1,0 +1,30 @@
+{
+ "set": "train_b",
+ "n": 2000000,
+ "plds6": [
+  0.525,
+  1.025,
+  1.525,
+  2.025,
+  2.525,
+  3.025
+ ],
+ "pld3": [
+  1.525,
+  2.025,
+  3.025
+ ],
+ "store_scale": 1000.0,
+ "units": "dM/M0 (x store_scale in file)",
+ "seed": 7050000,
+ "noise": "drawn on the fly",
+ "n_phantoms": 1000,
+ "note": "E75 extra training truths; phantom seeds disjoint from every other set",
+ "files": {
+  "train_b_000.npz": "3dc46826eca91baf580d4d5e1a295bc14fb98fafced27d0136a0a86148f7065d",
+  "train_b_001.npz": "3ad4c9c50c5973c81c26d1a69516a554416e16c92c587cd3c80d590ac64e2d7e",
+  "train_b_002.npz": "af35ba0b3eebeaf6d204c75e968e8324b86160de0d84613697fcee0d4c89c4bf",
+  "train_b_003.npz": "185e064dbbc4f77061238f5e860eecee18a5c60a896bc42c167e65cc623c93f9"
+ },
+ "code_sha256": "b50c1ead5dd9d0856c144e7a29ff4f167bdc2875115ece3d07c5614be133a475"
+}

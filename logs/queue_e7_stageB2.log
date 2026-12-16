@@ -1,0 +1,19 @@
+2026-12-16T00:59:43 start E70b_ref: ['D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E70b_ref']
+2026-12-16T01:31:20 exit E70b_ref: code 0
+2026-12-16T01:31:20 start E71a2_sigma_pool: ['D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E71a2_sigma_pool']
+2026-12-16T02:02:57 exit E71a2_sigma_pool: code 0
+2026-12-16T02:02:57 start E71b_m2_equal_w: ['D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E71b_m2_equal_w']
+2026-12-16T02:34:21 exit E71b_m2_equal_w: code 0
+2026-12-16T02:34:21 start E71c_pool_feat: ['D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E71c_pool_feat']
+2026-12-16T03:07:56 exit E71c_pool_feat: code 0
+2026-12-16T03:07:56 start E72a_lin_cbf005: ['D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E72a_lin_cbf005']
+2026-12-16T03:37:23 exit E72a_lin_cbf005: code 0
+2026-12-16T03:37:23 start E72b_lin_cbf002: ['D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E72b_lin_cbf002']
+2026-12-16T04:09:00 exit E72b_lin_cbf002: code 0
+2026-12-16T04:09:00 start E73_cbf_mix: ['D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E73_cbf_mix']
+2026-12-16T04:41:29 exit E73_cbf_mix: code 0
+2026-12-16T04:41:29 start E74_wide: ['D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E74_wide']
+2026-12-16T05:20:00 exit E74_wide: code 0
+2026-12-16T05:20:00 start E75_data2x: ['D:/fiinal year project/s8 work/kira_net/experiments/kscode/ks_train.py', 'D:/fiinal year project/s8 work/kira_net/experiments/E75_data2x']
+2026-12-16T05:45:56 exit E75_data2x: code 0
+2026-12-16T05:45:56 queue complete
