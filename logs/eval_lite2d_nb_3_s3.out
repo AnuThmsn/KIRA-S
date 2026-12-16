@@ -1,0 +1,44 @@
+test_main 50/300 (13 s)
+test_main 100/300 (23 s)
+test_main 150/300 (33 s)
+test_main 200/300 (44 s)
+test_main 250/300 (54 s)
+test_main 300/300 (64 s)
+slab noise-free (69 s)
+slab 10 (73 s)
+slab 20 (78 s)
+slab 30 (82 s)
+slab 40 (87 s)
+slab 50 (91 s)
+{
+ "run": "lite2d_nb_3_s3",
+ "patches": 300,
+ "calibration": {
+  "LK2D-NB": {
+   "CBF": {
+    "n": 20372268,
+    "mean_z": 0.10792205240420424,
+    "sd_z": 0.9937968605066327,
+    "cover90": 0.9069880192033601
+   },
+   "ATT": {
+    "n": 20372268,
+    "mean_z": 0.014979702139112233,
+    "sd_z": 0.9517545445821503,
+    "cover90": 0.9313415668790535
+   }
+  }
+ },
+ "timing": {
+  "s_per_volume": 0.0742852249997668,
+  "volume": [
+   24,
+   64,
+   64
+  ],
+  "s_per_1M_voxels": 0.7556683858211953,
+  "peak_vram_gb": 0.602941952,
+  "params": 36044
+ },
+ "eval_time_s": 93.63034534454346
+}

@@ -1,0 +1,2 @@
+LK2D-NB {"volumes": 20, "s_per_volume": 0.08502244999981486, "brain_voxels_per_volume": 79882.25, "s_per_1M_brain_voxels": 1.0643472110489482, "peak_vram_gb": 0.525751808, "params": 36044}
+kira3_fix {"volumes": 20, "s_per_volume": 0.18839428499995847, "brain_voxels_per_volume": 79882.25, "s_per_1M_brain_voxels": 2.3583998322525774, "peak_vram_gb": 0.578727424, "params": 129487}

@@ -63,8 +63,10 @@ def main():
     L += ["", "Accuracy: every base voxel (stratum `all`) except Bayes, which exists only on the Bench-H voxel subset (300,000 voxels; MAE from the posterior "
           f"median). On that subset NB is {ms(mt['subset']['NB']['CBF']['rmse'])} / {ms(mt['subset']['NB']['ATT']['rmse'], 3)} and lite2d_3 "
           f"{ms(mt['subset']['lite2d_3']['CBF']['rmse'])} / {ms(mt['subset']['lite2d_3']['ATT']['rmse'], 3)} (CBF / ATT RMSE). Inference: Bench-H protocol "
-          "(one 24 × 64 × 64 test volume, every brain voxel, GTX 1650; NB and kira3_fix timed with the same code, results/lite2d_nb_3seed/bh_timing_nb.json). "
-          "DNN-H training: total for its two networks (47 epochs).", "",
+          "(one 24 × 64 × 64 test volume, every brain voxel, GTX 1650; NB and kira3_fix timed with the same code, results/lite2d_nb_3seed/bh_timing_nb.json, 2026-12-17; "
+          "lite2d_3, DNN-H, NLLS-3 and Bayes from results/bench_h/timing.json, 2026-12-16). The NB vs lite2d_3 inference gap comes from two separate "
+          "timing runs and is not a measured model difference: timed in the same run on the real volumes the two take the same time (GPU 0.47–0.49 vs "
+          "0.48–0.50 s per volume; results/realdata/seg2/nb_tables.md). DNN-H training: total for its two networks (47 epochs).", "",
           "## 2. SNR table (Bench-H voxel subset, test_snr_slab; RMSE)", "",
           "| SNR | CBF NB | CBF lite2d_3 | DNN-H | NLLS-3 | Bayes | ATT NB | ATT lite2d_3 | DNN-H | NLLS-3 | Bayes |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     bh = sim["bench_h"]
@@ -130,8 +132,9 @@ def main():
           "- **GM/WM CBF ratio below the expected 2–3** (about 1.2–1.5 with the seg2 segmentation, every method): partial volume in 1.72 × 1.72 × 4 mm voxels "
           "and the point-spread of the readout mix GM and WM even at pv > 0.7; no partial-volume correction is applied.",
           "- **No ground truth on real data**: agreement with NLLS-4 and the held-out 2.525 s residual are consistency checks, not accuracy.",
-          "- **Noise-free performance depends on the seed** (NB and lite2d_3 CBF / ATT RMSE spread widely across seeds at noise-free; the models are trained "
-          "on noisy data), and both are worse than the references there.",
+          "- **Noise-free performance depends on the seed for lite2d_3** (CBF RMSE 5.12 ± 0.96, ATT 0.275 ± 0.050 on the Bench-H subset; worse than "
+          "DNN-H, NLLS-3 and Bayes there). NB is stable at noise-free (0.80 ± 0.08 / 0.086 ± 0.000) and better than lite2d_3 and DNN-H, but its CBF is "
+          "worse than NLLS-3 (CI lower end +0.00) and not distinguishable from Bayes. Both models are trained on noisy data only.",
           "- Real-data noise (σ) for the held-out residual and SNR (b) comes from background statistics (option A); NB itself does not use it.", ""]
     txt = "\n".join(L)
     (RES / "LITE2D_NB_3SEED_SUMMARY.md").write_text(txt, encoding="utf-8")

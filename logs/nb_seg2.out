@@ -1,0 +1,117 @@
+sub-15 nb sigma ignored bit-exact: {'optionA': True, 'x2': True}
+sub-15 nb_s2 sigma ignored bit-exact: {'optionA': True, 'x2': True}
+sub-15 nb_s3 sigma ignored bit-exact: {'optionA': True, 'x2': True}
+sub-16 nb sigma ignored bit-exact: {'optionA': True, 'x2': True}
+sub-16 nb_s2 sigma ignored bit-exact: {'optionA': True, 'x2': True}
+sub-16 nb_s3 sigma ignored bit-exact: {'optionA': True, 'x2': True}
+sub-17 nb sigma ignored bit-exact: {'optionA': True, 'x2': True}
+sub-17 nb_s2 sigma ignored bit-exact: {'optionA': True, 'x2': True}
+sub-17 nb_s3 sigma ignored bit-exact: {'optionA': True, 'x2': True}
+sub-15 GPU {'LK2D-NB': 0.489, 'lite2d_3': 0.501, 'NLLS-3': 1.3} CPU {'LK2D-NB': 4.5, 'lite2d_3': 4.47, 'NLLS-3': 12.28}
+sub-16 GPU {'LK2D-NB': 0.466, 'lite2d_3': 0.477, 'NLLS-3': 2.523} CPU {'LK2D-NB': 4.14, 'lite2d_3': 4.17, 'NLLS-3': 17.15}
+sub-17 GPU {'LK2D-NB': 0.467, 'lite2d_3': 0.478, 'NLLS-3': 2.523} CPU {'LK2D-NB': 4.21, 'lite2d_3': 4.31, 'NLLS-3': 15.58}
+sub-15 10 {'LK2D-NB': 1.53, 'lite2d_3': 1.56}
+sub-16 10 {'LK2D-NB': 0.87, 'lite2d_3': 0.97}
+sub-17 10 {'LK2D-NB': 1.23, 'lite2d_3': 1.28}
+# LK2D-NB (3 seeds) on the real data, seg2 tissue fractions
+
+Statistics region brain_x = brain & extracted brain (Method A); GM / WM = brain_x & pv > 0.7. NB and lite2d_3 = 3-seed mean maps (per-seed SD in brackets where given); NLLS maps unchanged. Held-out residual in units of ?_2525 (option A; ? is not a model input for NB).
+
+## Tissue statistics
+
+| Subject | Method | GM CBF | WM CBF | GM/WM | GM ATT (s) | WM ATT (s) | CBF implausible | ATT at bounds | flag > 0.5 |
+|---|---|---|---|---|---|---|---|---|---|
+| sub-15 | LK2D-NB | 30.4 (0.03) | 20.3 (0.05) | 1.50 (0.00) | 1.39 (0.02) | 1.54 (0.02) | 0.0000 | 0.0000 | 0.534 |
+| sub-15 | lite2d_3 | 30.5 (0.06) | 20.3 (0.02) | 1.50 (0.00) | 1.40 (0.03) | 1.54 (0.03) | 0.0000 | 0.0000 | 0.530 |
+| sub-15 | NLLS-3 | 30.7 | 20.6 | 1.49 | 1.30 | 1.39 | 0.0000 | 0.0122 | 0.367 |
+| sub-15 | NLLS-4 | 30.6 | 20.5 | 1.49 | 1.33 | 1.46 | 0.0000 | 0.0026 | 0.361 |
+| sub-16 | LK2D-NB | 26.6 (0.37) | 22.0 (0.12) | 1.21 (0.01) | 1.82 (0.04) | 1.78 (0.01) | 0.0000 | 0.0000 | 0.356 |
+| sub-16 | lite2d_3 | 27.5 (0.23) | 22.1 (0.12) | 1.25 (0.00) | 1.84 (0.02) | 1.75 (0.03) | 0.0000 | 0.0000 | 0.361 |
+| sub-16 | NLLS-3 | 27.6 | 22.4 | 1.24 | 1.78 | 1.56 | 0.0000 | 0.0054 | 0.278 |
+| sub-16 | NLLS-4 | 26.0 | 21.8 | 1.19 | 1.78 | 1.61 | 0.0000 | 0.0009 | 0.249 |
+| sub-17 | LK2D-NB | 22.3 (0.13) | 18.0 (0.06) | 1.24 (0.01) | 1.71 (0.02) | 1.94 (0.01) | 0.0000 | 0.0000 | 0.255 |
+| sub-17 | lite2d_3 | 22.8 (0.16) | 18.0 (0.18) | 1.27 (0.00) | 1.72 (0.01) | 1.91 (0.02) | 0.0000 | 0.0000 | 0.272 |
+| sub-17 | NLLS-3 | 22.9 | 18.3 | 1.25 | 1.62 | 1.79 | 0.0000 | 0.0041 | 0.209 |
+| sub-17 | NLLS-4 | 22.8 | 17.8 | 1.28 | 1.67 | 1.80 | 0.0000 | 0.0007 | 0.185 |
+
+## Held-out 2.525 s check (RMSE/?, bias/?, r)
+
+| Subject | Method | GM | WM | brain_x | brain (old region) |
+|---|---|---|---|---|---|
+| sub-15 | LK2D-NB | 2.10 / +0.19 / 0.838 | 2.00 / +0.05 / 0.831 | 2.09 / +0.12 / 0.867 | 1.92 / -0.12 / 0.921 |
+| sub-15 | lite2d_3 | 2.11 / +0.25 / 0.836 | 1.98 / +0.05 / 0.831 | 2.09 / +0.18 / 0.867 | 1.93 / -0.10 / 0.920 |
+| sub-15 | NLLS-3 | 2.17 / +0.36 / 0.830 | 2.07 / +0.20 / 0.815 | 2.15 / +0.30 / 0.861 | 2.11 / +0.44 / 0.904 |
+| sub-15 | NLLS-4 (used 2.525 s) | 1.62 / +0.28 / 0.906 | 1.46 / +0.15 / 0.906 | 1.58 / +0.23 / 0.925 | 1.36 / +0.24 / 0.960 |
+| sub-16 | LK2D-NB | 3.20 / +0.85 / 0.528 | 2.88 / +0.09 / 0.605 | 3.06 / +0.53 / 0.558 | 2.42 / +0.12 / 0.718 |
+| sub-16 | lite2d_3 | 3.39 / +1.10 / 0.502 | 2.98 / +0.13 / 0.575 | 3.21 / +0.71 / 0.529 | 2.51 / +0.24 / 0.705 |
+| sub-16 | NLLS-3 | 3.45 / +1.09 / 0.500 | 3.11 / +0.23 / 0.542 | 3.32 / +0.82 / 0.510 | 2.79 / +0.83 / 0.649 |
+| sub-16 | NLLS-4 (used 2.525 s) | 1.85 / +0.46 / 0.839 | 1.86 / +0.02 / 0.847 | 1.85 / +0.32 / 0.838 | 1.49 / +0.32 / 0.892 |
+| sub-17 | LK2D-NB | 2.16 / -0.33 / 0.808 | 2.08 / +0.38 / 0.699 | 2.17 / -0.10 / 0.791 | 1.81 / -0.07 / 0.850 |
+| sub-17 | lite2d_3 | 2.23 / -0.12 / 0.790 | 2.10 / +0.39 / 0.692 | 2.21 / +0.05 / 0.782 | 1.84 / +0.05 / 0.845 |
+| sub-17 | NLLS-3 | 2.38 / -0.09 / 0.762 | 2.37 / +0.50 / 0.629 | 2.41 / +0.17 / 0.744 | 2.33 / +0.78 / 0.773 |
+| sub-17 | NLLS-4 (used 2.525 s) | 1.43 / -0.13 / 0.920 | 1.33 / +0.22 / 0.884 | 1.41 / +0.02 / 0.917 | 1.20 / +0.30 / 0.941 |
+
+## Agreement with NLLS-4 (brain_x)
+
+| Subject | Method | CBF CCC | CBF mean diff | CBF LoA | ATT CCC | ATT mean diff (s) | ATT LoA (s) |
+|---|---|---|---|---|---|---|---|
+| sub-15 | LK2D-NB | 0.980 | -0.23 | [-3.3, 2.8] | 0.554 | +0.069 | [-0.76, 0.90] |
+| sub-15 | lite2d_3 | 0.984 | -0.11 | [-2.9, 2.7] | 0.585 | +0.072 | [-0.73, 0.87] |
+| sub-15 | NLLS-3 | 0.981 | +0.15 | [-2.9, 3.2] | 0.670 | -0.041 | [-0.95, 0.86] |
+| sub-16 | LK2D-NB | 0.831 | +0.29 | [-7.7, 8.2] | 0.708 | +0.086 | [-0.73, 0.90] |
+| sub-16 | lite2d_3 | 0.836 | +0.89 | [-7.1, 8.9] | 0.767 | +0.087 | [-0.65, 0.83] |
+| sub-16 | NLLS-3 | 0.820 | +1.28 | [-7.2, 9.7] | 0.810 | -0.017 | [-0.83, 0.79] |
+| sub-17 | LK2D-NB | 0.909 | -0.40 | [-5.1, 4.3] | 0.702 | +0.075 | [-0.65, 0.80] |
+| sub-17 | lite2d_3 | 0.934 | -0.03 | [-4.1, 4.0] | 0.761 | +0.071 | [-0.59, 0.73] |
+| sub-17 | NLLS-3 | 0.914 | +0.29 | [-4.5, 5.0] | 0.802 | -0.032 | [-0.77, 0.71] |
+
+## Seed variability (SD across the 3 seeds; voxel-wise SD = median over brain_x)
+
+| Subject | Model | SD GM CBF | SD WM CBF | SD GM ATT | SD WM ATT | SD held-out | median voxel SD CBF | median voxel SD ATT |
+|---|---|---|---|---|---|---|---|---|
+| sub-15 | LK2D-NB | 0.03 | 0.05 | 0.016 | 0.018 | 0.011 | 0.13 | 0.026 |
+| sub-15 | lite2d_3 | 0.06 | 0.02 | 0.032 | 0.032 | 0.007 | 0.13 | 0.035 |
+| sub-16 | LK2D-NB | 0.37 | 0.12 | 0.036 | 0.014 | 0.058 | 0.34 | 0.042 |
+| sub-16 | lite2d_3 | 0.23 | 0.12 | 0.017 | 0.027 | 0.059 | 0.30 | 0.036 |
+| sub-17 | LK2D-NB | 0.13 | 0.06 | 0.021 | 0.007 | 0.023 | 0.21 | 0.030 |
+| sub-17 | lite2d_3 | 0.16 | 0.18 | 0.014 | 0.016 | 0.038 | 0.20 | 0.028 |
+
+## Timing (s; GPU GTX 1650 3 warm-ups + mean ? SD of 10 runs, NLLS-3 GPU 1 + 3; CPU fp32)
+
+| Subject | brain voxels | NB GPU | lite2d_3 GPU | NLLS-3 GPU | NB CPU | lite2d_3 CPU | NLLS-3 CPU |
+|---|---|---|---|---|---|---|---|
+| sub-15 | 178,519 | 0.489 ? 0.001 | 0.501 ? 0.001 | 1.30 ? 0.02 | 4.50 ? 0.13 | 4.47 ? 0.07 | 12.28 ? 0.53 |
+| sub-16 | 244,774 | 0.466 ? 0.001 | 0.477 ? 0.000 | 2.52 ? 0.01 | 4.14 ? 0.04 | 4.17 ? 0.03 | 17.15 ? 0.36 |
+| sub-17 | 211,874 | 0.467 ? 0.001 | 0.478 ? 0.001 | 2.52 ? 0.02 | 4.21 ? 0.12 | 4.31 ? 0.13 | 15.58 ? 0.33 |
+
+## SNR (b): noise injection (5 draws; change vs each model's own native 3-seed-mean maps; NLLS-3 from snr.json, old region)
+
+| Subject | SNR | Model | CBF RMSE brain_x | CBF bias | ATT RMSE brain_x | ATT bias | CBF RMSE (old brain) | ATT RMSE (old brain) | GM CBF | WM CBF | held-out brain_x |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| sub-15 | 10 | LK2D-NB | 1.53 ? 0.01 | -0.06 | 0.048 ? 0.000 | +0.002 | 4.09 | 0.067 | 30.4 | 20.2 | 2.20 |
+| sub-15 | 10 | lite2d_3 | 1.56 ? 0.01 | -0.17 | 0.062 ? 0.000 | +0.004 | 4.55 | 0.092 | 30.7 | 19.9 | 2.18 |
+| sub-15 | 10 | NLLS-3 (reused) | | +0.90 | | -0.023 | 9.44 | 0.566 | 31.6 | 30.9 | |
+| sub-15 | 20 | all | N/A (native SNR = 19.1) | | | | | | | | |
+| sub-15 | 30 | all | N/A (native SNR = 19.1) | | | | | | | | |
+| sub-15 | 40 | all | N/A (native SNR = 19.1) | | | | | | | | |
+| sub-15 | 50 | all | N/A (native SNR = 19.1) | | | | | | | | |
+| sub-16 | 10 | LK2D-NB | 0.87 ? 0.00 | -0.02 | 0.028 ? 0.000 | +0.000 | 1.57 | 0.028 | 26.6 | 22.0 | 3.07 |
+| sub-16 | 10 | lite2d_3 | 0.97 ? 0.00 | -0.07 | 0.042 ? 0.000 | -0.001 | 1.59 | 0.041 | 27.6 | 22.0 | 3.21 |
+| sub-16 | 10 | NLLS-3 (reused) | | +0.08 | | -0.008 | 4.34 | 0.359 | 26.7 | 32.2 | |
+| sub-16 | 20 | all | N/A (native SNR = 11.4) | | | | | | | | |
+| sub-16 | 30 | all | N/A (native SNR = 11.4) | | | | | | | | |
+| sub-16 | 40 | all | N/A (native SNR = 11.4) | | | | | | | | |
+| sub-16 | 50 | all | N/A (native SNR = 11.4) | | | | | | | | |
+| sub-17 | 10 | LK2D-NB | 1.23 ? 0.01 | -0.00 | 0.055 ? 0.000 | +0.000 | 2.83 | 0.051 | 22.4 | 18.0 | 2.24 |
+| sub-17 | 10 | lite2d_3 | 1.28 ? 0.01 | -0.19 | 0.076 ? 0.000 | +0.001 | 3.17 | 0.079 | 22.9 | 17.8 | 2.23 |
+| sub-17 | 10 | NLLS-3 (reused) | | +0.17 | | -0.042 | 6.72 | 0.475 | 23.3 | 27.7 | |
+| sub-17 | 20 | all | N/A (native SNR = 14.5) | | | | | | | | |
+| sub-17 | 30 | all | N/A (native SNR = 14.5) | | | | | | | | |
+| sub-17 | 40 | all | N/A (native SNR = 14.5) | | | | | | | | |
+| sub-17 | 50 | all | N/A (native SNR = 14.5) | | | | | | | | |
+D:\fiinal year project\s8 work\kira_net\results\realdata\seg2\figures_nb\sub-15_lk2d_nb_3seed.png
+D:\fiinal year project\s8 work\kira_net\results\realdata\seg2\figures_nb\sub-15_side_by_side_slice20.png
+D:\fiinal year project\s8 work\kira_net\results\realdata\seg2\figures_nb\sub-16_lk2d_nb_3seed.png
+D:\fiinal year project\s8 work\kira_net\results\realdata\seg2\figures_nb\sub-16_side_by_side_slice20.png
+D:\fiinal year project\s8 work\kira_net\results\realdata\seg2\figures_nb\sub-17_lk2d_nb_3seed.png
+D:\fiinal year project\s8 work\kira_net\results\realdata\seg2\figures_nb\sub-17_side_by_side_slice20.png

@@ -1,0 +1,2 @@
+NB rule: {"cbf_upper": 0.6212805215743817, "cbf_upper_pct": 14.167941972870429, "cbf_ok": false, "att_upper": 0.005692766078068618, "att_upper_pct": 3.7984723864666243, "att_ok": true, "usable_without_sigma": false} 
+kira3_fix rule: {"cbf_upper": 0.6099390318445413, "cbf_ok": false, "att_upper": 0.015092603531164145, "att_ok": false, "passes": false}
