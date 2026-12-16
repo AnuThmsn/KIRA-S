@@ -1,0 +1,9 @@
+2026-12-16T13:24:45+05:30 waiting for E123 training PID 7920
+2026-12-16T13:32:20+05:30 training exited; ckpt: FINISHED best.pt config.yaml epoch_0060.pt meta.json 
+2026-12-16T13:32:20+05:30 start lite2_val_stats.py E123_point_loss
+2026-12-16T13:32:27+05:30 exit 0 lite2_val_stats.py E123_point_loss
+2026-12-16T13:32:27+05:30 start l2_val_rule.py E123_point_loss
+2026-12-16T13:32:34+05:30 exit 0 l2_val_rule.py E123_point_loss
+2026-12-16T13:32:34+05:30 start lite2_eval.py E123_point_loss
+2026-12-16T13:35:52+05:30 exit 0 lite2_eval.py E123_point_loss
+2026-12-16T13:35:52+05:30 E123 chain complete

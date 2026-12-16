@@ -1,0 +1,9 @@
+{
+  "supervisor_pid": 6576,
+  "started": "2026-12-16T13:09:24",
+  "E123_point_loss": {
+    "state": "running",
+    "retries": 0,
+    "started": "2026-12-16T13:09:24"
+  }
+}

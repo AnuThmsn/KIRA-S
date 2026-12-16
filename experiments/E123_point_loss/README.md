@@ -29,10 +29,19 @@ can only help once E123 fixes the point estimate. Full text: docs/KIRA-Lite_L2_P
 - Unit tests `experiments/litecode/lite2_tests.py` ALL PASS; gates PASS (check_kiras_val, sig_tests, ks_tests, ks_loss_tests, lite_tests).
 
 ## Results
-Pending.
+Trained 2026-12-16 13:09–13:32 (60 epochs, early stop, best epoch 13, 22.4 min). The L2a queue supervisor was
+stopped at ~13:30 for the KIRA-Lite-2D job (docs/KIRA-Lite-2D_Prompt.md); training finished on its own and the val
+statistics, the val rule and the single test ran as a manual chain (logs/E123_finish_manual.log), the same scripts as the queue.
+- **Val rule vs L0 (val_rule.md): NOT KEPT.** SNR 2–5 CBF RMSE +0.177 [+0.141, +0.219] (worse); worse in every bin above
+  SNR 5; ATT overall +0.0009 [+0.0006, +0.0012] (worse).
+- **Test (once; results.md):** test_signal CBF RMSE **5.448** (bias +0.547); vs E78 (seed-matched E78_combined)
+  +0.427 [+0.328, +0.531]; vs old KIRA-S3 +0.225 [+0.151, +0.300]. SNR 2–5: 9.321 (bias +2.36; L0 seed 1 9.13 at the
+  3-seed mean, E78 8.49). ATT RMSE 0.2722 (vs old +0.0005 [-0.0006, +0.0016]). Noise-free CBF RMSE
+  0.293. Parameters 24,861. (L0 seed 1, E120_lite: CBF 5.366.)
 
 ## Conclusion
-Pending.
+The scale-equivariant CBF point loss (λ 0.2, κ 3101.66, δ 1) does not reduce the low-SNR bias: SNR 2–5 bias is +2.27 on val
+(L0 +2.19) and CBF is worse at every SNR. Not kept; by the amended Step 2, **E125 is not trained** (it required E123 to be kept).
 
 ## Notes
 - Order (user): E123 first, then E122, then E124; starts only after the KIRA-Lite seeds queue, KIRA_LITE_SUMMARY.md and the push.
