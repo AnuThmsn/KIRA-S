@@ -1,0 +1,12 @@
+{
+  "supervisor_pid": 5264,
+  "started": "2026-12-16T13:47:43",
+  "lite2d_3_train": {
+    "state": "done",
+    "retries": 0,
+    "started": "2026-12-16T13:47:43",
+    "ended": "2026-12-16T14:33:18"
+  },
+  "queue_state": "complete",
+  "ended": "2026-12-16T14:33:18"
+}

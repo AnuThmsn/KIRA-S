@@ -1,0 +1,240 @@
+seed: 1234
+sim:
+  patch:
+  - 24
+  - 64
+  - 64
+  patch_fallback:
+  - 16
+  - 48
+  - 48
+  voxel_mm: 3.5
+  fine_factor: 4
+  tissue:
+    gm_share:
+    - 0.4
+    - 0.55
+    csf_share:
+    - 0.05
+    - 0.15
+    noise_beta:
+    - 2.2
+    - 3.2
+    edge_prob: 0.6
+    background_m0: 0.03
+  tree:
+    bank_dir: data/tree_bank
+    bank_size: 2000
+    bank_max_mb: 500
+    build_time_limit_s: 0.2
+    n_inlets: 3
+    n_attractors:
+    - 2000
+    - 5000
+    seg_len:
+    - 1.0
+    - 2.0
+    max_iter: 500
+    kill_radius: 1.5
+    v0_cm_s:
+    - 20.0
+    - 40.0
+    v_decay: 0.8
+    inlet_delay:
+    - 0.3
+    - 0.8
+    smooth_sigma: 1.0
+    space_scale:
+    - 0.9
+    - 1.1
+  prior:
+    gm_att_lo:
+    - 0.5
+    - 1.3
+    gm_att_hi:
+    - 1.7
+    - 2.5
+    wm_extra:
+    - 0.2
+    - 0.5
+    att_clip:
+    - 0.3
+    - 3.8
+    cbf_gm:
+    - 40.0
+    - 90.0
+    cbf_wm:
+    - 15.0
+    - 35.0
+    cbf_tex_amp: 0.15
+    cbf_tex_corr_mm:
+    - 5.0
+    - 20.0
+    cbf_clip:
+    - 0.0
+    - 150.0
+  lesions:
+    stenosis:
+      share: 0.25
+      att_add:
+      - 0.5
+      - 1.5
+      cbf_mul:
+      - 0.4
+      - 0.8
+    infarct:
+      share: 0.15
+      n:
+      - 1
+      - 3
+      radius:
+      - 1.5
+      - 4.0
+      cbf_mul:
+      - 0.0
+      - 0.2
+    hyper:
+      share: 0.1
+      n:
+      - 1
+      - 2
+      radius:
+      - 1.5
+      - 4.0
+      cbf_mul:
+      - 1.5
+      - 2.0
+    independent:
+      share: 0.1
+      voxel_share: 0.3
+  robust:
+    share: 0.2
+    disp_k:
+    - 1.0
+    - 5.0
+    disp_theta:
+    - 0.05
+    - 0.3
+    abv:
+    - 0.0
+    - 0.015
+    att_a_frac:
+    - 0.5
+    - 0.8
+  noise:
+    bs:
+    - 0.85
+    - 0.98
+    snr:
+    - 3.0
+    - 30.0
+    gain_a:
+    - 0.0
+    - 1.5
+    n_avg:
+    - 1
+    - 8
+    m0_gm: 0.86
+    m0_wm: 0.72
+    m0_csf: 1.0
+    m0_scale:
+    - 500.0
+    - 3000.0
+  hard:
+    snr:
+    - 3.0
+    - 6.0
+    gm_att_lo:
+    - 1.3
+    - 1.8
+    gm_att_hi:
+    - 2.3
+    - 2.5
+eval_sets:
+  dir: data/eval
+  chunk: 10
+  n_avg: 4
+  val:
+    n: 64
+    seed: 9001
+  test_main:
+    n: 300
+    seed: 9002
+    snr:
+    - 3
+    - 5
+    - 10
+    - 15
+    - 20
+    - 30
+  test_shift:
+    n: 100
+    seed: 9003
+    snr:
+    - 2.0
+    - 30.0
+    disp_theta:
+    - 0.05
+    - 0.5
+    abv:
+    - 0.0
+    - 0.03
+  calib:
+    n: 100
+    seed: 9004
+  test_unseen:
+    n: 100
+    seed: 9005
+train:
+  name: lite2d_3
+  model: kira
+  plds: pld3
+  patch:
+  - 6
+  - 48
+  - 48
+  epoch_patches: 4500
+  budget: 40000
+  early_stop_after: 25000
+  batch: 8
+  accum: 1
+  lr: 0.002
+  weight_decay: 0.0001
+  warmup_steps: 1000
+  lr_floor: 0.02
+  clip: 1.0
+  amp: true
+  patience: 3
+  curriculum:
+    a: 0.15
+    b: 0.55
+    c: 0.3
+  lam:
+    router: 0.2
+    resynth: 0.5
+    resid: 0.0
+    grad: 0.1
+    distill: 0.5
+    distill_sd: 0.15
+  smoke_patches: 64
+  warmup_frac: 0.05
+  robust_share: 0.0
+  resynth_plds: acquired_plus_dense_from_first
+  edge_axes:
+  - 2
+  - 3
+arch:
+  residual_basis: false
+  lite2d: true
+  c: 32
+  blocks: 3
+  mlp_ratio: 2
+  m3_k: 7
+  cbf_ch: 12
+  g_hidden: 48
+  r_hidden: 16
+  att_hidden: 32
+  film_hidden: 16
+  var_hidden: 16
+  d: 24
+  attn: bcast

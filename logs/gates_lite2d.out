@@ -1,0 +1,128 @@
+  permutation: max abs diff 6.87e-05, CBF rel 1.05e-06
+  scale c=0.5: CBF rel err 1.07e-06; max rel change of invariants 0.00e+00
+  scale c=2.0: CBF rel err 1.06e-06; max rel change of invariants 0.00e+00
+  scale c=10.0: CBF rel err 1.10e-06; max rel change of invariants 3.65e-05
+  K=3, K=6 run; mixed batch vs K=3 alone: max diff 7.15e-07, CBF rel 5.94e-07
+  all-zero patch: non-finite outputs: none
+  2-D slice permutation: max abs diff 0.00e+00, CBF rel 0.00e+00 (3-D control: 1.97e-01)
+  parameters: {'M1': 20288, 'FiLM': 14748, 'M3': 68736, 'M4': 9948, 'M5': 13555, 'M6': 2212, 'total': 129487}
+ALL MODEL TESTS PASSED
+  closed form vs NumPy: max abs err / max signal = 2.90e-16
+  case formulas vs single expression: max rel err 3.17e-16; counts {'before': 2320, 'inflow': 3882, 'after': 3798}
+  after arrival: max |dM/dATT| = 1.39e-17
+  gradcheck w.r.t. CBF and ATT (plain and dispersed, inflow and after-arrival): passed
+  theta->0 vs plain: conv1d 9.34e-06, closed form 2.57e-06; closed form vs conv1d (theta 0.05-0.5): 7.07e-05
+  wrote D:\fiinal year project\s8 work\kira_net\results\physics_curves.png
+ALL PHYSICS TESTS PASSED
+  CCC hand example: 0.785714; function 0.785714; from sufficient stats 0.785714
+  TOST sanity: passed
+ALL METRIC TESTS PASSED
+  analytic Jacobian vs autograd: 6.94e-18
+  noiseless 6-PLD fit: max CBF rel err 6.98e-07, max ATT err (ATT > w1) 3.58e-07
+ALL LM TESTS PASSED
+{"run": "kiras3", "best_epoch": 53, "logged": {"val_loss": -1.3522, "val_mae_cbf": 3.018, "val_mae_att": 0.1882}, "now": {"val_loss": -1.35208, "val_mae_cbf": 3.01803, "val_mae_att": 0.18816}, "match": true}
+{"run": "kiras6", "best_epoch": 48, "logged": {"val_loss": -2.6348, "val_mae_cbf": 2.407, "val_mae_att": 0.08845}, "now": {"val_loss": -2.63467, "val_mae_cbf": 2.40709, "val_mae_att": 0.08845}, "match": true}
+PASS
+{
+ "perm_K6_cbf_rel": 1.0527730864851037e-06,
+ "perm_K6_att_abs": 4.76837158203125e-07,
+ "scale_K6_cbf_rel": 1.300334588449914e-06,
+ "scale_K6_att_abs": 4.76837158203125e-07,
+ "perm_K3_cbf_rel": 1.0256646874040598e-06,
+ "perm_K3_att_abs": 7.152557373046875e-07,
+ "scale_K3_cbf_rel": 1.1203200074305641e-06,
+ "scale_K3_att_abs": 4.76837158203125e-07,
+ "mask_K3_vs_K6pad_cbf_rel": 1.4671111330244457e-06,
+ "mask_K3_vs_K6pad_att_abs": 7.152557373046875e-07,
+ "noise_free_finite": true,
+ "params_KIRA_S": {
+  "M1": 20288,
+  "trunk": 36096,
+  "M4": 13068,
+  "M5": 10435,
+  "M6": 0,
+  "total": 79887
+ },
+ "params_MLP6": 50818,
+ "params_MLP3": 50434,
+ "pass": true
+}
+kiras3: KiraSX(no switch) vs KiraS max diff 0.00e+00; per-signal n_avg vs scalar 0.00e+00
+kiras6: KiraSX(no switch) vs KiraS max diff 0.00e+00; per-signal n_avg vs scalar 0.00e+00
+E21 {'cbf_in': 'h_desc'}: finite True, params 79503 (-384), params with grad 82/82
+E22 {'cbf_in': 'h_detach'}: finite True, params 78159 (-1728), params with grad 82/82
+E23 {'cbf_in': 'own_trunk'}: finite True, params 114255 (+34368), params with grad 110/110
+E24 {'cbf_in': 'own_branch'}: finite True, params 134543 (+54656), params with grad 138/138
+E25 {'cbf_in': 'raw_branch'}: finite True, params 134543 (+54656), params with grad 134/138
+E31 {'m2': False}: finite True, params 79887 (+0), params with grad 82/82
+E32 {'m1': 'flat'}: finite True, params 68271 (-11616), params with grad 58/58
+E33 {'fourier': False}: finite True, params 78927 (-960), params with grad 82/82
+E34 {'sigma': False}: finite True, params 79887 (+0), params with grad 82/82
+E35 {'trunk': False}: finite True, params 33455 (-46432), params with grad 54/54
+E36 {'single_head': True}: finite True, params 71307 (-8580), params with grad 74/74
+E38 {'r_term': False}: finite True, params 79887 (+0), params with grad 78/82
+E39 {'att_var_prop': False}: finite True, params 79887 (+0), params with grad 82/82
+E42 {'desc': False}: finite True, params 79887 (+0), params with grad 82/82
+E71b {'m2_w': 'equal'}: finite True, params 79887 (+0), params with grad 82/82
+E71c {'pool_feat': True}: finite True, params 79986 (+99), params with grad 82/82
+E73 {'cbf_mix': True}: finite True, params 82514 (+2627), params with grad 86/86
+PASS
+[ok] CRPS single Gaussian vs closed form 0.1862293630 vs 0.1862293630
+[ok] CRPS mixture closed form vs Monte-Carlo (6 random mixtures, R 2-3) max rel diff 1.13e-03
+[ok] CRPS gradcheck 
+[ok] att_nll_ps mean == losses.att_nll 
+[ok] att_nll_ps gradcheck 
+[ok] cbf_mix_nll_ps mean == ks_train.mix_nll 
+[ok] cbf_mix_nll_ps gradcheck 
+[ok] beta-NLL (weight fixed) gradcheck 
+[ok] beta = 0 weight is exactly 1 
+[ok] beta = 0.5 weight = sigma / mean(sigma) 
+[ok] Part-A path (neutral flags) == original loss 28.9160976 vs 28.9160976
+[ok] Part-A path (neutral flags) == original gradients max |dgrad| 0.00e+00
+[ok]   term att_nll identical 0.78907
+[ok]   term cbf_nll identical 5.16968
+[ok]   term lin_cbf identical 0.118484
+[ok]   term router identical 0.856968
+[ok]   term resynth identical 227.836
+[ok] split_mv: outputs unchanged max diff 0.00e+00
+[ok] split: NLL (means detached) -> zero grad on r and g output layers 
+[ok] split: NLL -> nonzero grad on the CBF variance head 
+[ok] split: MSE -> zero grad on the CBF variance head 
+[ok] split: MSE -> nonzero grad on g 
+[ok] ks_loss {'split_mv': True}: finite loss and grads loss 55.0947 terms ['att_mse', 'att_nll', 'cbf_mse', 'cbf_nll', 'lin_cbf', 'resynth', 'router']
+[ok] ks_loss {'crps': True}: finite loss and grads loss 28.9636 terms ['att_nll', 'cbf_nll', 'lin_cbf', 'resynth', 'router']
+[ok] ks_loss {'beta_nll': 0.5}: finite loss and grads loss 34.1643 terms ['att_nll', 'cbf_nll', 'lin_cbf', 'resynth', 'router']
+[ok] ks_loss {'snr_balance': True}: finite loss and grads loss 52.9489 terms ['att_nll', 'cbf_nll', 'lin_cbf', 'resynth', 'router']
+[ok] ks_loss {'split_mv': True, 'beta_nll': 0.5}: finite loss and grads loss 33.0355 terms ['att_mse', 'att_nll', 'cbf_mse', 'cbf_nll', 'lin_cbf', 'resynth', 'router']
+[ok] SNR decade masses sum to 1 masses [0.4259, 0.4953, 0.0788], weights [0.7827, 0.6729, 4.2309]
+[ok] E[w] = 1 on drawn training batches mean 0.9991
+[ok] w constant within a decade, inf in the top decade [0.7827, 0.7827, 0.6729, 0.6729, 4.2309, 4.2309]
+PASS
+PASS  1 PLD-permutation invariance max rel 9.25e-13
+PASS  2 CBF scale equivariance max rel 2.11e-07
+PASS  2 ATT / variance scale invariance max rel 6.40e-09
+PASS  3 K=3 vs masked K=6 max rel 7.22e-13
+      normal: loss 33.2386 outputs finite True grads finite True
+      sig0: loss 24.2455 outputs finite True grads finite True
+      sig1e9: loss 25.8707 outputs finite True grads finite True
+      y0: loss 1928025.8750 outputs finite True grads finite True
+      floored: loss 26.3317 outputs finite True grads finite True
+PASS  4 forward / backward finite (incl. sigma_hat -> 0, y -> 0) 
+PASS  5 ATT mixture NLL vs scipy max abs 5.3e-16
+PASS  5 att_nll / lcbf_nll vs scipy (targets cast to fp32), density integrates to 1 8.2e-07 8.9e-07 integral 1.00000000
+PASS  5 gradchecks (NLL, KL) and KL vs Monte-Carlo KL 0.29032 MC 0.29041
+PASS  params <= 25k {'encoder': 6504, 'film': 3296, 'trunk': 10848, 'att_head': 1865, 'cbf_g': 2341, 'r': 7, 'aux_train_only': 49, 'total': 24910, 'inference': 24861}
+ALL PASS
+PASS  1 KiraLite2(log) == KiraLite max abs diff 0.0e+00
+PASS  2 log1p permutation invariance max rel 2.35e-13
+PASS  2 log1p K=3 vs masked K=6 max rel 2.36e-13
+      log1p CBF scale-equivariance error (expected, by design): c=3.7: max rel 3.165e-03, median 5.797e-04; c=0.21: max rel 2.816e-02, median 1.976e-03; c=40.0: max rel 5.707e-03, median 7.898e-04
+PASS  2 log1p ATT scale invariance (exact) max rel 7.78e-09
+PASS  2 log1p forward / backward finite (incl. sigma_hat -> 0) 
+PASS  2 log(CBF + 1) NLL vs scipy (target cast to fp32) max abs 3.0e-06
+PASS  3 lite2 loss (no options) == lite_train loss and gradients max diff 0.0e+00
+PASS  4 E123 point loss scale-equivariant max rel 2.23e-06 (fp32)
+PASS  4 E123 loss finite loss 30.3057, mean point term 2.1671
+PASS  5 E122 gate weights [0.0, 1.0, 1.0, 1.0, 0.5, 0.0, 0.0, 0.0]
+PASS  6 params unchanged {'encoder': 6504, 'film': 3296, 'trunk': 10848, 'att_head': 1865, 'cbf_g': 2341, 'r': 7, 'aux_train_only': 49, 'total': 24910, 'inference': 24861}
+ALL PASS

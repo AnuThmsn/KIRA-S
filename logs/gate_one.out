@@ -1,0 +1,13 @@
+PASS  1 KiraLite2(log) == KiraLite max abs diff 0.0e+00
+PASS  2 log1p permutation invariance max rel 2.35e-13
+PASS  2 log1p K=3 vs masked K=6 max rel 2.36e-13
+      log1p CBF scale-equivariance error (expected, by design): c=3.7: max rel 3.165e-03, median 5.797e-04; c=0.21: max rel 2.816e-02, median 1.976e-03; c=40.0: max rel 5.707e-03, median 7.898e-04
+PASS  2 log1p ATT scale invariance (exact) max rel 7.78e-09
+PASS  2 log1p forward / backward finite (incl. sigma_hat -> 0) 
+PASS  2 log(CBF + 1) NLL vs scipy (target cast to fp32) max abs 3.0e-06
+PASS  3 lite2 loss (no options) == lite_train loss and gradients max diff 0.0e+00
+PASS  4 E123 point loss scale-equivariant max rel 2.23e-06 (fp32)
+PASS  4 E123 loss finite loss 30.3057, mean point term 2.1671
+PASS  5 E122 gate weights [0.0, 1.0, 1.0, 1.0, 0.5, 0.0, 0.0, 0.0]
+PASS  6 params unchanged {'encoder': 6504, 'film': 3296, 'trunk': 10848, 'att_head': 1865, 'cbf_g': 2341, 'r': 7, 'aux_train_only': 49, 'total': 24910, 'inference': 24861}
+ALL PASS
