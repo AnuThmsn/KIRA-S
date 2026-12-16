@@ -89,5 +89,27 @@ For both methods and every subject, the report gives:
 - A before/after table, old segmentation vs new, per subject and method: GM CBF, WM CBF, GM/WM ratio and the held-out
   residual.
 
+## Amendment 1 (2026-12-16, after Method B and the first Method A run on sub-15; before any CBF or ATT statistic)
+**Observation.** The mean M0 has no usable GM/WM/CSF contrast.
+- Method B's three classes came out as "whole brain" (named CSF), a thin rim (named GM) and the scalp (named WM). Its QC
+  is qc/qc_B_*.png.
+- In Method A on sub-15, the mean M0 over the voxels of each Atropos class was 2448 / 2376 / 2305. Restricted to pure ASL
+  voxels (class fraction > 0.8) it was 2495 / 2391 / 2396, a spread under 5 %.
+- Naming by M0 put the label "CSF" on deep white matter (154 mL of pure voxels in a 980 mL brain) and "WM" on the ventricles
+  (QC qc/qc_A_sub-15.png). The M0 order rule above is therefore unusable. So is 1a's plan to take CSF/GM/WM regions from
+  Method B.
+
+**Amended rules** (they use geometry and Structural intensity only, never perfusion):
+- **GM** = the Atropos class with the largest share of the outer 3 mm shell of the extracted brain (the cortical ribbon).
+- **Contrast** (1a) is set by GM's intensity rank in the N4 Structural:
+  - GM brightest → **FLAIR**: CSF is the darkest class, WM the middle one;
+  - GM darkest → impossible for T1, T2 or FLAIR; reported, and Method A fails QC;
+  - GM in the middle → T1 if the header TE < 30 ms (WM brightest, CSF darkest), otherwise T2 (CSF brightest, WM darkest).
+- 1a reports the Structural median intensity of each named class (hard labels), the shell shares and the header TE.
+- Everything else in Method A is unchanged: N4, the rigid MI registration, brain extraction, Atropos settings including the
+  M0 channel, and the projection to ASL.
+- The pre-registered choice (1c) is unchanged.
+- Method B stays as pre-registered and is reported as run.
+
 ## Results
 Filled in after the runs, below this line.
