@@ -26,4 +26,19 @@ The user asked on 2026-12-17 to "train the model that provided the open output f
 - **Caveat:** this is one seed. The 3-seed spread of lite2d_3 (CBF RMSE SD 0.03 on test_main; 0.96 at noise-free) is reported next to the difference. A difference smaller than that spread is not claimed as a training-length effect.
 
 ## Results
-Filled in after training (and testing, if asked).
+### Training (2026-12-17 04:28–06:38, GTX 1650)
+
+- **Run:** all 20 epochs, 89,920 fresh patches, exit 0. Total 129.6 min, 6.48 min per epoch; the epochs were slower than lite2d_3's 5.68.
+- **Early stopping never triggered.** Once it was allowed (from epoch 13), val loss improved by at least 0.5 % at epochs 13, 15, 17, 18 and 19.
+- **Best checkpoint: epoch 19** (val loss −1.054); `best.pt` is that checkpoint. Epoch 20 (−1.057) was only 0.3 % better, below the 0.5 % threshold, so it was not kept as best.
+
+### Validation set (the same set for both runs; not a test result)
+
+| Run | Best epoch | Val loss | Val CBF MAE | Val ATT MAE (s) |
+|---|---|---|---|---|
+| lite2d_3 (8 epochs) | 8 | −0.779 | 2.600 | 0.0996 |
+| lite2d_3_e20 (20 epochs) | 19 | −1.054 | 2.482 | 0.0896 |
+
+These are the validation numbers used to choose the checkpoint, so they are biased in favour of each run's own best epoch. This README does not claim an improvement on them; any claim waits for the single test described above.
+
+Per-epoch values: logs/lite2d_3_e20.log.
