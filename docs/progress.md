@@ -459,3 +459,12 @@ then D2 (E127), then KIRA_LITE_L3_SUMMARY.
 - kim_paper3_s1 crashed at step 757 (fp16 overflow of the raw ATT-ms output outside the brain -> NaN via inf * 0 in the masked
   loss -> train.py skipped the batch -> GradScaler assertion with accum 1). Fix: Kim forward in fp32, loss masked with torch.where.
   First attempt renamed *_INCOMPLETE_20261225_2315 (kept). README amendment 1. Driver restarted.
+
+## 2026-12-26 01:15 — kim-compare Steps C/D done (8-epoch budget) — now DEVELOPMENT results
+- Trained kim_paper3_s1 (raw), kim_paper3_scaled_s1/s2/s3; all stall/dead-ReLU checks ok, no restarts. Variant chosen on
+  validation: scaled (norm RMSE 0.13674 vs raw 0.17009). All tested once on test_main / test_snr_slab / Bench-H subset.
+- test_main, NB − Kim (3 seeds): CBF RMSE −0.576 [−0.913, −0.231], ATT −0.0577 [−0.0642, −0.0514] -> NB better on both.
+  Kim better at SNR 3 for CBF (+0.740 [+0.309, +1.173]), in ATT bands A/B for CBF, les_none for CBF, and les_infarct for ATT.
+- Shared timing: NB 74.4 ms/volume, Kim 5.3, lite2d_3 76.5 (GTX 1650, AMP). Real data sub-15/16/17 done (realdata.md, figures).
+- A new brief (publication-grade plan) arrived and replaces Steps B–E: these results are kept as development results
+  (INVENTORY.md, DEV_8EPOCH_TABLES.md); test_main / test_snr_slab / Bench-H are now development sets with no selection on them.

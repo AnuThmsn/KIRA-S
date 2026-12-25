@@ -1,0 +1,24 @@
+kim_paper3_scaled_s2 test_main 100/300 (17 s)
+kim_paper3_scaled_s2 test_main 200/300 (31 s)
+kim_paper3_scaled_s2 test_main 300/300 (46 s)
+{
+ "run": "kim_paper3_scaled_s2",
+ "patches": 300,
+ "zero_outputs_test_main": {
+  "cbf": 0.00017427874958982265,
+  "att": 0.0,
+  "n_brain_voxels": 23462413
+ },
+ "uncertainty": "no uncertainty output",
+ "timing_this_session": {
+  "s_per_volume": 0.008853564999299124,
+  "volume": [
+   24,
+   64,
+   64
+  ],
+  "peak_vram_gb": 0.430745088
+ },
+ "params": 14132,
+ "eval_time_s": 62.20491433143616
+}

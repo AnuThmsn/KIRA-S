@@ -1,0 +1,23 @@
+2026-12-25T23:06:25 driver start
+2026-12-25T23:09:59 kim_paper3_s1 check at epoch 1: ok [] zero CBF 0.0000 ATT 0.0000
+2026-12-25T23:11:16 kim_paper3_s1_train: exit 1 (attempt 1); retry in 30 s
+2026-12-25T23:13:05 kim_paper3_s1_train: exit 1 (attempt 2); retry in 30 s
+2026-12-25T23:15:50 driver start
+2026-12-25T23:19:10 kim_paper3_s1 check at epoch 1: ok [] zero CBF 0.0000 ATT 0.0000
+2026-12-25T23:25:43 kim_paper3_s1 check at epoch 3: ok [] zero CBF 0.0000 ATT 0.0000
+2026-12-25T23:42:06 kim_paper3_s1 check at epoch 8: ok [] zero CBF 0.0000 ATT 0.0000
+2026-12-25T23:45:44 kim_paper3_scaled_s1 check at epoch 1: ok [] zero CBF 0.0002 ATT 0.0000
+2026-12-25T23:52:50 kim_paper3_scaled_s1 check at epoch 3: ok [] zero CBF 0.0000 ATT 0.0000
+2026-12-26T00:11:05 kim_paper3_scaled_s1 check at epoch 8: ok [] zero CBF 0.0001 ATT 0.0000
+2026-12-26T00:11:23 variant choice (validation): kim_paper3_scaled ({'kim_paper3_s1': 0.17009, 'kim_paper3_scaled_s1': 0.13674})
+2026-12-26T00:15:33 kim_paper3_scaled_s2 check at epoch 1: ok [] zero CBF 0.0003 ATT 0.0000
+2026-12-26T00:23:29 kim_paper3_scaled_s2 check at epoch 3: ok [] zero CBF 0.0000 ATT 0.0000
+2026-12-26T00:41:50 kim_paper3_scaled_s2 check at epoch 8: ok [] zero CBF 0.0002 ATT 0.0000
+2026-12-26T00:45:14 kim_paper3_scaled_s3 check at epoch 1: ok [] zero CBF 0.0004 ATT 0.0000
+2026-12-26T00:51:52 kim_paper3_scaled_s3 check at epoch 3: ok [] zero CBF 0.0000 ATT 0.0000
+2026-12-26T01:08:03 kim_paper3_scaled_s3 check at epoch 8: ok [] zero CBF 0.0001 ATT 0.0000
+2026-12-26T01:09:22 kim_paper3_s1 tested
+2026-12-26T01:10:33 kim_paper3_scaled_s1 tested
+2026-12-26T01:11:45 kim_paper3_scaled_s2 tested
+2026-12-26T01:12:56 kim_paper3_scaled_s3 tested
+2026-12-26T01:12:56 driver done: finals ['kim_paper3_s1', 'kim_paper3_scaled_s1', 'kim_paper3_scaled_s2', 'kim_paper3_scaled_s3']

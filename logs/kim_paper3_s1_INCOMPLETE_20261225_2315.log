@@ -1,0 +1,20 @@
+2026-12-25 23:06:33,977 run kim_paper3_s1: plds [1.525, 2.025, 3.025], patch [6, 48, 48], batch 8 x accum 1, epoch 4500 patches, budget 40000, early stop allowed after 25000, params 14132
+2026-12-25 23:07:08,719 step 100 patches 800 phase A loss 1720.9143 lr 4.04e-04 RAM 1.77 GB VRAM 0.23 GB
+2026-12-25 23:07:41,941 step 200 patches 1600 phase A loss 1692.6438 lr 8.04e-04 RAM 1.77 GB VRAM 0.23 GB
+2026-12-25 23:08:14,586 step 300 patches 2400 phase A loss 1498.5851 lr 1.00e-03 RAM 1.77 GB VRAM 0.23 GB
+2026-12-25 23:08:47,620 step 400 patches 3200 phase A loss 1253.9457 lr 9.98e-04 RAM 1.77 GB VRAM 0.23 GB
+2026-12-25 23:09:19,701 step 500 patches 4000 phase A loss 1079.9934 lr 9.93e-04 RAM 1.58 GB VRAM 0.23 GB
+2026-12-25 23:09:47,375 EPOCH epoch=1 patches=4496 phase=A lr=0.0009894 time_s=193.4 train_time_s=186.7 val_time_s=6.686 c_free_gb=19.73 d_free_gb=50.1 ram_gb=1.584 vram_gb=0.2286 train_att=978.2 train_cbf=18.18 train_loss=996.4 val_loss=468.5 val_mae_cbf=9.6 val_mae_att=0.3647
+2026-12-25 23:10:09,464 resumed from epoch_0001.pt: epoch 1, patches 4496
+2026-12-25 23:10:09,543 run kim_paper3_s1: plds [1.525, 2.025, 3.025], patch [6, 48, 48], batch 8 x accum 1, epoch 4500 patches, budget 40000, early stop allowed after 25000, params 14132
+2026-12-25 23:10:24,224 step 600 patches 4800 phase A loss 328.1931 lr 9.87e-04 RAM 1.77 GB VRAM 0.23 GB
+2026-12-25 23:10:56,673 step 700 patches 5600 phase A loss 315.9793 lr 9.78e-04 RAM 1.77 GB VRAM 0.23 GB
+2026-12-25 23:11:15,620 non-finite loss at step 757; skipping batch
+2026-12-25 23:11:55,886 resumed from epoch_0001.pt: epoch 1, patches 4496
+2026-12-25 23:11:55,963 run kim_paper3_s1: plds [1.525, 2.025, 3.025], patch [6, 48, 48], batch 8 x accum 1, epoch 4500 patches, budget 40000, early stop allowed after 25000, params 14132
+2026-12-25 23:12:10,711 step 600 patches 4800 phase A loss 328.1247 lr 9.87e-04 RAM 1.77 GB VRAM 0.23 GB
+2026-12-25 23:12:45,038 step 700 patches 5600 phase A loss 313.8130 lr 9.78e-04 RAM 1.77 GB VRAM 0.23 GB
+2026-12-25 23:13:04,458 non-finite loss at step 757; skipping batch
+2026-12-25 23:13:44,836 resumed from epoch_0001.pt: epoch 1, patches 4496
+2026-12-25 23:13:44,912 run kim_paper3_s1: plds [1.525, 2.025, 3.025], patch [6, 48, 48], batch 8 x accum 1, epoch 4500 patches, budget 40000, early stop allowed after 25000, params 14132
+2026-12-25 23:13:59,349 step 600 patches 4800 phase A loss 328.1927 lr 9.87e-04 RAM 1.77 GB VRAM 0.23 GB

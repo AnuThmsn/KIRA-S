@@ -1,0 +1,22 @@
+{
+ "rule": "mean normalised RMSE = (CBF RMSE / 60 + ATT RMSE[s] / 1.5) / 2, all validation brain voxels, best.pt",
+ "runs": {
+  "kim_paper3_s1": {
+   "n_voxels": 5013395,
+   "zero_cbf": 3.989312631460318e-07,
+   "zero_att": 0.0,
+   "rmse_cbf": 8.029281655624466,
+   "rmse_att": 0.30954765325448,
+   "norm_rmse": 0.1700932315483639
+  },
+  "kim_paper3_scaled_s1": {
+   "n_voxels": 5013395,
+   "zero_cbf": 0.00011748525699650636,
+   "zero_att": 0.0,
+   "rmse_cbf": 6.195344303647648,
+   "rmse_att": 0.2553479227686373,
+   "norm_rmse": 0.13674384345327617
+  }
+ },
+ "chosen": "kim_paper3_scaled_s1"
+}

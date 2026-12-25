@@ -1,0 +1,16 @@
+{
+ "run": "kim_paper3_scaled_s3",
+ "checkpoint": "epoch_0001.pt",
+ "epoch": 1,
+ "val_loss_history": [
+  0.24857532139867544
+ ],
+ "verdict": "ok",
+ "reasons": [],
+ "n_voxels": 5013395,
+ "zero_cbf": 0.0003863649283569318,
+ "zero_att": 1.994656315730159e-07,
+ "rmse_cbf": 9.005250364074058,
+ "rmse_att": 0.3447289725842133,
+ "norm_rmse": 0.18995341056202159
+}

@@ -1,0 +1,35 @@
+{
+ "sub-15": {
+  "zero_share_brain_mean_over_seeds": {
+   "cbf": 0.0,
+   "att": 0.0
+  },
+  "runs": [
+   "kim_paper3_scaled_s1",
+   "kim_paper3_scaled_s2",
+   "kim_paper3_scaled_s3"
+  ]
+ },
+ "sub-16": {
+  "zero_share_brain_mean_over_seeds": {
+   "cbf": 0.0,
+   "att": 0.0
+  },
+  "runs": [
+   "kim_paper3_scaled_s1",
+   "kim_paper3_scaled_s2",
+   "kim_paper3_scaled_s3"
+  ]
+ },
+ "sub-17": {
+  "zero_share_brain_mean_over_seeds": {
+   "cbf": 0.0,
+   "att": 0.0
+  },
+  "runs": [
+   "kim_paper3_scaled_s1",
+   "kim_paper3_scaled_s2",
+   "kim_paper3_scaled_s3"
+  ]
+ }
+}

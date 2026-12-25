@@ -1,0 +1,21 @@
+{
+ "run": "kim_paper3_scaled_s1",
+ "patches": 300,
+ "zero_outputs_test_main": {
+  "cbf": 9.922253094769067e-05,
+  "att": 0.0,
+  "n_brain_voxels": 23462413
+ },
+ "uncertainty": "no uncertainty output",
+ "timing_this_session": {
+  "s_per_volume": 0.009952000000339467,
+  "volume": [
+   24,
+   64,
+   64
+  ],
+  "peak_vram_gb": 0.430745088
+ },
+ "params": 14132,
+ "eval_time_s": 60.916582107543945
+}

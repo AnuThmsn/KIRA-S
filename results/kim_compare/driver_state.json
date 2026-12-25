@@ -1,0 +1,23 @@
+{
+ "final": {
+  "kim_paper3_s1": "kim_paper3_s1",
+  "kim_paper3_scaled_s1": "kim_paper3_scaled_s1",
+  "kim_paper3_scaled_s2": "kim_paper3_scaled_s2",
+  "kim_paper3_scaled_s3": "kim_paper3_scaled_s3"
+ },
+ "verdicts": {
+  "kim_paper3_s1": "ok",
+  "kim_paper3_scaled_s1": "ok",
+  "kim_paper3_scaled_s2": "ok",
+  "kim_paper3_scaled_s3": "ok"
+ },
+ "chosen_run_s1": "kim_paper3_scaled_s1",
+ "chosen": "kim_paper3_scaled",
+ "finals": [
+  "kim_paper3_s1",
+  "kim_paper3_scaled_s1",
+  "kim_paper3_scaled_s2",
+  "kim_paper3_scaled_s3"
+ ],
+ "done": true
+}
