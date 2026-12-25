@@ -431,3 +431,10 @@ then D2 (E127), then KIRA_LITE_L3_SUMMARY.
   LK2D FAILS. Inference 0.076 vs 0.178 s/volume. results/LITE2D_SUMMARY.md/.json, results/lite2d_3/tables.md.
   lite2d_report.py's final console print hit cp1252 on a Unicode char after writing its files (outputs complete).
   Next: user to choose kira3_2d, lite2d_3 seeds 2-3, or resume L2.
+
+## 2026-12-25 ~22:40 — Kim 2023 H-CNN comparison (kim-compare): Step −1, jobs paused
+- Ablation queues stopped at user request (abl_rest 8380, abl_evals 2156, abl_heads3 training 13468); abl_heads3 resumes from
+  epoch_0005.pt. ADNI job and compare6 complete, nothing running. GPU idle. Details + resume commands: docs/PAUSED_JOBS.md.
+- Worktree D:\fiinal year project\s8 work\kira_net_kim_wt, branch kim-compare from lite2d (d2c37fa). Data / outputs resolve to
+  kira_net\ through envguard (KIRA_ROOT fixed); kim_compare code, configs and result summaries are committed from the worktree.
+- Disk at start: C: 18.99 GB free (stop if it falls below 18.49), D: 47 GB free (stop below 20 GB).
