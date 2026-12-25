@@ -1,0 +1,29 @@
+# kim_paper3_scaled_s2 (kim-compare brief, user 2026-12-25): Kim 2023 H-CNN, faithful (code/kim_compare/kim_hcnn.py :: KimHCNNPaper), variant scaled.
+# train: block = lite2d_nb_3.yaml (same simulator, slabs, curriculum, budget, early stopping, batch, LR schedule shape, seed set);
+# only the model, its loss and its optimiser (Adam lr 1e-3, no weight decay) change. results/kim_compare/README.md.
+# Train with: python code/kim_compare/train_kim.py configs/kim_compare/kim_paper3_scaled_s2.yaml
+train:
+  name: kim_paper3_scaled_s2
+  model: kim_paper
+  plds: pld3
+  patch: [6, 48, 48]
+  budget: 40000                # up to 40,000 fresh slabs: 8 whole epochs of 4,496 = 35,968
+  epoch_patches: 4500
+  early_stop_after: 25000
+  patience: 3
+  batch: 8
+  accum: 1
+  warmup_frac: 0.05
+  robust_share: 0.0
+  lr: 1.0e-3                   # official code: Adam(lr 1e-3, betas 0.9/0.999, eps 1e-8)
+  weight_decay: 0.0            # AdamW with weight decay 0 = Adam
+  lam: {resid: 0.0}
+  resynth_plds: acquired_plus_dense_from_first
+  edge_axes: [2, 3]
+arch:
+  kim_paper: true
+  kim_target: scaled            # raw: ATT ms + CBF mL/100 g/min (official); scaled: CBF/60, ATT[s]/1.5
+  kim_whiten_mean: 0.0033003141284934983       # A3: results/kim_compare/train_stats.json
+  kim_att_limit_s: 3.025       # A2: training mask brain & ATT < 3.025 s
+  kim_bias_init: null          # addition 2: set only for a stalled-run restart (<run>_bias)
+seed: 4321

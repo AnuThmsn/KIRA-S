@@ -1,0 +1,29 @@
+{
+ "n_slabs": 200,
+ "patch": [
+  6,
+  48,
+  48
+ ],
+ "plds": [
+  1.525,
+  2.025,
+  3.025
+ ],
+ "seed_stream": 77,
+ "att_limit_s": 3.025,
+ "whiten_mean": 0.0033003141284934983,
+ "n_brain_values": 6533610,
+ "n_target_voxels": 2133614,
+ "target_means": {
+  "raw": {
+   "cbf": 38.22797820974178,
+   "att": 1702.6240307525168
+  },
+  "scaled": {
+   "cbf": 0.6371329701623629,
+   "att": 1.1350826871683444
+  }
+ },
+ "note": "ybar is dM normalised by the slab's brain-median M0; / m0rel gives voxel dM/M0 (the model input before whitening)"
+}

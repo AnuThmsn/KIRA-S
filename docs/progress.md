@@ -446,3 +446,11 @@ then D2 (E127), then KIRA_LITE_L3_SUMMARY.
   code/kim_compare/kim_hcnn.py :: KimHCNNPaper (shared trunk, ATT after layer 3, CBF after layer 6, width 45, ReLU outputs,
   Xavier init): 14,132 params at PLD3 (18,992 in the paper configuration). tests_kim.py: all pass.
 - Table, adaptations and assumptions A1-A4: results/kim_compare/STEP_A_FAITHFULNESS.md.
+
+## 2026-12-25 ~23:20 — kim-compare Step B: pre-registration (before any Kim training)
+- User decision: faithful KimHCNNPaper with A1-A4, plus additions 1-4 (raw vs scaled loss variant chosen on validation;
+  dead-ReLU rule with one bias-init restart; A2/A3 as proposed; zero-output shares on test_main).
+- results/kim_compare/README.md (decision rule, statistics, runs), configs/kim_compare/*.yaml (raw + scaled, seeds 1234/4321/5678),
+  train_stats.json: whitening mean c = 0.00330031; target means CBF 38.23, ATT 1702.6 ms.
+- Code: train_kim.py (train.py unchanged; build_model / baselines.loss swapped in process), kim_check.py (stall/divergence
+  checks, validation choice), eval_kim.py (single test), run_kim.py (driver). Smoke test passed (checkpoint deleted).

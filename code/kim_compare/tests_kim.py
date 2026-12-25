@@ -50,7 +50,7 @@ def main():
         mt.cbf_out.bias.fill_(1.0)
     pin = torch.randn(1, 3, 6, 16, 16)
     mt.zero_grad()
-    mt.trunk(pin)[0].sum().backward()
+    mt.trunk(pin)[0].sum().backward()  # trunk()[0] = ATT
     deep = [mt.c4, mt.c5, mt.c6, mt.cbf_out]
     gmax_deep = max(float(p.grad.abs().max()) if p.grad is not None else 0.0 for mod in deep for p in mod.parameters())
     gmax_shallow = max(float(p.grad.abs().max()) for mod in (mt.c1, mt.c2, mt.c3, mt.att_out) for p in mod.parameters())
