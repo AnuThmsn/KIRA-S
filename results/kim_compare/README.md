@@ -83,3 +83,15 @@ lite2d_3 (σ̂ input, 3 seeds) is reported as secondary.
 ## Recorded values (filled before training)
 - whitening mean c = 0.00330031 (mean ΔM/M0 over 6,533,610 brain values of 200 slabs; train_stats.json)
 - training-target means over 2,133,614 training-mask voxels: CBF 38.228 mL/100 g/min, ATT 1702.6 ms (scaled units: 0.6371, 1.1351); used only for a stalled-run restart
+
+## Amendment 1 (2026-12-25 23:15, implementation fix; made before any test result and before any run finished)
+- **What happened:** kim_paper3_s1 crashed at step 757 (epoch 2). Under AMP, the raw ATT output in ms overflowed fp16 (max 65,504) at one voxel outside the brain.
+  - The loss masked by multiplication, and inf × 0 = NaN, so the loss was non-finite.
+  - train.py skipped the batch, and with accum 1 the AMP grad scaler then raised "No inf checks were recorded".
+  - No brain voxel was affected.
+- **Fix** (`kim_hcnn.py`; nothing else changed):
+  - (1) the Kim forward runs in fp32 even under AMP;
+  - (2) the loss excludes masked voxels with `torch.where`.
+  - What the loss measures is unchanged. The outputs are no longer rounded to fp16.
+- **Restart:** the first attempt (1 epoch trained, epoch-1 check "ok") was renamed `checkpoints/kim_paper3_s1_INCOMPLETE_20261225_2315` (logs and check file likewise; kept, not used).
+  - kim_paper3_s1 restarts from scratch with the fixed code. All Kim runs use the fixed code.

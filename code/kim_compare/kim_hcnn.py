@@ -54,13 +54,17 @@ class KimHCNNPaper(nn.Module):
 
     def trunk(self, p: torch.Tensor, pad: bool = True) -> tuple[torch.Tensor, torch.Tensor]:
         """p: whitened input [B, C, D, H, W] -> (att_ms, cbf) [B, 1, ...]. pad=False is the official 'valid' patch mode."""
-        if pad:
-            p = F.pad(p, (1, 1, 1, 1, 1, 1), mode="replicate")
-        h = F.relu(self.c1(p))
-        h = F.relu(self.c3(F.relu(self.c2(h))))
-        att = F.relu(self.att_out(h))
-        g = F.relu(self.c6(F.relu(self.c5(F.relu(self.c4(h))))))
-        return att, F.relu(self.cbf_out(g))
+        # fp32 even under AMP (amendment 1, results/kim_compare/README.md): raw outputs are in ms (ATT ~1e3-5e4 outside the brain),
+        # which overflows fp16 (max 65,504); the model has 14k parameters, so fp32 costs nothing
+        with torch.autocast(device_type=p.device.type, enabled=False):
+            p = p.float()
+            if pad:
+                p = F.pad(p, (1, 1, 1, 1, 1, 1), mode="replicate")
+            h = F.relu(self.c1(p))
+            h = F.relu(self.c3(F.relu(self.c2(h))))
+            att = F.relu(self.att_out(h))
+            g = F.relu(self.c6(F.relu(self.c5(F.relu(self.c4(h))))))
+            return att, F.relu(self.cbf_out(g))
 
     def inputs(self, x: dict) -> torch.Tensor:
         """dM/M0 per PLD (ybar is dM normalised by the slab's median M0; / m0rel gives voxel dM/M0), whitened as the official
@@ -86,11 +90,13 @@ def targets(batch: dict, target: str) -> tuple[torch.Tensor, torch.Tensor]:
 def loss(o: dict, batch: dict, target: str, att_limit_s: float = 3.025) -> tuple[torch.Tensor, dict]:
     """Official loss: RMSE per output over the batch (net_utils.loss_rmse), summed with equal weights; voxels = brain and
     true ATT < att_limit_s (A2)."""
-    m = (batch["brain"].bool() & (batch["att"].float() < att_limit_s)).float()
+    m = batch["brain"].bool() & (batch["att"].float() < att_limit_s)
     n = m.sum().clamp(min=1)
     ta, tc = targets(batch, target)
-    la = (((o["out_att"] - ta) ** 2 * m).sum() / n + 1e-12).sqrt()
-    lc = (((o["out_cbf"] - tc) ** 2 * m).sum() / n + 1e-12).sqrt()
+    z = torch.zeros((), device=m.device)
+    # torch.where, not "* mask": a non-finite value at an excluded voxel must not reach the loss (inf * 0 = NaN); amendment 1
+    la = (torch.where(m, (o["out_att"] - ta) ** 2, z).sum() / n + 1e-12).sqrt()
+    lc = (torch.where(m, (o["out_cbf"] - tc) ** 2, z).sum() / n + 1e-12).sqrt()
     return la + lc, dict(att=float(la), cbf=float(lc))
 
 

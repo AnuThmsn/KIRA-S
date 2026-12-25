@@ -454,3 +454,8 @@ then D2 (E127), then KIRA_LITE_L3_SUMMARY.
   train_stats.json: whitening mean c = 0.00330031; target means CBF 38.23, ATT 1702.6 ms.
 - Code: train_kim.py (train.py unchanged; build_model / baselines.loss swapped in process), kim_check.py (stall/divergence
   checks, validation choice), eval_kim.py (single test), run_kim.py (driver). Smoke test passed (checkpoint deleted).
+
+## 2026-12-25 23:15 — kim-compare Step C: amendment 1 (fp16 overflow fix), kim_paper3_s1 restarted
+- kim_paper3_s1 crashed at step 757 (fp16 overflow of the raw ATT-ms output outside the brain -> NaN via inf * 0 in the masked
+  loss -> train.py skipped the batch -> GradScaler assertion with accum 1). Fix: Kim forward in fp32, loss masked with torch.where.
+  First attempt renamed *_INCOMPLETE_20261225_2315 (kept). README amendment 1. Driver restarted.
