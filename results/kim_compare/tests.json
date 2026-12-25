@@ -1,0 +1,68 @@
+{
+ "all_passed": true,
+ "tests": {
+  "params_paper_6pld_timing": {
+   "passed": true,
+   "params": 18992
+  },
+  "params_pld3_no_timing": {
+   "passed": true,
+   "params": 14132
+  },
+  "shapes_6x48x48": {
+   "passed": true,
+   "cbf": [
+    2,
+    6,
+    48,
+    48
+   ],
+   "att": [
+    2,
+    6,
+    48,
+    48
+   ]
+  },
+  "shapes_24x64x64": {
+   "passed": true,
+   "cbf": [
+    2,
+    24,
+    64,
+    64
+   ],
+   "att": [
+    2,
+    24,
+    64,
+    64
+   ]
+  },
+  "att_independent_of_layers_4_6": {
+   "passed": true,
+   "max_grad_deep": 0.0,
+   "max_grad_shallow": 1536.0
+  },
+  "cbf_uses_layers_4_6_not_att_head": {
+   "passed": true,
+   "max_grad_deep": 1536.0,
+   "max_grad_att_head": 0.0
+  },
+  "patch_equivalence_interior": {
+   "passed": true,
+   "max_abs_diff": 7.450580596923828e-09,
+   "share_att_pos": 0.1631944477558136,
+   "share_cbf_pos": 0.0011574074160307646
+  },
+  "init_xavier_uniform_zero_bias": {
+   "passed": true,
+   "bound": 0.06804138174397717,
+   "max_w": 0.06803305447101593
+  },
+  "whitening": {
+   "passed": true,
+   "value": 1.0
+  }
+ }
+}

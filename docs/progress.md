@@ -438,3 +438,11 @@ then D2 (E127), then KIRA_LITE_L3_SUMMARY.
 - Worktree D:\fiinal year project\s8 work\kira_net_kim_wt, branch kim-compare from lite2d (d2c37fa). Data / outputs resolve to
   kira_net\ through envguard (KIRA_ROOT fixed); kim_compare code, configs and result summaries are committed from the worktree.
 - Disk at start: C: 18.99 GB free (stop if it falls below 18.49), D: 47 GB free (stop below 20 GB).
+
+## 2026-12-25 ~23:10 — kim-compare Step A: faithfulness check (STOP for user decision)
+- Official code cloned read-only: external/ASL_CNN @ e957fa4c (not committed, not run). Paper = papers/deep3.pdf (the named
+  paper-review file does not exist).
+- baselines.KimHCNN differs from H-CNN (two-network cascade, widths 32/64, sigmoid bounds, 14,562 params). New faithful
+  code/kim_compare/kim_hcnn.py :: KimHCNNPaper (shared trunk, ATT after layer 3, CBF after layer 6, width 45, ReLU outputs,
+  Xavier init): 14,132 params at PLD3 (18,992 in the paper configuration). tests_kim.py: all pass.
+- Table, adaptations and assumptions A1-A4: results/kim_compare/STEP_A_FAITHFULNESS.md.
