@@ -468,3 +468,12 @@ then D2 (E127), then KIRA_LITE_L3_SUMMARY.
 - Shared timing: NB 74.4 ms/volume, Kim 5.3, lite2d_3 76.5 (GTX 1650, AMP). Real data sub-15/16/17 done (realdata.md, figures).
 - A new brief (publication-grade plan) arrived and replaces Steps B–E: these results are kept as development results
   (INVENTORY.md, DEV_8EPOCH_TABLES.md); test_main / test_snr_slab / Bench-H are now development sets with no selection on them.
+
+## 2026-12-26 01:40 — publication-grade plan, Stage S0: pre-registration, final test sets, compute plan
+- New brief replaces Steps B–E. Nothing was running; 8-epoch results committed as development results (676ef46, INVENTORY.md).
+- PREREG.md: models (KIRA-NB primary vs Kim; KIRA-σ secondary), equal 20-epoch budget (lite2d_3_e20 schedule) for all, seeds
+  1234/4321/5678, endpoints, bootstrap + Holm rule, S1 thresholds for every health check, S2 keep rule, R1–R5, compute plan ≈ 27 h.
+- Final sets in kira_net/data/final (final_main 9101, final_snr 9107, final_shift 9103, final_ood 9105; val copies val_shift 9203,
+  val_ood 9205), all hashes verified. final_ood uses BoundedSim (bit-identical to KiraSim at default bounds, selftest passed).
+- seed_audit.py: 6 branches, 480 JSON files, 89 seed values, all project seed formulas -> no overlap (seed_audit.json).
+- STOP for user review (intermediate stop after S0).

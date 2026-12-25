@@ -1,0 +1,112 @@
+[
+ {
+  "set": "final_main",
+  "n": 300,
+  "seed": 9101,
+  "n_avg": 4,
+  "files": 30,
+  "mb": 967,
+  "verified": true,
+  "manifest_sha256": "99205ee29864df24058ea8fc8be28234fd6f217bf31c342fadb7a5142a604ad6"
+ },
+ {
+  "set": "final_ood",
+  "n": 100,
+  "seed": 9105,
+  "n_avg": 1,
+  "files": 10,
+  "mb": 319,
+  "verified": true,
+  "manifest_sha256": "31af8900fc03440395139a8829be944f83c1b511bccb1c53e0b9cfb4dd5aed1d"
+ },
+ {
+  "set": "final_shift",
+  "n": 100,
+  "seed": 9103,
+  "n_avg": 4,
+  "files": 10,
+  "mb": 323,
+  "verified": true,
+  "manifest_sha256": "627a267f0dd6b9ed32e35dc7011cbc9a9f675f5fb30ad39a092f0db209d63e49"
+ },
+ {
+  "set": "final_snr/10",
+  "n": 30,
+  "seed": 9107,
+  "n_avg": 4,
+  "files": 3,
+  "mb": 97,
+  "verified": true,
+  "manifest_sha256": "9d1f0fa28b2e6fdc4aa0c7599bf8c3b1ee8a38ae1e380c9d96297660defc2879"
+ },
+ {
+  "set": "final_snr/20",
+  "n": 30,
+  "seed": 9107,
+  "n_avg": 4,
+  "files": 3,
+  "mb": 97,
+  "verified": true,
+  "manifest_sha256": "caa28e25b4ec3e823204294eee0a48b2052c56f8f829efd35b55737fd9a42595"
+ },
+ {
+  "set": "final_snr/30",
+  "n": 30,
+  "seed": 9107,
+  "n_avg": 4,
+  "files": 3,
+  "mb": 97,
+  "verified": true,
+  "manifest_sha256": "81d89896d4a81f049445c632c19a8b89a6af835fa7de0a3c04c5d633d3a0ad9f"
+ },
+ {
+  "set": "final_snr/40",
+  "n": 30,
+  "seed": 9107,
+  "n_avg": 4,
+  "files": 3,
+  "mb": 97,
+  "verified": true,
+  "manifest_sha256": "cc6c6dc79d4260df94ba1e0dcbee99cece24d64934b4c249a7f73bd4fbb7432a"
+ },
+ {
+  "set": "final_snr/50",
+  "n": 30,
+  "seed": 9107,
+  "n_avg": 4,
+  "files": 3,
+  "mb": 97,
+  "verified": true,
+  "manifest_sha256": "32e2d8ded24529b260de0c8dcd16a0cea965f14c788d30d5a027439ac426740b"
+ },
+ {
+  "set": "final_snr/noise_free",
+  "n": 30,
+  "seed": 9107,
+  "n_avg": 4,
+  "files": 3,
+  "mb": 60,
+  "verified": true,
+  "manifest_sha256": "dc421130715f455cfe53625859f68209e8f19b861c3e90cff30e50f95961bcb9"
+ },
+ {
+  "set": "val_ood",
+  "n": 64,
+  "seed": 9205,
+  "n_avg": 1,
+  "files": 7,
+  "mb": 206,
+  "verified": true,
+  "manifest_sha256": "10145c67490ca1093ac50e859c6d4c83c72d827cdd2851eb0461f2da2b595cfd"
+ },
+ {
+  "set": "val_shift",
+  "n": 64,
+  "seed": 9203,
+  "n_avg": 4,
+  "files": 7,
+  "mb": 208,
+  "verified": true,
+  "manifest_sha256": "4da1b590757e2581d9617176a3bb68a27b2c97a362aedcad2aeed16dea0a02d0"
+ }
+]
