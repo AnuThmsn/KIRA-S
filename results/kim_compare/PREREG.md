@@ -19,7 +19,7 @@ dated, and committed before the step they govern. No amendment may change a rule
 
 - Kim loss variant: **kim_paper3_scaled** (targets CBF/60, ATT/1.5 s), chosen on the validation set under the first brief
   (normalised val RMSE 0.13674 vs raw 0.17009, checks/select.json). The choice is carried over; it is not re-made at the new budget.
-- **Primary pairing (headline): KIRA-NB vs Kim** (equal inputs). **Secondary pairing: KIRA-σ vs Kim**, always labelled "uses an
+- **Primary pairing (headline): KIRA-NB vs Kim** (same ASL data; KIRA additionally uses tissue-fraction maps — wording corrected by Amendment 1). **Secondary pairing: KIRA-σ vs Kim**, always labelled "uses an
   extra input (σ̂) estimated from the same data".
 
 ## 2. Equal training budget
@@ -219,3 +219,38 @@ un-masked (brain_x). No ground truth: all criteria are consistency checks, never
 
 Report and wait for the user after S0 (this file + compute plan + sets), after S1 (diagnostics + proposed candidates), and after
 S3 (final simulation verdicts) before Stage R. Final package: PAPER_RESULTS.md (+ .json) per the brief, then STOP.
+
+---
+
+## Amendment 1 (2026-12-26, user decisions on S0; committed before any S1 run)
+
+**S0 review decisions.** (1) final_ood recipe accepted as written (CSF share 0.10–0.25, BoundedSim); not regenerated.
+(2) Kim scaled-loss variant carried to the 20-epoch budget: accepted. (3) lite2d_3_e20 is "not converged" under rule 4.1a:
+accepted; the flag and its learning curve are reported. The study is described throughout as a **fixed, equal training-budget
+comparison** (not a comparison of converged models).
+
+**A. Input fairness.** KIRA-NB uses tissue fractions; Kim does not, so "equal inputs" was wrong. Wherever the primary pairing is
+described: "same ASL data; KIRA additionally uses tissue-fraction maps" (§1 corrected accordingly).
+- **A1. KIRA-NB-pvU.** Every final KIRA-NB model is also evaluated on final_main (and in Stage R) with pv = 1/3 for GM, WM and CSF
+  in every voxel. No training. Secondary endpoint; same bootstrap and verdict rule vs Kim (3 seeds vs 3 seeds); reported in
+  Table 2 as a lower bound for KIRA without segmentation. Not part of the Holm family of 4.
+- **A2. Kim-pv.** KimHCNNPaper with 3 extra input channels (pv GM / WM / CSF, concatenated to the whitened PWIs before the first
+  3×3×3 convolution), otherwise identical (scaled loss, A1–A4, Adam 1e-3, §2 budget), seed 1234. Implemented behind a flag whose
+  default reproduces KimHCNNPaper exactly. **Rule:** if Kim-pv improves on Kim (kim_f20 seed 1234) by more than 5 % RMSE on
+  either primary endpoint on val (i.e. RMSE_Kim-pv < 0.95 · RMSE_Kim for CBF or for ATT), seeds 4321 and 5678 are trained too and
+  **Kim-pv replaces Kim as the primary comparator** (Kim kept as secondary). Otherwise Kim-pv is reported as a sensitivity row.
+
+**B. Baseline training sensitivity. Kim-long:** the kim_f20 configuration with 40 epochs (budget 179,840 slabs = 40 × 4,496;
+early stopping allowed after 112,500; patience 3, ≥ 0.5 % rule), seed 1234. **Rule:** if Kim-long is more than 5 % better than
+Kim seed 1234 (kim_f20_s1) on either primary endpoint on val, Kim-long's budget becomes Kim's final budget for all 3 seeds
+(seeds 4321, 5678 trained at 40 epochs; Kim-long is then seed 1234). Otherwise reported as a sensitivity row.
+
+If both A2 and B trigger, the primary comparator is Kim-pv at the 40-epoch budget (one extra seed-1234 run, Kim-pv-long, is then
+trained to have all three seeds on the same configuration). The 5 % comparisons use val RMSE of the best-val checkpoints.
+
+**C. Order.** kim_f20_s1, Kim-pv and Kim-long (all seed 1234) are trained and their rules settled before any S3 KIRA run, so the
+comparator is fixed before the final freeze. Compute plan: + about 3.6 h (Kim-pv 1.2 h, Kim-long 2.4 h); total ≈ 31 h.
+
+**D. S2 reporting.** Screening reports val RMSE (CBF, ATT) per SNR level (3, 5, 10, 15, 20, 30 and the noise-free probe) and per
+ATT band (A, B, C) for every candidate and the baseline, so a candidate that helps high SNR but hurts SNR 3 is visible. The keep
+rule is unchanged.

@@ -477,3 +477,5 @@ then D2 (E127), then KIRA_LITE_L3_SUMMARY.
   val_ood 9205), all hashes verified. final_ood uses BoundedSim (bit-identical to KiraSim at default bounds, selftest passed).
 - seed_audit.py: 6 branches, 480 JSON files, 89 seed values, all project seed formulas -> no overlap (seed_audit.json).
 - STOP for user review (intermediate stop after S0).
+
+## 2026-12-26 — PREREG Amendment 1 (user S0 review): input-fairness wording, KIRA-NB-pvU, Kim-pv, Kim-long, S2 per-SNR reporting
