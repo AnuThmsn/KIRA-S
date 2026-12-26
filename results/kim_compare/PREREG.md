@@ -254,3 +254,55 @@ comparator is fixed before the final freeze. Compute plan: + about 3.6 h (Kim-pv
 **D. S2 reporting.** Screening reports val RMSE (CBF, ATT) per SNR level (3, 5, 10, 15, 20, 30 and the noise-free probe) and per
 ATT band (A, B, C) for every candidate and the baseline, so a candidate that helps high SNR but hurts SNR 3 is visible. The keep
 rule is unchanged.
+
+---
+
+## Amendment 2 (2026-12-26, user decisions on S1; committed before any S2 run)
+
+**1. C1 is replaced by C1b (KIRA-σ only, model-internal, inference-time, no training).** Before the forward pass, σ̂ is floored so
+the input SNR never exceeds the training maximum (SNR 30):
+σ̂_used,k = max(σ̂_k, σ_30) for every acquired PLD k, with σ_30 = ‖ȳ‖ / (c · 30 · √N) per voxel, ‖ȳ‖ = sqrt(Σ_k ȳ_k²) over the
+acquired PLDs (the same norm the model computes), N = number of averages, and c = 1.3068 = ‖y(PLD3)‖ / y(1.525 s) for the
+simulator's SNR reference voxel (GM, CBF 60, ATT 1.2 s, noise-free; the simulator defines SNR as the GM signal of one PWI at
+1.525 s over the single-PWI noise SD). c rises to 2.1 for ATT 2.5 s, so the reference value gives the most conservative floor (input
+always inside the training range). Implemented in code/kim_compare/sigfloor.py, outside the model; flag off (default) returns the
+input dict unchanged, so outputs are bit-identical. No parameter is added; checkpoints load with strict=True.
+- **Test:** existing lite2d_3 × 3 (rule) and lite2d_3_e20 (reported), on val and val_snr (incl. noise-free) and the noise-free
+  physics probes, health.py with the floor on, compared with the same checkpoints with the floor off (S1 results).
+- **Keep rule:** (i) noise-free ATT SD ratio ≥ 0.5 for all 3 lite2d_3 seeds (4.3a passes); (ii) noise-free physics recovery (4.4f)
+  max |relative CBF error| < 2 % for all 3 seeds; (iii) val CBF and ATT RMSE (overall val) and val_snr CBF and ATT RMSE at each of
+  SNR 3, 5, 10, 15, 20, 30, as 3-seed means, each ≤ +1 % vs the floor off. All three must hold.
+- **If kept:** every KIRA-σ evaluation from then on (final tests, development sets, real data) uses the floor; it is part of the
+  KIRA-σ method.
+- **If C1b fails:** the original C1 (training SNR prior 3–100 log-uniform + 5 % noise-free samples) is screened on KIRA-σ (seed
+  1234, 8 epochs; targeted metric noise-free ATT SD ratio ≥ 0.5 and noise-free CBF RMSE improved > 2 × KIRA-σ seed SD; +1 % guard
+  on KIRA-σ val CBF / ATT RMSE). If C1 is kept it changes the training data of every model (fairness rule) and is also screened on
+  KIRA-NB before the freeze (same keep rule as C2/C3, targeted metric noise-free CBF RMSE).
+
+**2. C2 (approved): robust_share 0.2** (training config `train.robust_share: 0.2`; robust patches use configs/default.yaml
+`sim.robust`: dispersion k 1–5, θ 0.05–0.3 s, macrovascular aBV 0–1.5 %, att_a_frac 0.5–0.8). Screened on KIRA-NB, seed 1234,
+8 epochs (lite2d_nb_3 schedule): config configs/kim_compare/kira_nb_c2_s1.yaml. **Targeted metric:** val_shift CBF RMSE; kept if it
+improves on lite2d_nb_3 (seed 1234, 40.918) by more than 2 × the lite2d_nb_3 seed SD (2 × 0.1151 = 0.230), and val CBF and ATT
+RMSE are each ≤ +1 % vs lite2d_nb_3 seed 1234 (4.971 → ≤ 5.021; 0.17906 → ≤ 0.18085). val_shift ATT RMSE reported.
+If kept: Kim is trained on the same data, and final_shift is labelled **"partly in-distribution"** in every table (training covers
+θ ≤ 0.3 s and aBV ≤ 1.5 % of final_shift's θ ≤ 0.5 s, aBV ≤ 3 %); final_ood remains the out-of-distribution test.
+
+**3. C3 (approved): training SNR prior 2–30 log-uniform** (`sim.noise.snr: [2.0, 30.0]`; phase-A and hard-case SNR ranges
+unchanged). Screened on KIRA-NB, seed 1234, 8 epochs: configs/kim_compare/kira_nb_c3_s1.yaml. **Targeted metric:** val_snr SNR 3
+CBF RMSE; kept if it improves on lite2d_nb_3 seed 1234 (9.4195) by more than 2 × seed SD (2 × 0.0049 = 0.0098) and val CBF and ATT
+RMSE are each ≤ +1 % (same limits as C2). (The val_snr probe uses the same 20 phantoms for every seed, hence the small SD.)
+
+All screening reports include val RMSE per val_snr level (noise-free, 3–30) and per ATT band (Amendment 1 D).
+**Combination:** if ≥ 2 of the screened data candidates are kept, one combined run (KIRA-NB, seed 1234, 8 epochs) must not be
+worse than the best single kept candidate on that candidate's targeted metric and on val CBF / ATT RMSE (+1 % tolerance);
+otherwise the best single candidate is used.
+
+**4. No candidate for KIRA-NB failure mode 3** (low / moderate CBF in ordinary tissue). The only related evidence, the ablation
+"ATT detached from the CBF loss" (−0.048 CBF RMSE), is below 2 × seed SD (0.068). Reported as a limitation.
+
+**5. Order (replaces Amendment 1 C):** S2 screening (C1b, C2, C3) → combination run if ≥ 2 data candidates kept → **freeze the
+data / training configuration (Amendment 3)** → kim_f20_s1, Kim-pv and Kim-long (Amendment 1 A2 / B) trained on the frozen data
+→ their rules settled (Amendment 4) → S3 final runs.
+
+**6. Paper notes.** Kim's M0-scale non-invariance (4.4a) and KIRA's larger degradation under dispersion / macrovascular signal
+(4.2a) are reported in the results (PAPER_RESULTS.md), not only in HEALTH.md.

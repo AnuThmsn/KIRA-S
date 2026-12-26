@@ -487,3 +487,5 @@ then D2 (E127), then KIRA_LITE_L3_SUMMARY.
   0.71–0.74), band C failure, CBF floor at high SNR, not M0-invariant; capacity rule "fail" (loss floor). Router "late" class never
   trained. CSF pure-noise test passes for all.
 - Proposed S2 candidates C1 (SNR 3–100 + 5 % noise-free), C2 (robust_share 0.2), C3 (SNR 2–30). STOP for user review.
+
+## 2026-12-26 — PREREG Amendment 2 (user S1 review): C1b sigma floor, C2/C3 screening configs, order; regression reference saved

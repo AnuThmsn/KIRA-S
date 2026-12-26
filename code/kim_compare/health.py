@@ -40,6 +40,7 @@ import sig_eval as SE  # noqa: E402
 import train as T  # noqa: E402
 import train_kim as TK  # noqa: E402  (patches T.build_model / baselines.loss for Kim in this process)
 import final_sets as FS  # noqa: E402
+import sigfloor as SF  # noqa: E402
 
 ROOT = envguard.KIRA_ROOT
 WT = Path(__file__).resolve().parents[2]
@@ -53,15 +54,21 @@ ATT_LO, ATT_HI = 0.1, 4.1
 
 
 # ----------------------------------------------------------------------------------------------------- models
+def cfg_path(run):
+    p = WT / "configs" / "kim_compare" / f"{run}.yaml"
+    return p if p.exists() else ROOT / "configs" / f"{run}.yaml"
+
+
 class Model:
-    def __init__(self, run):
+    def __init__(self, run, sigfloor=None):
         self.run = run
+        self.sigfloor = sigfloor
         if run.startswith("kim_"):
-            self.cfg = config.load(str(WT / "configs" / "kim_compare" / f"{run}.yaml"))
+            self.cfg = config.load(str(cfg_path(run)))
             self.kind = "kim"
             self.net = TK.build_model(self.cfg).cuda().eval()
         else:
-            self.cfg = config.load(str(ROOT / "configs" / f"{run}.yaml"))
+            self.cfg = config.load(str(cfg_path(run)))
             self.kind = "kira_nb" if self.cfg["arch"].get("lite2d_nb") else "kira"
             self.net = (NB.KiraLite2DNB(self.cfg) if self.kind == "kira_nb" else LK.KiraLite2D(self.cfg)).cuda().eval()
         common.load_weights(self.net, CK / run / "best.pt")
@@ -69,6 +76,8 @@ class Model:
 
     @torch.no_grad()
     def __call__(self, x, amp=True):
+        if self.kind == "kira" and self.sigfloor is not None:
+            x = SF.apply(x, self.sigfloor)
         with torch.autocast("cuda", dtype=torch.float16, enabled=amp):
             o = self.net(x)
         return {k: (v.float() if torch.is_tensor(v) and v.is_floating_point() else v) for k, v in o.items()}
@@ -498,15 +507,16 @@ def gallery(M, cfg, per_patch, path):
     plt.close(fig)
 
 
-def evaluate_run(run):
+def evaluate_run(run, c1b=False):
     diskguard.check(f"health {run}")
     torch.backends.cudnn.benchmark = True
     cfg = config.load()
     dec = decile_edges(cfg)
-    M = Model(run)
+    M = Model(run, sigfloor=SF.SNR_MAX if c1b else None)
+    tag = "__c1b" if c1b else ""
     t0 = time.time()
     rec = Recorder(M)
-    res = dict(run=run, family=family(run), kind=M.kind, params=M.params, best_ckpt_sha256=common.sha256_file(CK / run / "best.pt"))
+    res = dict(run=run, variant="C1b sigma floor (SNR 30)" if c1b else "default", family=family(run), kind=M.kind, params=M.params, best_ckpt_sha256=common.sha256_file(CK / run / "best.pt"))
     res["val"] = run_set(M, "val", cfg, dec, rec=rec, extra="pv")
     if M.kind.startswith("kira"):
         e = rec.ent.cpu().numpy() if rec.ent is not None else None
@@ -531,11 +541,11 @@ def evaluate_run(run):
     res["loss_mask"] = loss_mask_report(M)
     figs = OUT / "figures"
     figs.mkdir(parents=True, exist_ok=True)
-    if run in ("lite2d_nb_3", "lite2d_3", "kim_paper3_scaled_s1", "kim_paper3_s1", "lite2d_3_e20"):
+    if not c1b and run in ("lite2d_nb_3", "lite2d_3", "kim_paper3_scaled_s1", "kim_paper3_s1", "lite2d_3_e20"):
         gallery(M, cfg, res["val"]["per_patch"], figs / f"gallery_{run}.png")
     res["eval_time_s"] = time.time() - t0
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"{run}.json").write_text(json.dumps(res, indent=1, default=float))
+    (OUT / f"{run}{tag}.json").write_text(json.dumps(res, indent=1, default=float))
     v = res["val"]["groups"]["all"]
     print(f"{run}: val CBF RMSE {v['cbf']['rmse']:.3f} ATT {v['att']['rmse']:.4f} ({res['eval_time_s']:.0f} s)", flush=True)
 
@@ -585,8 +595,9 @@ if __name__ == "__main__":
     if cmd == "make_val_snr":
         make_val_snr()
     elif cmd == "eval":
-        for r in args:
-            evaluate_run(r)
+        c1b = "--c1b" in args
+        for r in [a for a in args if not a.startswith("--")]:
+            evaluate_run(r, c1b)
     elif cmd == "capacity":
         for r in args:
             capacity(r)
