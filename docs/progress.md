@@ -479,3 +479,11 @@ then D2 (E127), then KIRA_LITE_L3_SUMMARY.
 - STOP for user review (intermediate stop after S0).
 
 ## 2026-12-26 — PREREG Amendment 1 (user S0 review): input-fairness wording, KIRA-NB-pvU, Kim-pv, Kim-long, S2 per-SNR reporting
+
+## 2026-12-26 — Stage S1 done: health and failure diagnostics on 11 existing checkpoints (validation only)
+- health.py (val, val_shift, val_ood, val_snr probe seed 9311, invariance/physics/no-signal probes, capacity), health_report.py.
+- No run converged at 8 epochs (nor lite2d_3_e20). KIRA-σ fails variance collapse on noise-free input (σ̂ out of range). Both KIRA
+  families flagged simulator-overfitted on val_shift (Kim better in absolute RMSE there). Kim: ATT regression to the mean (slope
+  0.71–0.74), band C failure, CBF floor at high SNR, not M0-invariant; capacity rule "fail" (loss floor). Router "late" class never
+  trained. CSF pure-noise test passes for all.
+- Proposed S2 candidates C1 (SNR 3–100 + 5 % noise-free), C2 (robust_share 0.2), C3 (SNR 2–30). STOP for user review.
