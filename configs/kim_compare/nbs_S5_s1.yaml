@@ -1,0 +1,46 @@
+# nbs_S5_s1 (PREREG Amendment 7): kira_nb_c3_s1 (seed 1234, 8 epochs, SNR 2-30) + S5: g([h, ATT]) without pi and descriptor
+# Train: python code/kim_compare/train_nbs.py <absolute path of this file>
+train:
+  name: nbs_S5_s1
+  plds: pld3
+  patch:
+  - 6
+  - 48
+  - 48
+  budget: 40000
+  epoch_patches: 4500
+  early_stop_after: 25000
+  patience: 3
+  batch: 8
+  accum: 1
+  warmup_frac: 0.05
+  robust_share: 0.0
+  lam:
+    resid: 0.0
+  resynth_plds: acquired_plus_dense_from_first
+  edge_axes:
+  - 2
+  - 3
+arch:
+  residual_basis: false
+  lite2d: true
+  lite2d_nb: true
+  c: 32
+  blocks: 3
+  mlp_ratio: 2
+  m3_k: 7
+  cbf_ch: 12
+  g_hidden: 48
+  r_hidden: 16
+  att_hidden: 32
+  film_hidden: 16
+  var_hidden: 16
+  d: 24
+  attn: bcast
+  nbs: true
+  g_mode: h_att
+sim:
+  noise:
+    snr:
+    - 2.0
+    - 30.0

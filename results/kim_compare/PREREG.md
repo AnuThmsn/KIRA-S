@@ -397,3 +397,65 @@ architecture, unmodified (family "Kim", kim_f20_s{1,2,3}). Kim-pv is removed fro
 **Compute estimate (replaces §5 for the rest of S3):** kira_nb_f20_s2 remainder ≈ 0.5 h, kira_nb_f20_s3 ≈ 1.9 h, kim_f20_s2/s3
 ≈ 2 × 1.1 h, health checks ≈ 0.3 h, final_eval (KIRA-NB × 3 incl. pvU, Kim × 3, Kim-long, Kim-pv × 3 appendix) ≈ 1.0 h, timing +
 analysis ≈ 0.3 h: ≈ 6.2 h remaining (KIRA-σ × 3 training, ≈ 6.5 h, removed). Stage R: 7 models × 3 subjects + NLLS ≈ 1 h.
+
+## Amendment 7 (2026-12-26 ≈ 22:30, user decision; committed before any screening run and before any final-set evaluation)
+
+**Architecture simplification study for KIRA-NB.** The final sets stay untouched until item 6.
+
+1. **Queue.** S3 training (kira_nb_f20_s3, kim_f20_s2, kim_f20_s3) and its health checks finish as queued. No final-set evaluation
+   until item 6.
+2. **Implementation.** code/kim_compare/model_nbs.py (KiraLite2DNBS, selected by arch.nbs: true), one flag per change, defaults =
+   KIRA-NB exactly. Gate (code/kim_compare/nbs_check.py, CPU, results/kim_compare/simplify/nbs_check.json): same initial weights
+   for the same seed; lite2d_nb_3 and kira_nb_c3_s1 best.pt load with strict=True and give bit-identical outputs (every output
+   tensor); every flag trains with finite gradients and no parameter without a gradient — **passed**. regress.py check (GPU,
+   32/32 identical) is re-run before the first screening run. Training: code/kim_compare/train_nbs.py (train.py unchanged).
+   health.py gained (backward-compatible) the nbs builder, a single-Gaussian guard in the mixture statistics, a FiLM-hook guard and
+   per-patch n / squared-error sums (needed for the paired bootstrap); kira_nb_c3_s1 is re-evaluated with it (same RMSE expected).
+3. **Candidates** (each a single change to kira_nb_c3_s1: seed 1234, 8 epochs, frozen data SNR 2–30; configs nbs_S{k}_s1 from
+   make_nbs_configs.py screen; parameter counts from nbs_check):
+
+   | | Change | Params (Δ vs 36,044) |
+   |---|---|---|
+   | S1 | no FiLM (blocks get γ = 1, β = 0) | 32,540 (−3,504) |
+   | S2 | single-Gaussian ATT head (μ, log σ²; no π, no router loss: lam.router 0; g gets [h, ATT, d] as there is no π) | 35,669 (−375) |
+   | S3 | 2 M3 blocks (RF 13 × 13) | 28,972 (−7,072) |
+   | S4 | no CBF stream (r = MLP(h), CBF variance from h only) | 33,772 (−2,272) |
+   | S5 | g([h, ATT]) without π and protocol descriptor | 35,228 (−816) |
+   | S6 | no edge loss (lam.grad 0) | 36,044 (0) |
+   | S7 | no token attention (Deep Sets, as abl_noattn: attention residual branch removed, FFN and mean + max pool kept) | 33,596 (−2,448) |
+   | S8 | 1 attention head (abl_heads1 setting), retrained on the frozen data | 36,044 (0) |
+
+4. **Decision rule (precedence, fixed now).** A candidate is **ACCEPTED** if the 95 % CI of Δ val RMSE (candidate − baseline
+   kira_nb_c3_s1; paired patch bootstrap over the 64 val patches, 2,000 resamples, metrics.boot_idx seed 0, pooled RMSE per
+   resample) lies within ±max(2 × seed SD, 1 % of the baseline) for **both** CBF and ATT (practical equivalence, TOST-style),
+   **even if the CI excludes 0**. Any statistically significant loss inside the margin (CI lower bound > 0) is reported explicitly
+   with its size. Seed SD = SD of val RMSE over the only 3-seed 8-epoch set, lite2d_nb_3 / _s2 / _s3 (CBF 0.03847, ATT
+   0.000390 s). Margins: **CBF ±0.0769** (2 × SD 0.0769 > 1 % 0.0499); **ATT ±0.00179 s** (1 % 0.00179 > 2 × SD 0.00078).
+   Per-SNR (val_snr noise-free, 3, 5, 10, 15, 20, 30), per-ATT-band (A, B, C), val_shift and val_ood rows are reported for every
+   candidate and are not deciding. Code: code/kim_compare/s7_decide.py.
+5. **S2 flag.** On val (brain voxels), the threshold t on predicted ATT SD is chosen so that the flagged voxel share equals the
+   current KIRA-NB flag (π0 + π2 > 0.5) share of kira_nb_c3_s1 on val; agreement and Cohen's κ between the two flags are reported
+   (code/kim_compare/s7_flag.py). The flag does not enter the accept rule.
+6. **Greedy combination** (largest removal first; order fixed now): S3 → S1 → S7 → S4 → S2 → S5 → S6 → S8, over the ACCEPTED
+   candidates only. Step 1 is the first accepted candidate (its screening run). Each further step adds the next accepted candidate
+   to the current set and is trained as one run (seed 1234, 8 epochs, frozen data; make_nbs_configs.py combo nbs_G{n}_s1) and
+   re-checked against the baseline kira_nb_c3_s1 with the rule of item 4; the greedy **stops at the first failing step**, that
+   candidate is skipped, and the set of the last passing step is final. If no candidate is accepted there is no KIRA-NB-min and
+   KIRA-NB stays the primary model.
+7. **KIRA-NB-min** = KIRA-NB + the final set, trained at the S3 budget (kira_nb_f20 schedule: 90,000 slabs, early stopping
+   after 56,250), seeds 1234 / 4321 / 5678 (make_nbs_configs.py min), health checks.
+8. **Primary model (pre-registered now).** If KIRA-NB-min is equivalent to KIRA-NB on val by the rule of item 4 applied to 3-seed
+   means (shared patch bootstrap of the 3-seed mean; margin = max(2 × SD of the kira_nb_f20_s1–s3 val RMSE, 1 % of their 3-seed
+   mean)), KIRA-NB-min becomes the primary model and KIRA-NB is reported as the full model; otherwise KIRA-NB stays primary and
+   KIRA-NB-min is a secondary row (s7_decide.py final).
+9. **Final test.** Then all final checkpoints are frozen (SHA-256 in a further amendment) and the single final-set evaluation runs
+   for KIRA-NB, KIRA-NB-min, Kim, Kim-long (+ Kim-pv appendix only). **Holm family = primary model vs Kim (CBF, ATT).** The other
+   KIRA model, KIRA-NB-pvU (evaluated with pv = 1/3 for both KIRA models; the secondary test is for the primary model) and Kim-long
+   are secondary rows outside the Holm family.
+10. **Earlier ablation results** (results/ablations/, branch lite2d-ablations: Q3, the heads1 / heads3 curves, Stage 2 analyses)
+    used SNR 3–30 training data and test_main; they are context only. All Amendment 7 decisions use the new screening runs on val.
+
+**Compute plan (replaces the remaining estimate):** S3 training + health as queued ≈ to 02:30; regress + baseline re-check 0.1 h;
+screening 8 runs × ≈ 0.8 h (incl. health) ≈ 6.5 h; greedy ≤ (accepted − 1) runs × 0.8 h ≤ 5.6 h; KIRA-NB-min 3 × ≈ 1.9 h ≈ 5.7 h
++ health 0.2 h; final evaluation (KIRA-NB ×3 + pvU, KIRA-NB-min ×3 + pvU, Kim ×3, Kim-long, Kim-pv ×3 appendix) ≈ 1.5 h; timing +
+analysis 0.3 h. Total after S3 training ≈ 14–20 h (finish ≈ 17:00–23:00 on 2026-12-27).

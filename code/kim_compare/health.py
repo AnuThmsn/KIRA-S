@@ -70,7 +70,11 @@ class Model:
         else:
             self.cfg = config.load(str(cfg_path(run)))
             self.kind = "kira_nb" if self.cfg["arch"].get("lite2d_nb") else "kira"
-            self.net = (NB.KiraLite2DNB(self.cfg) if self.kind == "kira_nb" else LK.KiraLite2D(self.cfg)).cuda().eval()
+            if self.cfg["arch"].get("nbs"):                     # Amendment 7 simplification flags (model_nbs.py)
+                import model_nbs as NBS
+                self.net = NBS.KiraLite2DNBS(self.cfg).cuda().eval()
+            else:
+                self.net = (NB.KiraLite2DNB(self.cfg) if self.kind == "kira_nb" else LK.KiraLite2D(self.cfg)).cuda().eval()
         common.load_weights(self.net, CK / run / "best.pt")
         self.params = sum(p.numel() for p in self.net.parameters())
 
@@ -187,7 +191,8 @@ class Recorder:
             def film_hook(mod, inp, out):
                 g, b = out
                 self.film.append([float((g.float() - 1).abs().mean()), float(b.float().abs().mean())])
-            self.h.append(net.film.register_forward_hook(film_hook))
+            if net.film is not None:                             # Amendment 7 S1 (no FiLM)
+                self.h.append(net.film.register_forward_hook(film_hook))
         else:
             for nm in ("c1", "c2", "c3", "c4", "c5", "c6"):
                 self.h.append(getattr(net, nm).register_forward_hook(self._kim_hook(nm)))
@@ -229,6 +234,12 @@ def kira_specific(o, db, acc):
     att = db["att"]
     reg = torch.where(att <= min(PLD3), 0, torch.where(att >= max(PLD3) + ph.TAU, 2, 1))
     pi = o["pi"]
+    if pi.shape[1] != 3:                                        # Amendment 7 S2 single-Gaussian head: no pi / router
+        b = db["brain"]
+        acc["att_sd_median"] = acc.get("att_sd_median", []) + [float(o["att_var"].sqrt()[b].median())]
+        acc["lv_cbf_floor"] = acc.get("lv_cbf_floor", 0) + int(((o["logvar_cbf"] + 9.0) < 0.01)[b].sum())
+        acc["lv_cbf_n"] = acc.get("lv_cbf_n", 0) + int(b.sum())
+        return
     pred = pi.argmax(1)
     b1, b2 = ph.PHYS["att_bands"]
     bands = dict(A=att < b1, B=(att >= b1) & (att <= b2), C=att > b2)
@@ -272,7 +283,8 @@ def run_set(M, name, cfg, dec_edges, rec=None, extra=None, gallery_rmse=None):
                 a[ti] += MX.suff(o[tg], db[tg], m)
         pp_ = [MX.suff(o[tg], db[tg], S["all"]) for tg in ("cbf", "att")]
         per_patch.append(dict(i=p, snr=float(db["snr"]), cbf_rmse=float(np.sqrt(pp_[0][3] / max(pp_[0][0], 1))),
-                              att_rmse=float(np.sqrt(pp_[1][3] / max(pp_[1][0], 1)))))
+                              att_rmse=float(np.sqrt(pp_[1][3] / max(pp_[1][0], 1))), n=float(pp_[0][0]),
+                              cbf_sse=float(pp_[0][3]), att_sse=float(pp_[1][3])))
         b = db["brain"]
         nb += int(b.sum())
         nonfinite += int((~torch.isfinite(o["cbf"])).sum() + (~torch.isfinite(o["att"])).sum())
@@ -300,7 +312,11 @@ def run_set(M, name, cfg, dec_edges, rec=None, extra=None, gallery_rmse=None):
     res = dict(groups={k: dict(cbf=metrics_of(v[0]), att=metrics_of(v[1])) for k, v in tot.items()},
                per_patch=per_patch, brain_voxels=nb, nonfinite=nonfinite,
                saturation={k: v / max(nb, 1) for k, v in sat.items()})
-    if kacc:
+    if kacc and "router_confusion" not in kacc:                 # Amendment 7 S2 single-Gaussian head
+        kacc["att_sd_median"] = float(np.median(kacc["att_sd_median"]))
+        kacc["lv_cbf_floor_share"] = kacc.pop("lv_cbf_floor") / max(kacc.pop("lv_cbf_n"), 1)
+        res["kira"] = kacc
+    elif kacc:
         for bn in ("bandA", "bandB", "bandC"):
             a = kacc[bn]
             a["pi_mean"] = [s / max(a["n"], 1) for s in a.pop("pi_sum")]
@@ -522,7 +538,8 @@ def evaluate_run(run, c1b=False):
         e = rec.ent.cpu().numpy() if rec.ent is not None else None
         res["val"]["kira"]["attention_entropy_per_head"] = (e[0] / e[1]).tolist() if e is not None else None
         f = np.array(rec.film)
-        res["val"]["kira"]["film"] = dict(mean_abs_gamma_minus_1=float(f[:, 0].mean()), mean_abs_beta=float(f[:, 1].mean()))
+        res["val"]["kira"]["film"] = (dict(mean_abs_gamma_minus_1=float(f[:, 0].mean()), mean_abs_beta=float(f[:, 1].mean()))
+                                      if len(f) else None)
     else:
         res["val"]["kim_dead_units"] = {k: float(1 - v.float().mean()) for k, v in rec.kim_active.items()}
     for h in rec.h:

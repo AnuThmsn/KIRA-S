@@ -1,0 +1,265 @@
+{
+ "defaults": {
+  "same_init": true,
+  "lite2d_nb_3": {
+   "strict_load": true,
+   "keys_equal": true,
+   "identical": true,
+   "per_key": {
+    "pi": true,
+    "router_logits": true,
+    "mu": true,
+    "logvar": true,
+    "att": true,
+    "att_var": true,
+    "flag": true,
+    "log_cbf": true,
+    "cbf": true,
+    "logvar_cbf": true,
+    "var_log_cbf": true,
+    "c": true,
+    "norm": true,
+    "s": true,
+    "h": true
+   }
+  },
+  "kira_nb_c3_s1": {
+   "strict_load": true,
+   "keys_equal": true,
+   "identical": true,
+   "per_key": {
+    "pi": true,
+    "router_logits": true,
+    "mu": true,
+    "logvar": true,
+    "att": true,
+    "att_var": true,
+    "flag": true,
+    "log_cbf": true,
+    "cbf": true,
+    "logvar_cbf": true,
+    "var_log_cbf": true,
+    "c": true,
+    "norm": true,
+    "s": true,
+    "h": true
+   }
+  }
+ },
+ "flags": {
+  "S1_no_film": {
+   "flags": {
+    "film": false
+   },
+   "params": {
+    "M1": 6480,
+    "FiLM": 0,
+    "M3": 18848,
+    "M4": 1353,
+    "M5": 5859,
+    "total": 32540
+   },
+   "loss": 36.043094635009766,
+   "terms": {
+    "att_nll": 9.295085906982422,
+    "cbf_nll": 26.42466926574707,
+    "router": 1.0987282991409302,
+    "grad": 1.0359160900115967
+   },
+   "finite_grads": true,
+   "params_without_grad": [],
+   "att_range": [
+    2.0993804931640625,
+    2.119138717651367
+   ]
+  },
+  "S2_single_gauss": {
+   "flags": {
+    "att_mix": 1
+   },
+   "params": {
+    "M1": 6480,
+    "FiLM": 3504,
+    "M3": 18848,
+    "M4": 1122,
+    "M5": 5715,
+    "total": 35669
+   },
+   "loss": 41.389869689941406,
+   "terms": {
+    "att_nll": 16.761510848999023,
+    "cbf_nll": 24.52524185180664,
+    "router": 1.0986119508743286,
+    "grad": 1.0311965942382812
+   },
+   "finite_grads": true,
+   "params_without_grad": [],
+   "att_range": [
+    2.17880916595459,
+    2.2375943660736084
+   ]
+  },
+  "S3_two_blocks": {
+   "flags": {
+    "blocks": 2
+   },
+   "params": {
+    "M1": 6480,
+    "FiLM": 2416,
+    "M3": 12864,
+    "M4": 1353,
+    "M5": 5859,
+    "total": 28972
+   },
+   "loss": 31.02257537841797,
+   "terms": {
+    "att_nll": 9.72492790222168,
+    "cbf_nll": 20.97368621826172,
+    "router": 1.1038167476654053,
+    "grad": 1.0319626331329346
+   },
+   "finite_grads": true,
+   "params_without_grad": [],
+   "att_range": [
+    2.1394708156585693,
+    2.155697822570801
+   ]
+  },
+  "S4_no_cbf_stream": {
+   "flags": {
+    "cbf_stream": false
+   },
+   "params": {
+    "M1": 6480,
+    "FiLM": 3504,
+    "M3": 18848,
+    "M4": 1353,
+    "M5": 3587,
+    "total": 33772
+   },
+   "loss": 18.98438262939453,
+   "terms": {
+    "att_nll": 9.295085906982422,
+    "cbf_nll": 9.365959167480469,
+    "router": 1.0987282991409302,
+    "grad": 1.0359160900115967
+   },
+   "finite_grads": true,
+   "params_without_grad": [],
+   "att_range": [
+    2.0993804931640625,
+    2.119138717651367
+   ]
+  },
+  "S5_g_h_att": {
+   "flags": {
+    "g_mode": "h_att"
+   },
+   "params": {
+    "M1": 6480,
+    "FiLM": 3504,
+    "M3": 18848,
+    "M4": 1353,
+    "M5": 5043,
+    "total": 35228
+   },
+   "loss": 35.58795928955078,
+   "terms": {
+    "att_nll": 9.295085906982422,
+    "cbf_nll": 25.96952247619629,
+    "router": 1.0987282991409302,
+    "grad": 1.0360263586044312
+   },
+   "finite_grads": true,
+   "params_without_grad": [],
+   "att_range": [
+    2.0993804931640625,
+    2.119138717651367
+   ]
+  },
+  "S7_no_attention": {
+   "flags": {
+    "token_mixer": "none"
+   },
+   "params": {
+    "M1": 4032,
+    "FiLM": 3504,
+    "M3": 18848,
+    "M4": 1353,
+    "M5": 5859,
+    "total": 33596
+   },
+   "loss": 38.99188995361328,
+   "terms": {
+    "att_nll": 9.86329174041748,
+    "cbf_nll": 28.805116653442383,
+    "router": 1.0992474555969238,
+    "grad": 1.0363329648971558
+   },
+   "finite_grads": true,
+   "params_without_grad": [],
+   "att_range": [
+    2.1038451194763184,
+    2.1219053268432617
+   ]
+  },
+  "S8_one_head": {
+   "flags": {
+    "heads": 1
+   },
+   "params": {
+    "M1": 6480,
+    "FiLM": 3504,
+    "M3": 18848,
+    "M4": 1353,
+    "M5": 5859,
+    "total": 36044
+   },
+   "loss": 38.57982635498047,
+   "terms": {
+    "att_nll": 9.455666542053223,
+    "cbf_nll": 28.80063247680664,
+    "router": 1.0995453596115112,
+    "grad": 1.0361987352371216
+   },
+   "finite_grads": true,
+   "params_without_grad": [],
+   "att_range": [
+    2.108448028564453,
+    2.1256260871887207
+   ]
+  },
+  "ALL": {
+   "flags": {
+    "film": false,
+    "att_mix": 1,
+    "blocks": 2,
+    "cbf_stream": false,
+    "g_mode": "h_att",
+    "token_mixer": "none",
+    "heads": 1
+   },
+   "params": {
+    "M1": 4032,
+    "FiLM": 0,
+    "M3": 12864,
+    "M4": 1122,
+    "M5": 2771,
+    "total": 20789
+   },
+   "loss": 39.15929412841797,
+   "terms": {
+    "att_nll": 18.279077529907227,
+    "cbf_nll": 20.77688980102539,
+    "router": 1.0986119508743286,
+    "grad": 1.0332558155059814
+   },
+   "finite_grads": true,
+   "params_without_grad": [],
+   "att_range": [
+    1.9823893308639526,
+    2.0375895500183105
+   ]
+  }
+ }
+}

@@ -516,3 +516,9 @@ then D2 (E127), then KIRA_LITE_L3_SUMMARY.
 - S3 chain loop stopped at 21:14 without interrupting kira_nb_f20_s2 (PID kept running); kira_sig_f20_* never started.
 - New queue: kira_nb_f20_s3 → kim_f20_s2 → kim_f20_s3 → health (after kira_nb_f20_s2 FINISHED). Holm family of 2 (KIRA-NB vs Kim).
 - final_runs.json updated; KIRA-σ records labelled "set aside (Amendment 6)"; UTF-8 read fix in final_analyze / final_timing.
+
+## 2026-12-26 — PREREG Amendment 7 (user): KIRA-NB simplification study (pre-registered before any screening run)
+- model_nbs.py (flags S1–S5, S7, S8; defaults = KIRA-NB), nbs_check.py CPU gate passed (same init, strict load, bit-identical for
+  lite2d_nb_3 / kira_nb_c3_s1; all flags finite gradients), train_nbs.py, make_nbs_configs.py (nbs_S1–S8_s1 written),
+  s7_decide.py (TOST-style rule, margins CBF ±0.0769 / ATT ±0.00179 s), s7_flag.py; health.py backward-compatible additions.
+- Ablation partial-status report given to the user (read-only; nothing started on lite2d-ablations).
