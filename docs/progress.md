@@ -489,3 +489,10 @@ then D2 (E127), then KIRA_LITE_L3_SUMMARY.
 - Proposed S2 candidates C1 (SNR 3–100 + 5 % noise-free), C2 (robust_share 0.2), C3 (SNR 2–30). STOP for user review.
 
 ## 2026-12-26 — PREREG Amendment 2 (user S1 review): C1b sigma floor, C2/C3 screening configs, order; regression reference saved
+
+## 2026-12-26 — S2 step 1: C1b sigma floor KEPT (all three pre-registered conditions pass)
+- lite2d_3 x3 with σ̂_used = max(σ̂, σ_30): noise-free ATT SD ratio 0.970 / 0.977 / 0.972 (off 0.301 / 0.339 / 0.204);
+  physics recovery max |rel err| 0.79 / 0.65 / 1.17 % (off 7.9 / 11.0 / 8.3 %); largest 3-seed mean RMSE change on val and
+  val_snr SNR 3–30 = +0.10 % (CBF, SNR 30). lite2d_3_e20 (reported): SD ratio 0.990, recovery 0.59 %.
+- From now on every KIRA-σ evaluation uses the floor (health.py --c1b, final_eval.py --c1b). Details: results/kim_compare/S2_SCREENING.md.
+- Final-stage scripts written (not yet run on final sets): final_eval.py, final_analyze.py, final_timing.py, make_final_configs.py, s2_decide.py.
