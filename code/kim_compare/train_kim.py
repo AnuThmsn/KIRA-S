@@ -22,7 +22,7 @@ _CFG = {}
 def build_kim(cfg: dict):
     a = cfg["arch"]
     return KH.KimHCNNPaper(K=len(ph.PHYS[cfg["train"]["plds"]]), whiten_mean=a["kim_whiten_mean"], target=a["kim_target"],
-                           bias_init=a.get("kim_bias_init"))
+                           bias_init=a.get("kim_bias_init"), pv_input=bool(a.get("kim_pv_input", False)))
 
 
 def build_model(cfg: dict):

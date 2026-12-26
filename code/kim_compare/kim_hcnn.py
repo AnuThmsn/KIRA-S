@@ -19,6 +19,8 @@ Targets as in the official code: raw units, ATT in ms (the paper's unit) and CBF
 forward() returns att in seconds (att_ms / 1000) for the shared evaluation code, plus the raw ms output.
 Variant target="scaled" (kim_compare README, addition 1): the network outputs CBF / 60 and ATT[s] / 1.5, rescaled back in forward.
 bias_init (addition 2, stalled-run restart only): final-layer biases set to the training-target means in the variant's units.
+pv_input (PREREG Amendment 1 A2, "Kim-pv"; default False = the faithful model, bit-identical): 3 extra input channels with the
+tissue fractions pv (GM, WM, CSF, unwhitened, 0-1) concatenated to the whitened PWIs before the first 3x3x3 convolution.
 """
 from __future__ import annotations
 
@@ -31,11 +33,12 @@ WIDTH = 45
 
 class KimHCNNPaper(nn.Module):
     def __init__(self, K: int = 3, width: int = WIDTH, timing_channel: bool = False, whiten_mean: float = 1.0,
-                 target: str = "raw", bias_init: dict | None = None):
+                 target: str = "raw", bias_init: dict | None = None, pv_input: bool = False):
         super().__init__()
         assert target in ("raw", "scaled")
         self.target = target
-        cin = K + int(timing_channel)
+        self.pv_input = bool(pv_input)
+        cin = K + int(timing_channel) + (3 if self.pv_input else 0)
         self.K, self.timing = K, timing_channel
         self.c1 = nn.Conv3d(cin, width, 3)                       # padding applied in forward (replicate)
         self.c2, self.c3 = nn.Conv3d(width, width, 1), nn.Conv3d(width, width, 1)
@@ -70,7 +73,10 @@ class KimHCNNPaper(nn.Module):
         """dM/M0 per PLD (ybar is dM normalised by the slab's median M0; / m0rel gives voxel dM/M0), whitened as the official
         code: x / mean - 1, with the fixed training-distribution mean."""
         p = x["ybar"].float() / x["m0rel"][:, None].float().clamp(min=0.05)
-        return p / self.whiten_mean - 1.0
+        p = p / self.whiten_mean - 1.0
+        if self.pv_input:
+            p = torch.cat([p, x["pv"].float()], 1)
+        return p
 
     def forward(self, x: dict) -> dict:
         """out_att / out_cbf: the network outputs in the variant's units (used by the loss); cbf in mL/100 g/min, att in s."""

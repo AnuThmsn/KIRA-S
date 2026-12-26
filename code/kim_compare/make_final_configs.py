@@ -34,7 +34,7 @@ def write(name, c, note):
     if p.exists():
         raise SystemExit(f"{p} exists: not overwritten")
     c["train"]["name"] = name
-    p.write_text(f"# {name} (PREREG, frozen final configuration): {note}\n" + yaml.safe_dump(c, sort_keys=False))
+    p.write_text(f"# {name} (PREREG, frozen final configuration): {note}\n" + yaml.safe_dump(c, sort_keys=False, allow_unicode=True), encoding="utf-8")
     print("wrote", p.name)
 
 

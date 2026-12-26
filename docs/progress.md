@@ -496,3 +496,8 @@ then D2 (E127), then KIRA_LITE_L3_SUMMARY.
   val_snr SNR 3–30 = +0.10 % (CBF, SNR 30). lite2d_3_e20 (reported): SD ratio 0.990, recovery 0.59 %.
 - From now on every KIRA-σ evaluation uses the floor (health.py --c1b, final_eval.py --c1b). Details: results/kim_compare/S2_SCREENING.md.
 - Final-stage scripts written (not yet run on final sets): final_eval.py, final_analyze.py, final_timing.py, make_final_configs.py, s2_decide.py.
+
+## 2026-12-26 — S2 done; PREREG Amendment 3 (freeze)
+- C2 (robust_share 0.2) NOT kept: val_shift CBF RMSE 40.92 → 37.55 but val guard fails (CBF 5.062 > 5.021, ATT 0.1877 > 0.1809).
+- C3 (SNR prior 2–30) KEPT: val_snr SNR 3 CBF 9.420 → 9.316; val CBF 4.990, ATT 0.1788 (within guard). No combination run.
+- Frozen data: SNR 2–30 for every model. Final configs written (make_final_configs.py). Kim pv flag: regress 32/32 identical, tests pass.

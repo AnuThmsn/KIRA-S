@@ -306,3 +306,29 @@ data / training configuration (Amendment 3)** → kim_f20_s1, Kim-pv and Kim-lon
 
 **6. Paper notes.** Kim's M0-scale non-invariance (4.4a) and KIRA's larger degradation under dispersion / macrovascular signal
 (4.2a) are reported in the results (PAPER_RESULTS.md), not only in HEALTH.md.
+
+## Amendment 3 (2026-12-26, S2 outcome: frozen data / training configuration; committed before any Kim-pv / Kim-long / final run)
+
+Applies the Amendment 2 rules mechanically; no rule was changed after seeing results. Full numbers: S2_SCREENING.md, s2_decisions.json.
+
+- **C1b sigma floor: KEPT** (i) noise-free ATT SD ratio 0.970 / 0.977 / 0.972, all ≥ 0.5; (ii) physics recovery max |rel err|
+  0.79 / 0.65 / 1.17 %, all < 2 %; (iii) largest 3-seed mean RMSE change on val and val_snr SNR 3–30 = +0.10 % (≤ +1 %).
+  Every KIRA-σ evaluation from now on uses σ̂_used = max(σ̂, σ_30) (code/kim_compare/sigfloor.py; health.py / final_eval.py --c1b).
+  The original C1 is therefore not screened.
+- **C2 robust_share 0.2: NOT KEPT.** Targeted val_shift CBF RMSE improved 40.918 → 37.549 (+3.369 > 0.230), but the guard failed:
+  val CBF RMSE 5.062 > 5.021 and val ATT RMSE 0.18771 > 0.18085. final_shift therefore stays fully out-of-distribution for the
+  training prior (no "partly in-distribution" label). The +3.4 val_shift gain at a +1.8 % / +4.8 % val cost is reported as a
+  trade-off in the results.
+- **C3 training SNR prior 2–30: KEPT.** val_snr SNR 3 CBF RMSE 9.4195 → 9.3156 (+0.104 > 0.0098); guard val CBF 4.990 ≤ 5.021,
+  val ATT 0.17882 ≤ 0.18085. Reported cost: noise-free / high-SNR CBF RMSE rises (noise-free 1.036 → 1.150, SNR 30 1.587 → 1.655).
+- **Combination:** not run (only one data candidate kept).
+- **Frozen configuration (fairness rule: identical data for every model):** `sim.noise.snr: [2.0, 30.0]`, everything else as the
+  S0 baselines. Configs written by code/kim_compare/make_final_configs.py '{"snr": [2.0, 30.0]}' in configs/kim_compare/:
+  kira_nb_f20_s{1,2,3} (lite2d_nb_3 + budget 90,000 / early stop after 56,250), kira_sig_f20_s{1,2,3} (lite2d_3_e20 schedule),
+  kim_f20_s{1,2,3} (kim_paper3_scaled + same schedule), kim_pv_f20_s1 (kim_f20_s1 + 3 pv input channels, 17,777 params),
+  kim_long_s1 (kim_f20_s1, budget 179,840 / early stop after 112,500). Seeds 1234 / 4321 / 5678. Each config differs from its base
+  only in the listed keys (checked by a flattened-dict diff).
+- **lite2d_3_e20 is not reused** as kira_sig_f20_s1 (it was trained on the SNR 3–30 prior); all three KIRA-σ seeds are retrained.
+- The Kim pv_input flag defaults to off: regress.py check 32/32 bit-identical with strict load; tests_kim.py all pass.
+- **Next (Amendment 2 item 5):** kim_f20_s1, kim_pv_f20_s1, kim_long_s1 → health.py eval on val → A2 / B rules (Amendment 4) →
+  remaining S3 runs.

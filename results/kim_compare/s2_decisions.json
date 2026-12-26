@@ -144,6 +144,30 @@
    "nf_att": 0.08443991967353358
   }
  },
- "C2": null,
- "C3": null
+ "C2": {
+  "run": "kira_nb_c2_s1",
+  "targeted": "val_shift CBF RMSE",
+  "value": 37.54921354999631,
+  "baseline": 40.91798391705044,
+  "improvement": 3.3687703670541325,
+  "threshold": 0.2302,
+  "val_cbf": 5.062050762107605,
+  "val_att": 0.18771347302913644,
+  "val_cbf_limit": 5.020577037758056,
+  "val_att_limit": 0.18085040593767335,
+  "kept": false
+ },
+ "C3": {
+  "run": "kira_nb_c3_s1",
+  "targeted": "val_snr SNR 3 CBF RMSE",
+  "value": 9.315571439503167,
+  "baseline": 9.419524146052964,
+  "improvement": 0.10395270654979782,
+  "threshold": 0.0098,
+  "val_cbf": 4.989952217616378,
+  "val_att": 0.17882410921667305,
+  "val_cbf_limit": 5.020577037758056,
+  "val_att_limit": 0.18085040593767335,
+  "kept": true
+ }
 }
