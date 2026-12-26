@@ -1,5 +1,7 @@
 # Stage S1: training-health and failure diagnostics (validation data only)
 
+> **KIRA-σ (lite2d_3 family, C1b sigma floor): set aside (Amendment 6).** Its entries below are kept on record unchanged; KIRA-σ is not compared or claimed in the final study (PREREG Amendment 6).
+
 2026-12-26. PREREG.md §6 thresholds, applied by code/kim_compare/health_report.py to the per-run results of
 code/kim_compare/health.py (results/kim_compare/health/*.json). Full tables: HEALTH_TABLES.md. Figures: health/figures/.
 No test set was read. Data: val (seed 9001, 64 patches), val_shift (9203), val_ood (9205), the validation SNR probe val_snr

@@ -1,5 +1,7 @@
 # S2 screening (validation only; PREREG Amendment 2)
 
+> **KIRA-σ (lite2d_3 family, C1b sigma floor): set aside (Amendment 6).** Its entries below are kept on record unchanged; KIRA-σ is not compared or claimed in the final study (PREREG Amendment 6).
+
 ## C1b sigma floor (KIRA-σ, inference only): **KEPT**
 
 | Seed | noise-free ATT SD ratio on / off | physics recovery max |rel err| on / off | noise-free CBF RMSE on / off | noise-free ATT RMSE on / off |

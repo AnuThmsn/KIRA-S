@@ -511,3 +511,8 @@ then D2 (E127), then KIRA_LITE_L3_SUMMARY.
 - final_runs.json updated (primary Kim; Kim-long sensitivity; Kim-pv appendix_only). final_eval.py --appendix -> appendix_kim_pv/;
   final_analyze.py drops appendix_only families and prints the wording/labels from final_runs.json; dry run on dev data OK
   (no Kim-pv rows). No final-set evaluation yet; S3 training continues.
+
+## 2026-12-26 — PREREG Amendment 6 (user): KIRA-NB only; KIRA-σ set aside
+- S3 chain loop stopped at 21:14 without interrupting kira_nb_f20_s2 (PID kept running); kira_sig_f20_* never started.
+- New queue: kira_nb_f20_s3 → kim_f20_s2 → kim_f20_s3 → health (after kira_nb_f20_s2 FINISHED). Holm family of 2 (KIRA-NB vs Kim).
+- final_runs.json updated; KIRA-σ records labelled "set aside (Amendment 6)"; UTF-8 read fix in final_analyze / final_timing.

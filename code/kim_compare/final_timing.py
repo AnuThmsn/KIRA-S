@@ -39,7 +39,7 @@ def once(f, xi):
 
 
 def main():
-    FR = json.loads((RES / "final_runs.json").read_text())
+    FR = json.loads((RES / "final_runs.json").read_text(encoding="utf-8"))
     torch.backends.cudnn.benchmark = True
     xi = [es.model_inputs(db, HH.PLD3) for _, db in BH.iter_main(20)]
     models = {}

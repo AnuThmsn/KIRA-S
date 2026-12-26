@@ -2,7 +2,7 @@
 results/kim_compare/final_runs.json (frozen family -> runs map, written at the freeze). Writes results/kim_compare/final_analysis.json
 and FINAL_TABLES.md.
 
-Primary family of 4 tests (Holm): {KIRA-NB, KIRA-σ} vs the primary Kim comparator × {CBF, ATT} RMSE on final_main (stratum 'all').
+Primary Holm family: kira_families (final_runs.json; Amendment 6: KIRA-NB only -> 2 tests) vs the primary comparator × {CBF, ATT} RMSE on final_main (stratum 'all').
 Statistic: 3-seed mean difference, shared patch bootstrap (2,000, seed 0, mean over seeds inside each resample); two-sided
 p = min(1, 2·min(#(Δ*≥0)+1, #(Δ*≤0)+1)/(B+1)); Holm step-down. Verdict: better / worse / equivalent (±5 % of the comparator's
 RMSE) / inconclusive. Claim "improves on H-CNN" only if better and Holm p < 0.05.
@@ -107,7 +107,7 @@ def epoch_minutes(run):
 
 
 def main():
-    FR = json.loads((OUT / "final_runs.json").read_text())
+    FR = json.loads((OUT / "final_runs.json").read_text(encoding="utf-8"))
     FR["families"] = {k: v for k, v in FR["families"].items() if k not in FR.get("appendix_only", [])}  # Amendment 5: never analysed
     fam = FR["families"]                  # name -> list of runs
     prim = FR["primary_comparator"]       # family name of the Kim comparator
@@ -205,8 +205,10 @@ def tables(out, FR):
     L = ["# Final test (single evaluation of the frozen final models)", "",
          f"Families: " + "; ".join(f"{k} = {', '.join(v)}" for k, v in FR["families"].items()) + f". Primary comparator: {FR['primary_comparator']}.",
          *(FR.get("wording") or ["KIRA-NB and Kim see the same ASL data; KIRA additionally uses tissue-fraction maps."]),
-         "KIRA-σ additionally uses σ̂ estimated from the same data. Fixed, equal training budget (20 epochs, 89,920 slabs, early stopping "
-         "allowed after 56,250).", ""]
+         ("KIRA-σ additionally uses σ̂ estimated from the same data. " if "KIRA-σ" in FR["kira_families"] else "")
+         + "Fixed, equal training budget (20 epochs, 89,920 slabs, early stopping allowed after 56,250).", ""]
+    if FR.get("set_aside"):
+        L += ["Set aside (not compared, not claimed): " + ", ".join(FR["set_aside"]) + " (PREREG Amendment 6).", ""]
     if FR.get("labels"):
         L += ["Labels: " + "; ".join(f"{k} = {v}" for k, v in FR["labels"].items()) + ".", ""]
     if FR.get("final_shift_label"):
@@ -221,7 +223,7 @@ def tables(out, FR):
                  f"{pm(a['ccc'], 4)} | {pm(a['bias'], 3)} | {r.get('params') or '—'} | {r['train']['min_per_epoch']:.2f} | "
                  f"{(str(round(r['timing']['fp32']['s_per_volume'] * 1e3, 1)) + ' / ' + str(round(r['timing']['amp']['s_per_volume'] * 1e3, 1))) if r.get('timing') else '—'} | "
                  f"{'yes' if 'calibration' in r else 'no'} |")
-    L += ["", "## Table 2. Verdicts (primary family of 4, Holm-corrected)", "",
+    L += ["", f"## Table 2. Verdicts (primary family of {len(out['primary'])}, Holm-corrected)", "",
           "| Comparison | Target | Δ RMSE [95 % CI] | p (raw) | p (Holm) | Verdict | 'Improves on H-CNN' allowed |", "|---|---|---|---|---|---|---|"]
     for k, t in out["primary"].items():
         cmp_, tg = k.split(" | ")

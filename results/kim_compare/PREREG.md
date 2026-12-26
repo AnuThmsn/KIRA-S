@@ -372,3 +372,28 @@ architecture, unmodified (family "Kim", kim_f20_s{1,2,3}). Kim-pv is removed fro
 - final_runs.json: primary_comparator "Kim"; secondary_families / other_comparators empty; sensitivity_families ["Kim-long"];
   appendix_only ["Kim-pv"] (runs listed under appendix_families). No training change; S3 continues as queued
   (kim_f20_s2 / s3 are already in the queue).
+
+## Amendment 6 (2026-12-26 21:15, user decision; committed before any final-set evaluation — the final sets are untouched)
+
+**User decision:** the study uses only the noise-blind KIRA-NB. KIRA-σ is set aside (not compared, not claimed).
+**Reason:** on real scans the noise level is not given and must be estimated from the data; KIRA-σ depends on that estimate
+(unreliable at N = 1), KIRA-NB does not. Decided before any final-set result (results/kim_compare/final/ empty).
+
+1. **Queue.** The S3 chain was stopped at 21:14 by killing only its loop shell; the training process of kira_nb_f20_s2 was not
+   interrupted (it continued from step 8,300 and finishes normally). kira_sig_f20_s1/s2/s3 were never started. Relaunched queue:
+   wait for kira_nb_f20_s2 (FINISHED) → kira_nb_f20_s3 → kim_f20_s2 → kim_f20_s3 → health checks on the new finals
+   (kira_nb_f20_s1–s3, kim_f20_s2/s3; kim_pv_f20_s2/s3 for the appendix record). No --c1b run.
+2. **Holm family of 2:** KIRA-NB vs Kim (published H-CNN, unmodified), final_main CBF RMSE and ATT RMSE. Claim rule unchanged.
+   Secondary: KIRA-NB-pvU vs Kim; Kim-long sensitivity row (Kim-long vs Kim). Kim-pv stays appendix-only (Amendment 5).
+3. **KIRA-σ:** no final-set evaluation. Its existing checkpoints (lite2d_3, lite2d_3_s2/s3, lite2d_3_e20), development results,
+   HEALTH.md / HEALTH_TABLES.md entries and the C1b result (S2_SCREENING.md) stay on record unchanged, each file labelled
+   "set aside (Amendment 6)". The frozen configs kira_sig_f20_s{1,2,3} stay in configs/kim_compare/ unused. KIRA-σ may be re-added
+   later only as a separate, newly pre-registered analysis.
+4. **final_runs.json:** kira_families ["KIRA-NB"]; KIRA-σ removed from families (listed under set_aside_families); "c1b": false;
+   "set_aside": ["KIRA-σ"]. final_analyze.py prints the set-aside line and sizes the Holm family from kira_families (dry run on
+   development data: family of 2, no KIRA-σ rows). final_analyze / final_timing now read final_runs.json as UTF-8.
+5. **Stage R and PAPER_RESULTS:** rows KIRA-NB, H-CNN, NLLS-3 / NLLS-4 only.
+
+**Compute estimate (replaces §5 for the rest of S3):** kira_nb_f20_s2 remainder ≈ 0.5 h, kira_nb_f20_s3 ≈ 1.9 h, kim_f20_s2/s3
+≈ 2 × 1.1 h, health checks ≈ 0.3 h, final_eval (KIRA-NB × 3 incl. pvU, Kim × 3, Kim-long, Kim-pv × 3 appendix) ≈ 1.0 h, timing +
+analysis ≈ 0.3 h: ≈ 6.2 h remaining (KIRA-σ × 3 training, ≈ 6.5 h, removed). Stage R: 7 models × 3 subjects + NLLS ≈ 1 h.

@@ -1,5 +1,7 @@
 # S1 health tables (validation data only; thresholds from PREREG.md §6)
 
+> **KIRA-σ (lite2d_3 family, C1b sigma floor): set aside (Amendment 6).** Its entries below are kept on record unchanged; KIRA-σ is not compared or claimed in the final study (PREREG Amendment 6).
+
 ## 4.1a Convergence (relative val-loss improvement of the last 3 epochs; converged if all < 0.5 % or early stop)
 
 | Run | Epochs | Last-3 improvements | Early stop | Verdict |

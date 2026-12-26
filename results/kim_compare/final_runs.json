@@ -5,11 +5,6 @@
    "kira_nb_f20_s2",
    "kira_nb_f20_s3"
   ],
-  "KIRA-σ": [
-   "kira_sig_f20_s1",
-   "kira_sig_f20_s2",
-   "kira_sig_f20_s3"
-  ],
   "Kim": [
    "kim_f20_s1",
    "kim_f20_s2",
@@ -21,8 +16,7 @@
  },
  "primary_comparator": "Kim",
  "kira_families": [
-  "KIRA-NB",
-  "KIRA-σ"
+  "KIRA-NB"
  ],
  "secondary_families": [],
  "other_comparators": [],
@@ -31,8 +25,8 @@
  ],
  "pvu_family": "KIRA-NB",
  "final_shift_label": null,
- "c1b": true,
- "note": "PREREG Amendments 3-5: data frozen at SNR 2-30; Amendment 5 (user): only comparator = unmodified H-CNN (Kim); Kim-pv appendix-only (raw stats in appendix_kim_pv/, never in FINAL_TABLES); Kim-long sensitivity",
+ "c1b": false,
+ "note": "PREREG Amendments 3-6: data frozen at SNR 2-30; Amendment 5: only comparator = unmodified H-CNN (Kim), Kim-pv appendix-only; Amendment 6: KIRA-NB only (KIRA-σ set aside, never trained/evaluated on final sets); Holm family of 2; Kim-long sensitivity",
  "wording": [
   "H-CNN (Kim et al. 2023), unmodified architecture re-implemented from the official code; KIRA additionally uses tissue-fraction maps as input."
  ],
@@ -49,6 +43,16 @@
    "kim_pv_f20_s1",
    "kim_pv_f20_s2",
    "kim_pv_f20_s3"
+  ]
+ },
+ "set_aside": [
+  "KIRA-σ"
+ ],
+ "set_aside_families": {
+  "KIRA-σ": [
+   "kira_sig_f20_s1",
+   "kira_sig_f20_s2",
+   "kira_sig_f20_s3"
   ]
  }
 }
