@@ -108,6 +108,7 @@ def epoch_minutes(run):
 
 def main():
     FR = json.loads((OUT / "final_runs.json").read_text())
+    FR["families"] = {k: v for k, v in FR["families"].items() if k not in FR.get("appendix_only", [])}  # Amendment 5: never analysed
     fam = FR["families"]                  # name -> list of runs
     prim = FR["primary_comparator"]       # family name of the Kim comparator
     pairs = [(k, prim) for k in FR["kira_families"]]
@@ -134,7 +135,8 @@ def main():
         t["claim_improves"] = bool(t["verdict"] == "better" and h < 0.05)
         out["primary"][k] = t
     # secondary comparisons (not in the Holm family)
-    sec = [(x, prim) for x in FR.get("secondary_families", [])] + [(a, x) for a in FR["kira_families"] for x in FR.get("other_comparators", [])]
+    sec = ([(x, prim) for x in FR.get("secondary_families", [])] + [(a, x) for a in FR["kira_families"] for x in FR.get("other_comparators", [])]
+           + [(x, prim) for x in FR.get("sensitivity_families", [])])
     if "KIRA-NB-pvU" in S:
         sec.append(("KIRA-NB-pvU", prim))
     for a, b in sec:
@@ -202,8 +204,11 @@ def main():
 def tables(out, FR):
     L = ["# Final test (single evaluation of the frozen final models)", "",
          f"Families: " + "; ".join(f"{k} = {', '.join(v)}" for k, v in FR["families"].items()) + f". Primary comparator: {FR['primary_comparator']}.",
-         "KIRA-NB and Kim see the same ASL data; KIRA additionally uses tissue-fraction maps. KIRA-σ additionally uses σ̂ estimated from the "
-         "same data. Fixed, equal training budget (20 epochs, 89,920 slabs, early stopping allowed after 56,250).", ""]
+         *(FR.get("wording") or ["KIRA-NB and Kim see the same ASL data; KIRA additionally uses tissue-fraction maps."]),
+         "KIRA-σ additionally uses σ̂ estimated from the same data. Fixed, equal training budget (20 epochs, 89,920 slabs, early stopping "
+         "allowed after 56,250).", ""]
+    if FR.get("labels"):
+        L += ["Labels: " + "; ".join(f"{k} = {v}" for k, v in FR["labels"].items()) + ".", ""]
     if FR.get("final_shift_label"):
         L += [f"final_shift: {FR['final_shift_label']}.", ""]
     L += ["## Table 1. final_main (300 patches), 3-seed mean ± SD", "",

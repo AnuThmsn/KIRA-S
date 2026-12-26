@@ -1,11 +1,13 @@
 """S3: evaluate one FINAL model exactly once on the final test sets, then on the development sets (PREREG §8, Amendments 1-2).
 
-python code/kim_compare/final_eval.py <run> [--c1b] [--pvu]
+python code/kim_compare/final_eval.py <run> [--c1b] [--pvu] [--appendix]
   final sets  : final_main (300; all strata, per-SNR), final_snr (6 levels x 30; floored inputs as test_snr_slab), final_shift,
                 final_ood                                    -> results/kim_compare/final/<run>/final_*.npz
   --pvu       : KIRA-NB only, final_main again with pv = 1/3 everywhere (Amendment 1 A1)  -> final_main_pvu.npz
   development : test_main, test_snr_slab, Bench-H subset (labelled development)          -> dev_*.npz
   --c1b       : KIRA-σ with the C1b sigma floor (Amendment 2), part of the method if C1b was kept
+  --appendix  : Amendment 5: appendix-only model (Kim-pv); raw statistics go to results/kim_compare/appendix_kim_pv/<run>/
+                and are never read by final_analyze / FINAL_TABLES / PAPER_RESULTS
 Stats: per-patch sufficient statistics [2 (cbf, att), P, S strata, 9] (metrics.suff), KIRA calibration sums.
 Refuses if results/kim_compare/final/<run>/final_main.npz exists (each final model is tested once) or the run is not FINISHED.
 Records the git commit and the checkpoint SHA-256.
@@ -39,6 +41,7 @@ import sig_eval as SE  # noqa: E402
 
 WT = Path(__file__).resolve().parents[2]
 OUTR = WT / "results" / "kim_compare" / "final"
+RES_APPENDIX = WT / "results" / "kim_compare" / "appendix_kim_pv"   # Amendment 5: appendix-only models
 FINAL = envguard.KIRA_ROOT / "data" / "final"
 LEVELS = ["noise_free", "10", "20", "30", "40", "50"]
 
@@ -89,8 +92,8 @@ def run_patches(M, it, floored=False, pvu=False):
                 **{f"calib_{k}": v for k, v in cal.items()})
 
 
-def main(run, c1b=False, pvu=False):
-    out = OUTR / run
+def main(run, c1b=False, pvu=False, appendix=False):
+    out = (RES_APPENDIX if appendix else OUTR) / run
     if (out / "final_main.npz").exists():
         raise SystemExit("already tested: each final model is tested once")
     if not (HH.CK / run / "FINISHED").exists():
@@ -134,4 +137,4 @@ def main(run, c1b=False, pvu=False):
 if __name__ == "__main__":
     a = sys.argv[1:]
     for r in [x for x in a if not x.startswith("--")]:
-        main(r, "--c1b" in a, "--pvu" in a)
+        main(r, "--c1b" in a, "--pvu" in a, "--appendix" in a)

@@ -352,3 +352,23 @@ Numbers from health.py (results/kim_compare/health/, a4_decisions.json, code/kim
 - **B not triggered:** Kim's final budget stays 20 epochs; kim_long_s1 is a single-seed sensitivity row (final sets evaluated once).
 - Frozen family map: results/kim_compare/final_runs.json. Remaining S3 training: kim_pv_f20_s2/s3, kira_nb_f20_s1/2/3,
   kira_sig_f20_s1/2/3, kim_f20_s2/s3. Every final model gets a health check (val only) before the single final-set evaluation.
+
+## Amendment 5 (2026-12-26, user decision; committed before any final-set evaluation — the final sets are untouched)
+
+**User decision (external validity, made before any final-set result):** the study compares KIRA only against the published H-CNN
+architecture, unmodified (family "Kim", kim_f20_s{1,2,3}). Kim-pv is removed from the comparison.
+
+- **Disclosure:** this reverses Amendment 4's choice of primary comparator (Kim-pv) after Kim-pv's validation results were seen
+  (val CBF RMSE 5.559 vs Kim 5.919). No final-set result existed when the change was made (results/kim_compare/final/ empty).
+- **Holm family of 4:** KIRA-NB vs Kim and KIRA-σ vs Kim, final_main CBF and ATT RMSE. Claim rule unchanged.
+- **Secondary (reported, outside the Holm family):** KIRA-NB-pvU vs Kim (Amendment 1 A1); Kim-long (kim_long_s1) as a single-seed
+  sensitivity row (Kim-long vs Kim).
+- **Kim-pv:** no comparisons, tables, verdicts or claims. Checkpoints and validation results stay on record (not deleted).
+  kim_pv_f20_s{1,2,3} are evaluated once on the final sets so the record is complete; raw statistics are written only to
+  results/kim_compare/appendix_kim_pv/ (final_eval.py --appendix) and are not used in FINAL_TABLES or PAPER_RESULTS
+  (final_analyze.py drops any family listed in final_runs.json "appendix_only").
+- **Wording everywhere:** "H-CNN (Kim et al. 2023), unmodified architecture re-implemented from the official code; KIRA additionally
+  uses tissue-fraction maps as input."
+- final_runs.json: primary_comparator "Kim"; secondary_families / other_comparators empty; sensitivity_families ["Kim-long"];
+  appendix_only ["Kim-pv"] (runs listed under appendix_families). No training change; S3 continues as queued
+  (kim_f20_s2 / s3 are already in the queue).

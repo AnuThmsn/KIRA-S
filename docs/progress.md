@@ -506,3 +506,8 @@ then D2 (E127), then KIRA_LITE_L3_SUMMARY.
 - kim_f20_s1 (19 ep, val CBF/ATT RMSE 5.919 / 0.2352), kim_pv_f20_s1 (20 ep, 5.559 / 0.2293), kim_long_s1 (28 ep, 5.919 / 0.2301).
 - A2 triggered (Kim-pv CBF ratio 0.939 < 0.95): Kim-pv = primary comparator, Kim secondary. B not triggered (Kim-long sensitivity row).
 - final_runs.json written; S3 training of the remaining 10 runs started.
+
+## 2026-12-26 — PREREG Amendment 5 (user): comparator = unmodified H-CNN only; Kim-pv appendix-only
+- final_runs.json updated (primary Kim; Kim-long sensitivity; Kim-pv appendix_only). final_eval.py --appendix -> appendix_kim_pv/;
+  final_analyze.py drops appendix_only families and prints the wording/labels from final_runs.json; dry run on dev data OK
+  (no Kim-pv rows). No final-set evaluation yet; S3 training continues.
