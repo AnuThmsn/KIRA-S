@@ -501,3 +501,8 @@ then D2 (E127), then KIRA_LITE_L3_SUMMARY.
 - C2 (robust_share 0.2) NOT kept: val_shift CBF RMSE 40.92 → 37.55 but val guard fails (CBF 5.062 > 5.021, ATT 0.1877 > 0.1809).
 - C3 (SNR prior 2–30) KEPT: val_snr SNR 3 CBF 9.420 → 9.316; val CBF 4.990, ATT 0.1788 (within guard). No combination run.
 - Frozen data: SNR 2–30 for every model. Final configs written (make_final_configs.py). Kim pv flag: regress 32/32 identical, tests pass.
+
+## 2026-12-26 — Kim decision runs + PREREG Amendment 4
+- kim_f20_s1 (19 ep, val CBF/ATT RMSE 5.919 / 0.2352), kim_pv_f20_s1 (20 ep, 5.559 / 0.2293), kim_long_s1 (28 ep, 5.919 / 0.2301).
+- A2 triggered (Kim-pv CBF ratio 0.939 < 0.95): Kim-pv = primary comparator, Kim secondary. B not triggered (Kim-long sensitivity row).
+- final_runs.json written; S3 training of the remaining 10 runs started.

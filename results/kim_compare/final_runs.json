@@ -1,0 +1,45 @@
+{
+ "families": {
+  "KIRA-NB": [
+   "kira_nb_f20_s1",
+   "kira_nb_f20_s2",
+   "kira_nb_f20_s3"
+  ],
+  "KIRA-σ": [
+   "kira_sig_f20_s1",
+   "kira_sig_f20_s2",
+   "kira_sig_f20_s3"
+  ],
+  "Kim-pv": [
+   "kim_pv_f20_s1",
+   "kim_pv_f20_s2",
+   "kim_pv_f20_s3"
+  ],
+  "Kim": [
+   "kim_f20_s1",
+   "kim_f20_s2",
+   "kim_f20_s3"
+  ],
+  "Kim-long": [
+   "kim_long_s1"
+  ]
+ },
+ "primary_comparator": "Kim-pv",
+ "kira_families": [
+  "KIRA-NB",
+  "KIRA-σ"
+ ],
+ "secondary_families": [
+  "Kim"
+ ],
+ "other_comparators": [
+  "Kim"
+ ],
+ "sensitivity_families": [
+  "Kim-long"
+ ],
+ "pvu_family": "KIRA-NB",
+ "final_shift_label": null,
+ "c1b": true,
+ "note": "PREREG Amendments 3-4: data frozen at SNR 2-30; A2 triggered (Kim-pv primary), B not triggered (Kim-long sensitivity, 1 seed)"
+}

@@ -1,0 +1,24 @@
+{
+ "baseline": {
+  "run": "kim_f20_s1",
+  "cbf": 5.919028692639979,
+  "att": 0.23523172180340626
+ },
+ "A2_kim_pv": {
+  "run": "kim_pv_f20_s1",
+  "cbf": 5.55934373202959,
+  "att": 0.22929098385265914,
+  "ratio_cbf": 0.9392324350348834,
+  "ratio_att": 0.9747451665736134,
+  "triggered": true
+ },
+ "B_kim_long": {
+  "run": "kim_long_s1",
+  "cbf": 5.918707139821787,
+  "att": 0.23005802141711817,
+  "ratio_cbf": 0.9999456747323101,
+  "ratio_att": 0.9780059409223217,
+  "triggered": false
+ },
+ "plan": "primary comparator Kim-pv (20 epochs): train kim_pv_f20_s2/s3; Kim (kim_f20_s1..s3) secondary"
+}

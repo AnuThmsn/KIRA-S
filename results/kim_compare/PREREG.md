@@ -332,3 +332,23 @@ Applies the Amendment 2 rules mechanically; no rule was changed after seeing res
 - The Kim pv_input flag defaults to off: regress.py check 32/32 bit-identical with strict load; tests_kim.py all pass.
 - **Next (Amendment 2 item 5):** kim_f20_s1, kim_pv_f20_s1, kim_long_s1 → health.py eval on val → A2 / B rules (Amendment 4) →
   remaining S3 runs.
+
+## Amendment 4 (2026-12-26, Amendment 1 A2 / B rules settled on val; committed before any remaining S3 run)
+
+Rule (Amendment 1): candidate triggers if its val RMSE (best-val checkpoint, brain voxels) < 0.95 × kim_f20_s1 for CBF or ATT.
+Numbers from health.py (results/kim_compare/health/, a4_decisions.json, code/kim_compare/a4_decide.py):
+
+| Run | val CBF RMSE | ratio | val ATT RMSE | ratio | triggered |
+|---|---|---|---|---|---|
+| kim_f20_s1 (19 epochs, early stop) | 5.9190 | 1 | 0.23523 | 1 | — |
+| kim_pv_f20_s1 (20 epochs) | 5.5593 | 0.939 | 0.22929 | 0.975 | **yes (CBF)** |
+| kim_long_s1 (28 epochs, early stop; best epoch 25) | 5.9187 | 1.000 | 0.23006 | 0.978 | no |
+
+- **A2 triggered: Kim-pv is the primary comparator** (kim_pv_f20_s{1,2,3}; seeds 4321 / 5678 configs written by
+  make_final_configs.py '{"snr": [2.0, 30.0]}' --kim-pv-seeds; each differs from kim_f20_s{k} only in arch.kim_pv_input). The
+  Holm family of 4 is KIRA-NB vs Kim-pv and KIRA-σ vs Kim-pv on final_main CBF and ATT RMSE. **Kim (kim_f20_s{1,2,3}) is kept as a
+  secondary comparator** (KIRA vs Kim and Kim vs Kim-pv reported, outside the Holm family). With Kim-pv as comparator both arms
+  use tissue-fraction maps; KIRA-NB-pvU (A1) remains a secondary lower bound.
+- **B not triggered:** Kim's final budget stays 20 epochs; kim_long_s1 is a single-seed sensitivity row (final sets evaluated once).
+- Frozen family map: results/kim_compare/final_runs.json. Remaining S3 training: kim_pv_f20_s2/s3, kira_nb_f20_s1/2/3,
+  kira_sig_f20_s1/2/3, kim_f20_s2/s3. Every final model gets a health check (val only) before the single final-set evaluation.

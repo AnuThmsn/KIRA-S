@@ -2,6 +2,7 @@
 
 python code/kim_compare/make_final_configs.py <data_changes_json>
   data_changes_json: e.g. '{"robust_share": 0.2, "snr": [2.0, 30.0]}' ({} = none). Applied identically to every model (fairness rule).
+--kim-pv-seeds (Amendment 4): writes only kim_pv_f20_s{2,3}.
 Writes kira_nb_f20_s{1,2,3}, kira_sig_f20_s{1,2,3}, kim_f20_s{1,2,3}, kim_pv_f20_s1, kim_long_s1 (refuses to overwrite).
 Schedule = configs/lite2d_3_e20.yaml: budget 90,000, early_stop_after 56,250, patience 3 (Kim-long: 179,840 / 112,500).
 """
@@ -68,5 +69,20 @@ def main(dc):
     write("kim_long_s1", c, f"Kim-long (Amendment 1 B): kim_f20_s1 with 40 epochs (179,840 slabs, early stop after 112,500), seed 1234, {note_dc}")
 
 
+def kim_pv_seeds(dc):
+    """Amendment 4 (A2 triggered): Kim-pv seeds 4321 / 5678 = kim_f20_s{2,3} + pv input channels."""
+    note_dc = f"data changes {json.dumps(dc)}" if dc else "no data changes"
+    for k in (2, 3):
+        c = base("kim_compare/kim_paper3_scaled_s1.yaml")
+        c["train"].update(budget=90000, early_stop_after=56250)
+        apply_data(c, dc)
+        c["arch"]["kim_pv_input"] = True
+        c["seed"] = SEEDS[k]
+        write(f"kim_pv_f20_s{k}", c, f"Kim-pv (Amendment 4, primary comparator): kim_f20_s{k} + pv input channels, seed {SEEDS[k]}, {note_dc}")
+
+
 if __name__ == "__main__":
-    main(json.loads(sys.argv[1]) if len(sys.argv) > 1 else {})
+    if len(sys.argv) > 2 and sys.argv[2] == "--kim-pv-seeds":   # python make_final_configs.py <data_changes_json> --kim-pv-seeds
+        kim_pv_seeds(json.loads(sys.argv[1]))
+    else:
+        main(json.loads(sys.argv[1]) if len(sys.argv) > 1 else {})
