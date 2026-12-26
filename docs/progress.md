@@ -522,3 +522,12 @@ then D2 (E127), then KIRA_LITE_L3_SUMMARY.
   lite2d_nb_3 / kira_nb_c3_s1; all flags finite gradients), train_nbs.py, make_nbs_configs.py (nbs_S1–S8_s1 written),
   s7_decide.py (TOST-style rule, margins CBF ±0.0769 / ATT ±0.00179 s), s7_flag.py; health.py backward-compatible additions.
 - Ablation partial-status report given to the user (read-only; nothing started on lite2d-ablations).
+
+## 2026-12-27 — S3 training + health done (final models, val only; no final-set evaluation)
+- kira_nb_f20_s1/s2/s3: 20 epochs each; val CBF RMSE 4.755 / 4.770 / 4.742 (mean 4.756, SD 0.014), ATT 0.1724 / 0.1735 / 0.1733 s
+  (mean 0.1731, SD 0.0006).
+- kim_f20_s1/s2/s3: 19 / 18 / 19 epochs (early stop); val CBF 5.919 / 5.930 / 6.007 (mean 5.952, SD 0.048), ATT 0.2352 / 0.2303 /
+  0.2349 (mean 0.2335, SD 0.0027).
+- kim_pv_f20_s1/s2/s3 (appendix only, Amendment 5): val CBF 5.559 / 5.752 / 5.505, ATT 0.2293 / 0.2252 / 0.2214.
+- Health JSONs written for the new runs (no NaN/Inf). regress.py check before screening: 32/32 identical, strict load OK.
+- Amendment 7 screening chain started automatically after this (baseline kira_nb_c3_s1 re-evaluation first).
