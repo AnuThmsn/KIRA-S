@@ -562,3 +562,14 @@ then D2 (E127), then KIRA_LITE_L3_SUMMARY.
   +0.00019] s (margin ±0.00173) → equivalent → KIRA-NB-min (33,772 params; KIRA-NB without the CBF stream) is the primary model;
   KIRA-NB reported as the full model. Supporting rows (not deciding): val_shift CBF +0.111 / ATT +0.0021 (worse), val_ood
   −0.021 / −0.0005, val_snr levels −0.002 … −0.043 CBF.
+
+## 2026-12-27 — Amendment 8 freeze + single final evaluation + analysis (STOP before Stage R)
+- Amendment 8 committed ba7cf28 at 15:27 (its header says "≈ 15:40"; the commit time is the correct one), before any final-set
+  evaluation. Final evaluation 15:27–16:25, once per model (13 runs; Kim-pv appendix only), then final_timing + final_analyze.
+- Holm family (KIRA-NB-min vs Kim, final_main): CBF Δ −0.319 [−0.665, +0.030], p_Holm 0.091 → inconclusive (no CBF claim);
+  ATT Δ −0.0585 [−0.0634, −0.0534] s, p_Holm 0.002 → better ("improves on H-CNN" allowed for ATT only).
+- Secondary: KIRA-NB vs Kim CBF inconclusive / ATT better; KIRA-NB-min-pvU vs Kim CBF inconclusive / ATT better; Kim-long vs Kim
+  better on both (small: −0.045 / −0.0037 s).
+- Notable worse rows for KIRA-NB-min vs Kim: final_shift (CBF +6.40, ATT +0.053 s), final_main SNR 3 CBF (+1.32), bands A/B and
+  lesion-free CBF (+0.59…+0.70), infarct ATT (+0.22 s). Better: SNR ≥ 15 and noise-free CBF, band C, independent / hyper lesions.
+- Results: results/kim_compare/FINAL_TABLES.md, final_analysis.json, final/, appendix_kim_pv/ (raw only).
