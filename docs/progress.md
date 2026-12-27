@@ -547,3 +547,18 @@ then D2 (E127), then KIRA_LITE_L3_SUMMARY.
   (Δ +0.00064 [−0.00063, +0.00210]) → rejected (ATT upper bound beyond +0.00179 s). Greedy stops; S6 skipped.
 - KIRA-NB-min = KIRA-NB + S4 (no CBF stream; 33,772 params vs 36,044). kira_nbmin_f20_s1–s3 configs differ from kira_nb_f20_s{k}
   only by arch.nbs / arch.cbf_stream and the run name; training (S3 budget).
+
+## 2026-12-27 — KIRA-NB-min training; seed 3 interruption
+- kira_nbmin_f20_s1 (20 ep) and kira_nbmin_f20_s2 (20 ep) finished.
+- kira_nbmin_f20_s3 stopped at 14:34 (early in epoch 14) with a transient "CUDA error: an illegal memory access" inside
+  torch.unique in the simulator (log kept: logs/kira_nbmin_f20_s3_train_crash1.out). Resumed at 14:39 with train.py's built-in
+  resume from epoch_0013.pt (weights, optimizer, scheduler and AMP scaler restored; batch data are seeded by the patch count, so
+  the data sequence is unchanged; only the torch global RNG state is not restored). No other change.
+- kira_nbmin_f20_s3 finished (20 ep) after the resume. Val CBF / ATT RMSE: s1 4.748 / 0.1717, s2 4.815 / 0.1740, s3 4.706 / 0.1730
+  (mean 4.756 / 0.17293).
+
+## 2026-12-27 — Amendment 7 item 8: primary model = KIRA-NB-min
+- KIRA-NB-min vs KIRA-NB (3-seed means, val): Δ CBF +0.000 [−0.009, +0.011] (margin ±0.0476), Δ ATT −0.00014 [−0.00051,
+  +0.00019] s (margin ±0.00173) → equivalent → KIRA-NB-min (33,772 params; KIRA-NB without the CBF stream) is the primary model;
+  KIRA-NB reported as the full model. Supporting rows (not deciding): val_shift CBF +0.111 / ATT +0.0021 (worse), val_ood
+  −0.021 / −0.0005, val_snr levels −0.002 … −0.043 CBF.
