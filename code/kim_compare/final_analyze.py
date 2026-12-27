@@ -114,8 +114,9 @@ def main():
     pairs = [(k, prim) for k in FR["kira_families"]]
     S = {f: {nm: [load(r, nm) for r in runs] for nm in ["final_main", "final_shift", "final_ood"] + [f"final_snr_{lv}" for lv in LEVELS]}
          for f, runs in fam.items()}
-    if FR.get("pvu_family"):
-        S["KIRA-NB-pvU"] = {"final_main": [load(r, "final_main_pvu") for r in fam[FR["pvu_family"]]]}
+    pvu = f"{FR['pvu_family']}-pvU" if FR.get("pvu_family") else None   # "KIRA-NB-pvU" when pvu_family is KIRA-NB (Amendment 7: the primary model)
+    if pvu:
+        S[pvu] = {"final_main": [load(r, "final_main_pvu") for r in fam[FR["pvu_family"]]]}
     st = lambda f, nm: [x["stats"] for x in S[f][nm]]  # noqa: E731
     strata = S[prim]["final_main"][0]["strata"]
     si_all = strata.index("all")
@@ -137,8 +138,8 @@ def main():
     # secondary comparisons (not in the Holm family)
     sec = ([(x, prim) for x in FR.get("secondary_families", [])] + [(a, x) for a in FR["kira_families"] for x in FR.get("other_comparators", [])]
            + [(x, prim) for x in FR.get("sensitivity_families", [])])
-    if "KIRA-NB-pvU" in S:
-        sec.append(("KIRA-NB-pvU", prim))
+    if pvu:
+        sec.append((pvu, prim))
     for a, b in sec:
         for ti, tg in enumerate(TG):
             r = boot(st(a, "final_main"), st(b, "final_main"), ti, si_all, idx=idx)
