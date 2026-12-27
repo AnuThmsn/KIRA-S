@@ -531,3 +531,19 @@ then D2 (E127), then KIRA_LITE_L3_SUMMARY.
 - kim_pv_f20_s1/s2/s3 (appendix only, Amendment 5): val CBF 5.559 / 5.752 / 5.505, ATT 0.2293 / 0.2252 / 0.2214.
 - Health JSONs written for the new runs (no NaN/Inf). regress.py check before screening: 32/32 identical, strict load OK.
 - Amendment 7 screening chain started automatically after this (baseline kira_nb_c3_s1 re-evaluation first).
+
+## 2026-12-27 — Amendment 7 screening done (val, seed 1234, 8 epochs; committed 000e681)
+- ACCEPTED: S4 (no CBF stream; Δ CBF −0.036 [−0.061, −0.010], Δ ATT −0.00038 [−0.00120, +0.00045]) and S6 (no edge loss;
+  +0.002 [−0.015, +0.018], +0.00020 [−0.00047, +0.00080]).
+- Rejected: S3 (worse on both), S8 (worse on both), S2 / S5 / S7 (ATT CI beyond +0.00179 s), S1 (ATT inside the margin with a
+  significant loss; CBF CI lower bound −0.097 beyond −0.0769, i.e. a possible gain larger than the margin — the pre-registered
+  rule is two-sided and is applied as written).
+- S2 flag: matched ATT-SD threshold 0.159 s (39.25 % flagged), κ = 0.495 vs the mixture flag.
+- Greedy: step 1 = S4 (nbs_S4_s1), step 2 = S4 + S6 (nbs_G2_s1, training). Then KIRA-NB-min ×3 (kira_nbmin_f20_s1–s3) on the
+  last passing set, health, s7_decide final (chained, bg).
+
+## 2026-12-27 — Amendment 7 greedy done
+- Step 1 S4 (nbs_S4_s1): ACCEPTED. Step 2 S4 + S6 (nbs_G2_s1): val CBF 4.993 (Δ +0.003 [−0.020, +0.025]), ATT 0.17947
+  (Δ +0.00064 [−0.00063, +0.00210]) → rejected (ATT upper bound beyond +0.00179 s). Greedy stops; S6 skipped.
+- KIRA-NB-min = KIRA-NB + S4 (no CBF stream; 33,772 params vs 36,044). kira_nbmin_f20_s1–s3 configs differ from kira_nb_f20_s{k}
+  only by arch.nbs / arch.cbf_stream and the run name; training (S3 budget).
