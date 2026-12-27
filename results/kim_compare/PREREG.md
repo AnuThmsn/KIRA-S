@@ -459,3 +459,39 @@ analysis ≈ 0.3 h: ≈ 6.2 h remaining (KIRA-σ × 3 training, ≈ 6.5 h, remov
 screening 8 runs × ≈ 0.8 h (incl. health) ≈ 6.5 h; greedy ≤ (accepted − 1) runs × 0.8 h ≤ 5.6 h; KIRA-NB-min 3 × ≈ 1.9 h ≈ 5.7 h
 + health 0.2 h; final evaluation (KIRA-NB ×3 + pvU, KIRA-NB-min ×3 + pvU, Kim ×3, Kim-long, Kim-pv ×3 appendix) ≈ 1.5 h; timing +
 analysis 0.3 h. Total after S3 training ≈ 14–20 h (finish ≈ 17:00–23:00 on 2026-12-27).
+
+## Amendment 8 (2026-12-27 ≈ 15:40; checkpoint freeze per Amendment 7 item 9; committed before any final-set evaluation — the final sets are untouched)
+
+Outcome of Amendment 7 (all on val; results/kim_compare/simplify/): screening accepted S4 (no CBF stream) and S6 (no edge
+loss); greedy step S4 + S6 failed (ATT CI upper bound +0.00210 > +0.00179 s), so KIRA-NB-min = KIRA-NB + S4. KIRA-NB-min (3 seeds)
+is equivalent to KIRA-NB (3 seeds) by item 8 (Δ CBF +0.000 [−0.009, +0.011], margin ±0.0476; Δ ATT −0.00014 [−0.00051, +0.00019] s,
+margin ±0.00173) → **primary model = KIRA-NB-min**; KIRA-NB is reported as the full model (secondary row).
+kira_nbmin_f20_s3 was interrupted once by a transient CUDA error at epoch 14 and resumed from its epoch-13 checkpoint with
+train.py's built-in resume (docs/progress.md).
+
+final_runs.json: families KIRA-NB-min, KIRA-NB, Kim, Kim-long (+ Kim-pv appendix only); kira_families [KIRA-NB-min];
+secondary_families [KIRA-NB]; sensitivity [Kim-long]; pvu_family KIRA-NB-min (KIRA-NB also evaluated with --pvu, reported only).
+**Holm family = KIRA-NB-min vs Kim (CBF, ATT RMSE on final_main).** Secondary: KIRA-NB vs Kim, KIRA-NB-min-pvU vs Kim, Kim-long
+vs Kim. final_analyze.py now labels the pvU row after pvu_family (output for KIRA-NB unchanged; commit 65864cd).
+
+Frozen checkpoints (best.pt SHA-256; each matches the health record):
+
+| Run | SHA-256 |
+|---|---|
+| kira_nb_f20_s1 | `a4e293a746299576c38500f4a82d43d06d571111cefd94b13a4b1bc5f1cebfe5` |
+| kira_nb_f20_s2 | `82a87cdec2fa0caaf8d23c44a393ce0bfb7e870e574191179758cbed9cf557d4` |
+| kira_nb_f20_s3 | `2728c715c19485577c7202e11ebd23cacff27566456ebd7f13ba807911afa1ea` |
+| kira_nbmin_f20_s1 | `a836ac87b9fe33fdf287afe4de0bbba9d0c56ba778060047f48a24b64c6ce264` |
+| kira_nbmin_f20_s2 | `459af312d76db1d5068ff7694f8e2f68ed0181033482eca5eb70e55463ac94e2` |
+| kira_nbmin_f20_s3 | `2ccde084287fe3dc1152fd10caedcf5260103a6204a4b647770701785ea2040a` |
+| kim_f20_s1 | `441d0f578f13ae2379c8e621a369de9a3f7a975743b03c53750b06c71a6ccfc1` |
+| kim_f20_s2 | `c16132806203492f8285a609ab49c2145b125f6a1f05b01f1f0d2b07ead89645` |
+| kim_f20_s3 | `fa86a4a854565475856196a4a801b1af8c1111cbfcf4b23335cd2ee4974f4a44` |
+| kim_long_s1 | `462f82c60b7dfdc7fd5fb43e2a8a67db04186ebef2919f48031a7db6cb6ac161` |
+| kim_pv_f20_s1 | `28cf1d05bb34b852f862b178b269226c17486b0d3eb0f95f8de4f58a0c64efae` |
+| kim_pv_f20_s2 | `a92d0d32de51f5427964301ad876ed765d5fa433354999e90f81de29d1aaa030` |
+| kim_pv_f20_s3 | `ab75b893c2ffa461691cca0b3c13d70143d43abb0d5e5e11c1f230db4e3090e0` |
+
+Final evaluation, once per model (final_eval.py refuses a second run): KIRA-NB-min ×3 and KIRA-NB ×3 with --pvu; Kim ×3;
+kim_long_s1; kim_pv_f20_s1–s3 with --appendix (raw statistics only, results/kim_compare/appendix_kim_pv/). Then final_timing.py
+and final_analyze.py → FINAL_TABLES.md. Stage R is not started.
