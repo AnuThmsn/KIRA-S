@@ -576,3 +576,10 @@ then D2 (E127), then KIRA_LITE_L3_SUMMARY.
 
 ## 2026-12-28 kim-explore Stage X0 (exploratory, post-hoc)
 Read-only inventory done: results/kim_explore/X0_INVENTORY.md. ALL = 4 PLDs {1.525, 2.025, 2.525, 3.025}; official H-CNN = 6-PLD + timing only (TF 2.20 already installed, no install); estimate about 15 h. STOPPED, awaiting go-ahead. No runs, no push.
+
+## 2026-12-28/29 kim-explore setting ALL started (exploratory, post-hoc)
+- PREREG_EXPLORE.md committed e316c5a before any run (user decisions 0-4 of 2026-12-28).
+- ALL configs = frozen configs with plds_base (exactly 1.525/2.025/2.525/3.025 s); H-CNN-ALL whitening mean 0.0031747 (kim_stats procedure, ALL PLDs).
+- Exp 1: official weights extracted (TF 2.20, CPU, read-only); head order from official code (y = ATT); NumPy check PASS max |diff| 4.5e-11.
+- Analysis code reproduces the frozen P3 final verdicts exactly (CBF -0.319 [-0.665, +0.030]; ATT -0.0585 [-0.0634, -0.0534]).
+- Training queue (KIRA-NB-min-ALL s1-3, H-CNN-ALL s1-3) started 23:52; phase 2 (DNN-H-ALL, health, freeze, eval, Exp 1, NLLS, Bayes, tables) queued after it. Stop after ALL tables.
