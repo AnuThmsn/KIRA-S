@@ -221,5 +221,12 @@ def patch_health(setting):
                 return fam
         return _orig_family(run)
 
+    _orig_ks = HH.kira_specific
+
+    def kira_specific(o, db, acc):                  # KIRA-only outputs (pi / logvar): skipped for DNN-H and published weights
+        if "pi" in o:
+            _orig_ks(o, db, acc)
+
+    HH.kira_specific = kira_specific
     HH.cfg_path, HH.Model, HH.Recorder, HH.loss_mask_report, HH.family = cfg_path, Model, Recorder, loss_mask_report, family
     return HH
