@@ -1,0 +1,39 @@
+# kim_all_s1 (kim-explore, EXPLORATORY, PREREG_EXPLORE.md 2): copy of configs/kim_compare/kim_f20_s1.yaml with
+# only train.name, train.plds = plds_base (1.525/2.025/2.525/3.025 s) and arch.kim_whiten_mean (ALL) changed.
+# kim_f20_s1 (PREREG, frozen final configuration): Kim H-CNN (scaled, faithful) + lite2d_3_e20 schedule, seed 1234, data changes {"snr": [2.0, 30.0]}
+train:
+  name: kim_all_s1
+  model: kim_paper
+  plds: plds_base
+  patch:
+  - 6
+  - 48
+  - 48
+  budget: 90000
+  epoch_patches: 4500
+  early_stop_after: 56250
+  patience: 3
+  batch: 8
+  accum: 1
+  warmup_frac: 0.05
+  robust_share: 0.0
+  lr: 0.001
+  weight_decay: 0.0
+  lam:
+    resid: 0.0
+  resynth_plds: acquired_plus_dense_from_first
+  edge_axes:
+  - 2
+  - 3
+arch:
+  kim_paper: true
+  kim_target: scaled
+  kim_whiten_mean: 0.0031746840554387357
+  kim_att_limit_s: 3.025
+  kim_bias_init: null
+seed: 1234
+sim:
+  noise:
+    snr:
+    - 2.0
+    - 30.0
