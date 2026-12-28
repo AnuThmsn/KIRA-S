@@ -1,0 +1,3 @@
+# kim-explore: large or third-party files are never committed
+dnnh/data/
+exp1/official_weights.npz
