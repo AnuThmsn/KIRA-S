@@ -1,0 +1,64 @@
+{
+ "label": "EXPLORATORY (post-hoc), Experiment 1 conversion check",
+ "threshold": 1e-05,
+ "max_abs_diff": 4.547473508864641e-11,
+ "verdict": "PASS",
+ "compared": "NumPy float64 Keras graph vs converted PyTorch layers in float64; fp32_rel_diff_* = deployed fp32 trunk, information only",
+ "trials": [
+  {
+   "trial": 0,
+   "input_sd": 0.5,
+   "max_abs_diff_att": 9.777068044058979e-12,
+   "max_abs_diff_cbf": 3.410605131648481e-13,
+   "fp32_rel_diff_att": 7.330065359028871e-07,
+   "fp32_rel_diff_cbf": 5.915718929994281e-07,
+   "att_range": [
+    410.5900688391338,
+    3647.8773903954752
+   ],
+   "cbf_range": [
+    13.838636457858117,
+    169.1055592853334
+   ],
+   "frac_nonzero_att": 1.0,
+   "frac_nonzero_cbf": 1.0
+  },
+  {
+   "trial": 1,
+   "input_sd": 1.0,
+   "max_abs_diff_att": 7.73070496506989e-12,
+   "max_abs_diff_cbf": 5.684341886080801e-13,
+   "fp32_rel_diff_att": 1.2632338437865907e-06,
+   "fp32_rel_diff_cbf": 1.068367936311889e-06,
+   "att_range": [
+    217.17370742022177,
+    3890.0734657988464
+   ],
+   "cbf_range": [
+    0.0,
+    184.36916477036067
+   ],
+   "frac_nonzero_att": 1.0,
+   "frac_nonzero_cbf": 0.9761904761904762
+  },
+  {
+   "trial": 2,
+   "input_sd": 3.0,
+   "max_abs_diff_att": 4.547473508864641e-11,
+   "max_abs_diff_cbf": 1.545430450278218e-12,
+   "fp32_rel_diff_att": 3.3021887550264464e-06,
+   "fp32_rel_diff_cbf": 1.9144616056189503e-06,
+   "att_range": [
+    0.0,
+    5347.2141127104305
+   ],
+   "cbf_range": [
+    0.0,
+    326.07790167296207
+   ],
+   "frac_nonzero_att": 0.9880952380952381,
+   "frac_nonzero_cbf": 0.7857142857142857
+  }
+ ],
+ "params": 18992
+}
