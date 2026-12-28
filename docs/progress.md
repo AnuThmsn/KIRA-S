@@ -573,3 +573,6 @@ then D2 (E127), then KIRA_LITE_L3_SUMMARY.
 - Notable worse rows for KIRA-NB-min vs Kim: final_shift (CBF +6.40, ATT +0.053 s), final_main SNR 3 CBF (+1.32), bands A/B and
   lesion-free CBF (+0.59…+0.70), infarct ATT (+0.22 s). Better: SNR ≥ 15 and noise-free CBF, band C, independent / hyper lesions.
 - Results: results/kim_compare/FINAL_TABLES.md, final_analysis.json, final/, appendix_kim_pv/ (raw only).
+
+## 2026-12-28 kim-explore Stage X0 (exploratory, post-hoc)
+Read-only inventory done: results/kim_explore/X0_INVENTORY.md. ALL = 4 PLDs {1.525, 2.025, 2.525, 3.025}; official H-CNN = 6-PLD + timing only (TF 2.20 already installed, no install); estimate about 15 h. STOPPED, awaiting go-ahead. No runs, no push.
