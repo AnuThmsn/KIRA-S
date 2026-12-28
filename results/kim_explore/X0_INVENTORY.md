@@ -64,3 +64,16 @@ ATT 0.5-3.0 s; each panel titled with its 1-99 % range.
 Disk on D:: checkpoints < 5 MB; prediction/stat files about 2-3 GB; DNN-H voxel data about 0.1 GB. D: has 42 GB free, so
 it stays above the 20 GB floor. Bayes on every voxel of every set would add about 8 h per setting; the voxel subset
 avoids that.
+
+## Addendum (2026-12-28, revised prompt with queued Stage F)
+- DNN-H now has 3 seeds (1234 / 4321 / 5678) in **each** setting: 6 runs, about 20-25 min each with data generation,
+  so about 2.3 h instead of 0.8 h. It is trained on voxel signals drawn from the frozen KIRA-NB-min simulator stream
+  (SNR 2-30, N 1-8, lesions, partial volume), not on lite2d_3's config as in Bench-H.
+- Proposed DNN-H budget rule (to pre-register): its own early-stopping rule (patience 10, up to 200 epochs) on the same
+  validation patches as KIRA. Matching the voxel-signal count KIRA sees in 20 epochs would take many hours for an MLP
+  that converges in minutes, so it would add compute without testing anything useful.
+- Exp 1 says "h5 arrays": the release is a TF checkpoint (.index/.data), not .h5. The arrays come from the checkpoint
+  through the installed TF 2.20, are saved once to .npz, and the NumPy check reads that .npz. h5py is not needed.
+- Revised total: **about 17 h** (under 30 h; no cuts needed).
+- Stage F (ADNI fine-tuning, branch adni-ft from adni-nb, local only, never pushed; results/adni_ft/ git-ignored first)
+  is queued. Nothing is done for it until Exp 1-3 are reported and the user says go; it then starts with F0 and stops.
