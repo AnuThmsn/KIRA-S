@@ -1,0 +1,29 @@
+{
+ "run": "dnnh_all_s2",
+ "setting": "ALL",
+ "ckpt_sha256": "6181443e227d0bbfe8458b92754068987a59f14ce635f513cf5db44a87a463fb",
+ "params": 79682,
+ "family": "DNN-H",
+ "label": "EXPLORATORY (post-hoc), kim-explore",
+ "commit": "268fc5c7923c5df6021140e568eff8d374258b5e",
+ "plds": [
+  1.525,
+  2.025,
+  2.525,
+  3.025
+ ],
+ "started": "2026-12-29 10:13:41",
+ "data_manifests": {
+  "final_main": "99205ee29864df24058ea8fc8be28234fd6f217bf31c342fadb7a5142a604ad6",
+  "final_shift": "627a267f0dd6b9ed32e35dc7011cbc9a9f675f5fb30ad39a092f0db209d63e49",
+  "final_ood": "31af8900fc03440395139a8829be944f83c1b511bccb1c53e0b9cfb4dd5aed1d",
+  "final_snr/noise_free": "dc421130715f455cfe53625859f68209e8f19b861c3e90cff30e50f95961bcb9",
+  "final_snr/10": "9d1f0fa28b2e6fdc4aa0c7599bf8c3b1ee8a38ae1e380c9d96297660defc2879",
+  "final_snr/20": "caa28e25b4ec3e823204294eee0a48b2052c56f8f829efd35b55737fd9a42595",
+  "final_snr/30": "81d89896d4a81f049445c632c19a8b89a6af835fa7de0a3c04c5d633d3a0ad9f",
+  "final_snr/40": "cc6c6dc79d4260df94ba1e0dcbee99cece24d64934b4c249a7f73bd4fbb7432a",
+  "final_snr/50": "32e2d8ded24529b260de0c8dcd16a0cea965f14c788d30d5a027439ac426740b"
+ },
+ "final_done": "2026-12-29 10:15:53",
+ "eval_time_s": 219.94402265548706
+}

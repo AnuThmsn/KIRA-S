@@ -200,13 +200,15 @@ def across(res):
 
 def figure(setting, res):
     import matplotlib
+    import matplotlib.ticker
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     sm = res.get(setting, {}).get("snr_main", {})
     ss = res.get(setting, {}).get("snr_slab", {})
     if not sm:
         return None
-    labs = [lab for lab in sm if "cal" not in lab and "PT-B" not in lab and "PT-C" not in lab]
+    # published-weights rows (PT-*) are in the tables only: their RMSE (up to ~76) would squash the learned-model curves
+    labs = [lab for lab in sm if "PT-" not in lab]
     colors = ["#1f5fbf", "#d0611a", "#2a9d4b", "#7a4bb5", "#a33b3b", "#3a8fa3", "#8a7a1f"]
     marks = ["o", "s", "^", "D", "v", "P", "X"]
     fig, ax = plt.subplots(2, 2, figsize=(10, 7.5))
@@ -222,6 +224,7 @@ def figure(setting, res):
                 yv = [d[x][0] for x in xs if x in d]
                 a.plot(xv, yv, color=colors[i % 7], marker=marks[i % 7], lw=2, ms=6, label=lab)
             a.set_xscale("log")
+            a.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
             a.set_xticks([float(x) if x != "noise_free" else 80.0 for x in xs])
             a.set_xticklabels([str(x) if x != "noise_free" else "∞" for x in xs])
             a.set_xlabel(xl)
@@ -229,7 +232,7 @@ def figure(setting, res):
             a.grid(alpha=0.25, lw=0.6)
             a.spines[["top", "right"]].set_visible(False)
     ax[0, 0].legend(fontsize=8, frameon=False)
-    fig.suptitle(f"EXPLORATORY (post-hoc) — setting {setting}: RMSE vs SNR (learned models: 3-seed means)", fontsize=10)
+    fig.suptitle(f"EXPLORATORY (post-hoc) — setting {setting}: RMSE vs SNR (learned models: 3-seed means; published weights in tables only)", fontsize=10)
     fig.tight_layout()
     p = KX.RES / "figures" / f"rmse_vs_snr_{setting}.png"
     p.parent.mkdir(parents=True, exist_ok=True)

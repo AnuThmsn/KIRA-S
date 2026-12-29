@@ -583,3 +583,15 @@ Read-only inventory done: results/kim_explore/X0_INVENTORY.md. ALL = 4 PLDs {1.5
 - Exp 1: official weights extracted (TF 2.20, CPU, read-only); head order from official code (y = ATT); NumPy check PASS max |diff| 4.5e-11.
 - Analysis code reproduces the frozen P3 final verdicts exactly (CBF -0.319 [-0.665, +0.030]; ATT -0.0585 [-0.0634, -0.0534]).
 - Training queue (KIRA-NB-min-ALL s1-3, H-CNN-ALL s1-3) started 23:52; phase 2 (DNN-H-ALL, health, freeze, eval, Exp 1, NLLS, Bayes, tables) queued after it. Stop after ALL tables.
+
+## 2026-12-29 kim-explore setting ALL finished: STOP 1 (exploratory, post-hoc)
+- Training: KIRA-NB-min-ALL s1-3 (20 ep each), H-CNN-ALL s1-3 (15/19/19 ep, early stopping), DNN-H-ALL s1-3 (1M voxels;
+  s3 CBF net best epoch 1, kept by the pre-registered rule). Health checks pass (no non-finite outputs); freeze 8a936e0 before test.
+- Health fix ead59e4: the permutation probe in health.py hard-codes 3 PLDs; a shim in kx_common permutes all of the setting's PLDs.
+- final_main RMSE CBF / ATT: KIRA-NB-min 4.18 / 0.134, H-CNN 4.64 / 0.189, DNN-H 5.05 / 0.256, NLLS-ALL 9.06 / 0.483;
+  published weights PT-A/B/C 75.9 / 20.3 / 35.3 (CBF), with -cal 16.2 / 12.3 / 8.65; Bayes (subset) 4.61 / 0.245.
+- KIRA-NB-min vs H-CNN (ALL): CBF -0.460 [-0.789, -0.126] better; ATT -0.0550 [-0.0592, -0.0508] better (exploratory only).
+- KIRA worse on final_shift (both targets), SNR 3 CBF, bands A/B and lesion-free CBF, infarct ATT, final_ood CBF.
+- Figure: published-weights rows left out of rmse_vs_snr (tables only). C: free 20.09 GB vs 21.55 GB at the start; the large
+  new files on C: are a Gemini CLI binary, browser/OneDrive/Windows caches and the Claude transcript, none from our jobs.
+- Results: results/kim_explore/EXPLORE_TABLES.md, explore_analysis.json, figures/, final/ALL/, exp1/cal_*_ALL.json. No push.

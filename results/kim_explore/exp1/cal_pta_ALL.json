@@ -1,0 +1,14 @@
+{
+ "cbf": [
+  0.1530448781826245,
+  23.180270124674884
+ ],
+ "att": [
+  1.4298817662949825,
+  -1.990518919132135
+ ],
+ "label": "EXPLORATORY PT-cal (given extra help): out_cal = a*out + b, least squares on data/eval/val brain voxels",
+ "variant": "pta",
+ "setting": "ALL",
+ "n_voxels": 5013395
+}

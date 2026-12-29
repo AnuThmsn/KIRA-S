@@ -1,0 +1,17 @@
+{
+ "label": "EXPLORATORY Bayes reference on the fixed voxel subsets only (posterior mean = sub, median = sub_med); raw sigma_hat as Bench-H/E06",
+ "setting": "ALL",
+ "plds": [
+  1.525,
+  2.025,
+  2.525,
+  3.025
+ ],
+ "n_avg": 4,
+ "snr_prior": [
+  2,
+  60
+ ],
+ "commit": "268fc5c7923c5df6021140e568eff8d374258b5e",
+ "seconds": 479.78122639656067
+}
