@@ -228,5 +228,16 @@ def patch_health(setting):
             _orig_ks(o, db, acc)
 
     HH.kira_specific = kira_specific
+
+    import itertools as _it
+    import types as _types
+
+    def _perms(it, *a):                             # PLD-permutation probe: permute all of the setting's PLDs
+        it = list(it)                               # (health.py hard-codes range(3), the P3 count)
+        if it == [0, 1, 2] and not a:
+            return _it.permutations(range(len(HH.PLD3)))
+        return _it.permutations(it, *a)
+
+    HH.itertools = _types.SimpleNamespace(permutations=_perms)
     HH.cfg_path, HH.Model, HH.Recorder, HH.loss_mask_report, HH.family = cfg_path, Model, Recorder, loss_mask_report, family
     return HH
